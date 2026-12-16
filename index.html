@@ -35,17 +35,97 @@
   @keyframes blobA{0%{transform:translate(0,0) scale(1)}100%{transform:translate(60px,40px) scale(1.15)}}
   @keyframes blobB{0%{transform:translate(0,0) scale(1)}100%{transform:translate(-50px,-30px) scale(1.1)}}
 
-  /* снег поверх всего контента: z-index выше карточки, ниже тоста и панели онлайна */
-  #snow{position:fixed;inset:0;z-index:15;pointer-events:none}
-  #fw{position:fixed;inset:0;z-index:4;pointer-events:none}
+  /* =========================================================
+   СНЕГ: кристаллы + пыль, по всей странице
+   ========================================================= */
+const canvas = $('snow'), ctx = canvas.getContext('2d');
+let W, H, flakes = [], snowOn = true;
 
-  .card{
-    position:relative;z-index:1;width:min(96vw,580px);padding:22px;border-radius:32px;
-    background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.03));
-    border:1px solid var(--line);
-    box-shadow:0 30px 90px rgba(0,0,0,.65),0 0 70px rgba(126,232,250,.10),inset 0 1px 0 rgba(255,255,255,.22);
-    backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+function resize() {
+  W = canvas.width = innerWidth;
+  H = canvas.height = innerHeight;
+}
+resize();
+addEventListener('resize', resize);
+
+const N = Math.min(120, Math.floor(innerWidth / 10));
+for (let i = 0; i < N; i++) {
+  // 30% — крупные кристаллы, 70% — мелкая пыль
+  const crystal = Math.random() < 0.3;
+  flakes.push({
+    x: Math.random() * W, y: Math.random() * H,
+    crystal,
+    r: crystal ? Math.random() * 7 + 4 : Math.random() * 2.2 + 0.6,
+    vy: crystal ? Math.random() * 0.5 + 0.35 : Math.random() * 0.55 + 0.25,
+    vx: Math.random() * 0.4 - 0.2,
+    a: Math.random() * 0.45 + 0.35,
+    rot: Math.random() * Math.PI * 2,
+    spin: (Math.random() * 0.014 + 0.004) * (Math.random() < 0.5 ? 1 : -1),
+    ph: Math.random() * Math.PI * 2
+  });
+}
+
+// рисуем один кристалл: 6 лучей с ответвлениями
+function drawCrystal(f) {
+  ctx.save();
+  ctx.translate(f.x, f.y);
+  ctx.rotate(f.rot);
+  ctx.strokeStyle = `rgba(240,248,255,${f.a})`;
+  ctx.lineWidth = 1.2;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  for (let i = 0; i < 6; i++) {
+    const ang = i * Math.PI / 3;
+    const cx = Math.cos(ang), sy = Math.sin(ang);
+    const R = f.r;
+    // главный луч
+    ctx.moveTo(0, 0);
+    ctx.lineTo(cx * R, sy * R);
+    // два ответвления на каждом луче
+    for (const t of [0.5, 0.78]) {
+      const bx = cx * R * t, by = sy * R * t;
+      const bLen = R * (1 - t) * 0.7;
+      ctx.moveTo(bx, by);
+      ctx.lineTo(bx + Math.cos(ang + 0.6) * bLen, by + Math.sin(ang + 0.6) * bLen);
+      ctx.moveTo(bx, by);
+      ctx.lineTo(bx - Math.cos(ang - 0.6) * -bLen, by - Math.sin(ang - 0.6) * -bLen);
+    }
   }
+  ctx.stroke();
+  // лёгкое сияние в центре
+  ctx.fillStyle = `rgba(255,255,255,${f.a * 0.35})`;
+  ctx.beginPath();
+  ctx.arc(0, 0, f.r * 0.22, 0, 7);
+  ctx.fill();
+  ctx.restore();
+}
+
+function drawSnow() {
+  ctx.clearRect(0, 0, W, H);
+  if (snowOn) {
+    for (const f of flakes) {
+      f.ph += 0.01;
+      f.y += f.vy;
+      f.x += f.vx + Math.sin(f.ph) * 0.3;
+      f.rot += f.spin;
+      if (f.y > H + 10) { f.y = -10; f.x = Math.random() * W; }
+      if (f.x > W + 10) f.x = -10;
+      if (f.x < -10) f.x = W + 10;
+
+      if (f.crystal) {
+        drawCrystal(f);
+      } else {
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, 7);
+        ctx.fillStyle = `rgba(255,255,255,${f.a})`;
+        ctx.fill();
+      }
+    }
+  }
+  requestAnimationFrame(drawSnow);
+}
+drawSnow();
+
 
   .garland{display:flex;justify-content:center;gap:10px;margin:-4px 0 12px}
   .garland span{width:12px;height:12px;border-radius:50%;animation:blink 1.8s infinite ease-in-out;box-shadow:0 0 14px currentColor}
