@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: https://images.unsplash.com; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self' https://ipwho.is https://*.firebaseio.com https://*.firebasedatabase.app; base-uri 'none'; form-action 'none'; frame-ancestors 'none';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: https://images.unsplash.com; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self' https://ipwho.is https://wishes-dd8d7-default-rtdb.europe-west1.firebasedatabase.app; base-uri 'none'; form-action 'none'; frame-ancestors 'none';">
 <title>До Нового года 🎄 — яркая открытка и пожелания</title>
 <meta name="description" content="Красочный счётчик дней до Нового года: пейзаж дня, добрые пожелания и общая стена слов с городами.">
 <meta property="og:title" content="До Нового года 🎄 — пейзаж дня">
@@ -34,14 +34,8 @@
     backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
   }
 
-  .garland{
-    display:flex;justify-content:center;gap:10px;margin:-6px 0 12px;
-  }
-  .garland span{
-    width:12px;height:12px;border-radius:50%;
-    animation:blink 1.8s infinite ease-in-out;
-    box-shadow:0 0 12px currentColor;
-  }
+  .garland{display:flex;justify-content:center;gap:10px;margin:-6px 0 12px}
+  .garland span{width:12px;height:12px;border-radius:50%;animation:blink 1.8s infinite ease-in-out;box-shadow:0 0 12px currentColor}
   .garland span:nth-child(1){background:#ff6b9d;color:#ff6b9d;animation-delay:0s}
   .garland span:nth-child(2){background:#ffd166;color:#ffd166;animation-delay:.3s}
   .garland span:nth-child(3){background:#5eead4;color:#5eead4;animation-delay:.6s}
@@ -57,10 +51,7 @@
     overflow:hidden;
   }
 
-  .label{
-    text-align:center;font-size:11px;letter-spacing:.32em;text-transform:uppercase;
-    color:#7ee8fa;opacity:.95;
-  }
+  .label{text-align:center;font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:#7ee8fa;opacity:.95}
 
   .days{
     display:flex;align-items:baseline;justify-content:center;gap:10px;margin:8px 0 2px;
@@ -94,18 +85,11 @@
     background:linear-gradient(90deg,#5eead4,#7ee8fa,#a78bfa,#ff6b9d,#ffd166);
     box-shadow:0 0 18px rgba(126,232,250,.8);transition:width .6s ease;
   }
-  .target{
-    margin-top:10px;text-align:center;font-size:11px;
-    letter-spacing:.2em;text-transform:uppercase;color:#93a4c7;
-  }
+  .target{margin-top:10px;text-align:center;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#93a4c7}
 
-  /* ---------- Пейзаж дня ---------- */
   .postcard{margin-top:16px;border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,.16);background:#070b16;position:relative;box-shadow:0 14px 40px rgba(0,0,0,.45)}
   .scene-wrap{position:relative;aspect-ratio:16/9;overflow:hidden;background:linear-gradient(160deg,#13234a,#1c3a6e)}
-  .scene-wrap img{
-    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
-    opacity:.92;transition:opacity .5s, transform 6s ease-out;
-  }
+  .scene-wrap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.92;transition:opacity .5s,transform 6s ease-out}
   .scene-wrap:hover img{transform:scale(1.06)}
   .scene-wrap svg.overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
   .pc-caption{
@@ -118,7 +102,6 @@
     color:#ffd166;font-size:10px;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;
   }
 
-  /* ---------- Пожелание дня ---------- */
   .wish-box{margin-top:14px;padding:14px;border-radius:18px;background:linear-gradient(135deg,rgba(167,139,250,.14),rgba(126,232,250,.06));border:1px solid rgba(255,255,255,.12)}
   .wish-title{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#ffd166;margin-bottom:8px}
   .wish-text{font-size:15px;line-height:1.5;color:#f4f7ff;min-height:44px}
@@ -135,7 +118,6 @@
   }
   button:active{transform:translateY(1px) scale(.98)}
 
-  /* ---------- Добавление пожелания ---------- */
   .add-wish{margin-top:16px;padding:14px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1)}
   .add-wish textarea{
     width:100%;resize:vertical;min-height:64px;padding:12px;border-radius:14px;
@@ -151,7 +133,6 @@
   }
   .hint{font-size:11px;color:#8b9cc0}
   .error{color:#ff8a9b;font-size:12px;margin-top:6px;min-height:16px}
-  .ok{color:#5eead4;font-size:12px;margin-top:6px}
   .shake{animation:shake .35s}
   @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 
@@ -164,12 +145,8 @@
     border:1px solid rgba(255,255,255,.12);
     font-size:13.5px;line-height:1.45;
   }
-  .board-meta{
-    display:flex;justify-content:space-between;gap:8px;margin-top:6px;
-    font-size:10.5px;color:#94a6c9;letter-spacing:.04em;
-  }
+  .board-meta{display:flex;justify-content:space-between;gap:8px;margin-top:6px;font-size:10.5px;color:#94a6c9;letter-spacing:.04em}
   .board-meta .city{color:#ffd166}
-  .mine{border-color:rgba(94,234,212,.45);box-shadow:0 0 16px rgba(94,234,212,.12)}
 
   .keys{display:flex;gap:10px;margin-top:16px}
   .keys button{flex:1;padding:14px;font-size:18px}
@@ -284,11 +261,7 @@ const daysEl = $('days'), unitEl = $('unit'), hEl = $('hours'),
       mEl = $('minutes'), sEl = $('seconds'), barEl = $('bar'), targetEl = $('target');
 
 /* =========================================================
-   НАСТРОЙКА ОБЩЕЙ СТЕНЫ (необязательно)
-   Вставь сюда URL из Firebase Realtime Database, например:
-   const FIREBASE_DB_URL = "https://wishes-dd8d7-default-rtdb.europe-west1.firebasedatabase.app/";
-   Оставь пустым "" — тогда работает локальная стена + ссылки-пожелания.
-   Секретов/паролей здесь нет: это публичный URL, защита — в Rules.
+   ОБЩАЯ СТЕНА (Firebase Realtime Database)
    ========================================================= */
 const FIREBASE_DB_URL = "https://wishes-dd8d7-default-rtdb.europe-west1.firebasedatabase.app/";
 
@@ -346,7 +319,7 @@ setInterval(tick, 250);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
 
 /* =========================================================
-   ПЕЙЗАЖИ ДНЯ (фото + SVG-запас)
+   ПЕЙЗАЖИ ДНЯ
    ========================================================= */
 const LANDSCAPES = [
   {
@@ -455,7 +428,7 @@ $('btnAnotherWish').onclick = () => {
 };
 
 /* =========================================================
-   ФИЛЬТР НЕЖЕЛАТЕЛЬНОГО КОНТЕНТА + САНИТИЗАЦИЯ
+   ФИЛЬТР + САНИТИЗАЦИЯ
    ========================================================= */
 const BAD_PATTERNS = [
   /ху[йеёяию]/, /ху[ип]/, /пизд/, /бля/, /бляд/,
@@ -501,7 +474,7 @@ function isCleanText(text) {
 }
 
 /* =========================================================
-   ГОРОД ПОЛЬЗОВАТЕЛЯ
+   ГОРОД
    ========================================================= */
 const TZ_CITIES = {
   'Europe/Moscow':'Москва','Europe/Minsk':'Минск','Europe/Kiev':'Киев','Europe/Kyiv':'Киев',
@@ -538,7 +511,7 @@ async function detectCity() {
 }
 
 /* =========================================================
-   СТЕНА ПОЖЕЛАНИЙ (localStorage + Firebase REST + URL)
+   СТЕНА ПОЖЕЛАНИЙ
    ========================================================= */
 const STORAGE_KEY = 'ny_dobrye_zhelaniya_v2';
 const boardEl = $('wishBoard');
@@ -614,8 +587,14 @@ async function pushCloudWish(item) {
       method: 'POST',
       body: JSON.stringify(item)
     });
+    if (!res.ok) {
+      console.warn('Firebase write error:', res.status, await res.text());
+    }
     return res.ok;
-  } catch { return false; }
+  } catch (e) {
+    console.warn('Firebase fetch error:', e);
+    return false;
+  }
 }
 
 function fmtDate(ts, fallback) {
@@ -633,7 +612,7 @@ function renderBoard(list) {
     div.className = 'board-item';
 
     const txt = document.createElement('div');
-    txt.textContent = item.text; // безопасный вывод
+    txt.textContent = item.text;
 
     const meta = document.createElement('div');
     meta.className = 'board-meta';
@@ -659,12 +638,14 @@ renderBoard(currentBoard);
 async function refreshBoard(showToast = false) {
   const cloud = await fetchCloudWishes();
   if (cloud !== null) {
-    currentBoard = cloud;
+    currentBoard = cloud.length ? cloud : loadLocal().sort((a,b) => (b.ts||0) - (a.ts||0));
+    renderBoard(currentBoard);
+    if (showToast) showToastMsg('Стена обновлена (облако)');
   } else {
     currentBoard = loadLocal().sort((a,b) => (b.ts||0) - (a.ts||0));
+    renderBoard(currentBoard);
+    if (showToast) showToastMsg('Стена обновлена (локально)');
   }
-  renderBoard(currentBoard);
-  if (showToast) showToastMsg(cloud ? 'Стена обновлена (облако)' : 'Стена обновлена (локально)');
 }
 refreshBoard();
 
@@ -732,16 +713,17 @@ $('btnAddWish').onclick = async () => {
   saveLocal(list);
 
   if (pushed) {
-    await refreshBoard();
+    await refreshBoard(false);
+    showToastMsg('Пожелание добавлено на общую стену! (облако)');
   } else {
     currentBoard = loadLocal().sort((a,b) => (b.ts||0) - (a.ts||0));
     renderBoard(currentBoard);
+    showToastMsg('Пожелание сохранено локально. Проверь правила Firebase.');
   }
 
   inputEl.value = '';
   countEl.textContent = '0 / 140';
   errEl.textContent = '';
-  showToastMsg(pushed ? 'Пожелание добавлено на общую стену!' : 'Пожелание сохранено (видно на этом устройстве).');
   burst(60);
 };
 
@@ -768,7 +750,7 @@ function showToastMsg(msg) {
   t.textContent = msg;
   t.classList.add('show');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
 }
 
 /* =========================================================
