@@ -15,7 +15,7 @@
   *{box-sizing:border-box}
   html,body{min-height:100%}
   body{
-    margin:0;padding:22px 12px 110px;
+    margin:0;padding:22px 12px 120px;
     display:flex;flex-direction:column;align-items:center;gap:18px;
     background:
       radial-gradient(85% 55% at 10% 0%,rgba(255,107,157,.24),transparent 60%),
@@ -126,12 +126,25 @@
   button:active{transform:translateY(1px) scale(.98)}
 
   .add-wish{margin-top:16px;padding:14px;border-radius:22px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.10)}
-  .add-wish textarea{
-    width:100%;resize:vertical;min-height:64px;padding:12px;border-radius:16px;
+  .wish-input-row{display:flex;gap:10px;align-items:stretch}
+  .wish-input-row textarea{
+    flex:1;resize:vertical;min-height:76px;padding:12px;border-radius:16px;
     background:rgba(4,7,13,.82);color:#f0f5ff;border:1px solid rgba(255,255,255,.18);
     font-family:inherit;font-size:14px;line-height:1.4;outline:none;
   }
-  .add-wish textarea:focus{border-color:rgba(126,232,250,.7);box-shadow:0 0 0 3px rgba(126,232,250,.16)}
+  .wish-input-row textarea:focus{border-color:rgba(126,232,250,.7);box-shadow:0 0 0 3px rgba(126,232,250,.16)}
+  .btn-add{
+    align-self:stretch;display:flex;align-items:center;justify-content:center;gap:6px;
+    min-width:160px;font-size:13.5px;font-weight:600;border-radius:16px;
+    background:linear-gradient(180deg,rgba(94,234,212,.28),rgba(126,232,250,.08));
+    border-color:rgba(126,232,250,.55);
+  }
+  .btn-add:hover{background:linear-gradient(180deg,rgba(94,234,212,.42),rgba(126,232,250,.16))}
+  @media(max-width:520px){
+    .wish-input-row{flex-direction:column}
+    .btn-add{align-self:flex-end;min-width:0;padding:12px 16px}
+  }
+
   .city-row{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
   .city-row input{
     flex:1;min-width:140px;padding:9px 12px;border-radius:14px;
@@ -145,27 +158,39 @@
 
   .board-head{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
   .board-title{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--cyan)}
-  .board{margin-top:10px;display:flex;flex-direction:column;gap:9px;max-height:260px;overflow:auto;padding-right:4px}
+  .board{
+    margin-top:10px;display:flex;flex-direction:column;gap:9px;
+    max-height:260px;overflow:auto;padding-right:4px;
+    transition:opacity .25s ease, transform .25s ease, filter .25s ease;
+  }
+  .board.clearing{opacity:0;transform:translateY(8px);filter:blur(3px)}
   .board-item{
     padding:11px 12px;border-radius:16px;
     background:linear-gradient(135deg,rgba(255,255,255,.085),rgba(255,255,255,.03));
     border:1px solid rgba(255,255,255,.12);
     font-size:13.5px;line-height:1.45;
+    animation:itemIn .3s ease-out;
   }
+  @keyframes itemIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
   .board-meta{display:flex;justify-content:space-between;gap:8px;margin-top:6px;font-size:10.5px;color:#94a6c9;letter-spacing:.04em}
   .board-meta .city{color:var(--gold)}
 
   .keys{display:flex;gap:10px;margin-top:16px}
-  .keys button{flex:1;padding:14px;font-size:18px}
+  .keys button{flex:1;padding:14px;font-size:15px;display:flex;align-items:center;justify-content:center;gap:6px}
+  .keys .btn-snowball{
+    background:linear-gradient(180deg,rgba(126,232,250,.25),rgba(59,130,246,.12));
+    border-color:rgba(126,232,250,.5);
+  }
 
   .foot{margin:14px 0 0;text-align:center;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#6b7da0}
   .confetti{position:fixed;width:9px;height:14px;border-radius:2px;z-index:5;pointer-events:none}
 
   .toast{
-    position:fixed;left:50%;bottom:92px;transform:translateX(-50%) translateY(20px);
+    position:fixed;left:50%;bottom:100px;transform:translateX(-50%) translateY(20px);
     background:rgba(10,18,36,.96);border:1px solid rgba(126,232,250,.4);color:#e8f4ff;
-    padding:10px 16px;border-radius:14px;font-size:13px;z-index:25;opacity:0;
+    padding:10px 16px;border-radius:14px;font-size:13px;z-index:35;opacity:0;
     transition:.3s;pointer-events:none;box-shadow:0 12px 32px rgba(0,0,0,.55);
+    max-width:90vw;text-align:center;
   }
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
@@ -180,11 +205,12 @@
     box-shadow:0 -12px 40px rgba(0,0,0,.45);
     font-size:12px;color:#cfe0ff;
   }
-  .online-top{display:flex;align-items:center;gap:8px}
+  .online-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center}
   .online-dot{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 12px #22c55e;animation:pulseDot 1.6s infinite;flex:none}
   @keyframes pulseDot{0%,100%{opacity:.45;transform:scale(.85)}50%{opacity:1;transform:scale(1.15)}}
   .online-label{white-space:nowrap}
   .online-label b{color:#fff}
+  .snowball-info{font-size:11px;color:#9fd6ff;white-space:nowrap}
   .people{
     display:flex;align-items:flex-end;justify-content:center;gap:6px;
     max-width:92vw;overflow:hidden;padding:2px 4px;min-height:30px;
@@ -193,6 +219,16 @@
   .person svg{display:block;filter:drop-shadow(0 0 8px rgba(255,255,255,.2))}
   @keyframes personIn{from{transform:translateY(8px) scale(.5);opacity:0}to{transform:none;opacity:1}}
   .people .more{font-size:11px;color:#9fb0d0;margin-left:2px;white-space:nowrap}
+
+  /* ---------- снежок ---------- */
+  .snowball-fly{
+    position:fixed;width:30px;height:30px;border-radius:50%;z-index:30;pointer-events:none;
+    box-shadow:0 0 22px rgba(255,255,255,.85), inset -4px -4px 8px rgba(126,200,255,.65);
+  }
+  .splat-dot{
+    position:fixed;width:7px;height:7px;border-radius:50%;background:#fff;z-index:29;
+    pointer-events:none;box-shadow:0 0 10px #fff;
+  }
 </style>
 </head>
 <body>
@@ -248,7 +284,11 @@
 
   <div class="add-wish">
     <div class="wish-title" style="margin-bottom:8px">Оставить доброе пожелание</div>
-    <textarea id="wishInput" maxlength="140" placeholder="Напиши тёплые слова на Новый год (до 140 символов)…"></textarea>
+
+    <div class="wish-input-row">
+      <textarea id="wishInput" maxlength="140" placeholder="Напиши тёплые слова на Новый год (до 140 символов)…"></textarea>
+      <button id="btnAddWish" class="btn-add" type="button">🎁 Добавить пожелание</button>
+    </div>
 
     <div class="city-row">
       <span class="hint">📍 Город:</span>
@@ -260,7 +300,6 @@
       <span class="hint" id="charCount">0 / 140</span>
       <div style="display:flex;gap:8px">
         <button id="btnShare" type="button" style="padding:10px 12px;font-size:13px">🔗 Поделиться</button>
-        <button id="btnAddWish" type="button">🎁 Добавить</button>
       </div>
     </div>
 
@@ -275,6 +314,7 @@
 
   <div class="keys">
     <button id="btnSnow" title="Вкл/выкл снег" type="button">❄</button>
+    <button id="btnSnowball" class="btn-snowball" title="Кинуть снежок" type="button">❄ Кинуть снежок</button>
     <button id="btnConfetti" title="Салют" type="button">🎁</button>
   </div>
 
@@ -285,6 +325,7 @@
   <div class="online-top">
     <span class="online-dot"></span>
     <span class="online-label">Онлайн: <b id="onlineCount">1</b></span>
+    <span class="snowball-info" id="snowballInfo"></span>
   </div>
   <div class="people" id="peopleRow"></div>
 </div>
@@ -674,22 +715,38 @@ function renderBoard(list) {
 let currentBoard = localList.slice().sort((a,b) => (b.ts||0) - (a.ts||0));
 renderBoard(currentBoard);
 
+let refreshing = false;
 async function refreshBoard(showToast = false) {
-  const cloud = await fetchCloudWishes();
-  if (cloud !== null) {
-    currentBoard = cloud.length ? cloud : loadLocal().sort((a,b) => (b.ts||0) - (a.ts||0));
-    renderBoard(currentBoard);
-    if (showToast) showToastMsg('Стена обновлена (облако)');
-  } else {
-    currentBoard = loadLocal().sort((a,b) => (b.ts||0) - (a.ts||0));
-    renderBoard(currentBoard);
-    if (showToast) showToastMsg('Стена обновлена (локально)');
+  if (refreshing) return;
+  refreshing = true;
+  try {
+    const cloud = await fetchCloudWishes();
+    if (cloud !== null) {
+      currentBoard = cloud.length ? cloud : loadLocal().sort((a,b) => (b.ts||0) - (a.ts||0));
+      renderBoard(currentBoard);
+      if (showToast) showToastMsg('Стена обновлена (облако)');
+    } else {
+      currentBoard = loadLocal().sort((a,b) => (b.ts||0) - (a.ts||0));
+      renderBoard(currentBoard);
+      if (showToast) showToastMsg('Стена обновлена (локально)');
+    }
+  } finally {
+    refreshing = false;
   }
 }
 refreshBoard();
 
-setInterval(() => { if (!document.hidden) refreshBoard(); }, 20000);
-$('btnRefresh').onclick = () => refreshBoard(true);
+/* Стена сама «очищается» каждые 20 секунд */
+function autoClearWall() {
+  boardEl.classList.add('clearing');
+  setTimeout(async () => {
+    await refreshBoard(false);
+    boardEl.classList.remove('clearing');
+  }, 280);
+}
+setInterval(() => { if (!document.hidden) autoClearWall(); }, 20000);
+
+$('btnRefresh').onclick = () => autoClearWall();
 
 /* ---------- ввод и отправка ---------- */
 const inputEl = $('wishInput');
@@ -953,7 +1010,7 @@ async function fetchPresence() {
 }
 
 function initPresence() {
-  renderPeople(); // сразу показываем себя, даже если сеть тормозит
+  renderPeople();
   sendPresence();
   fetchPresence();
 
@@ -979,6 +1036,124 @@ function initPresence() {
 }
 
 initPresence();
+
+/* =========================================================
+   СНЕЖКИ
+   ========================================================= */
+const snowballInfoEl = $('snowballInfo');
+let lastSnowballTs = 0;
+let lastThrowAt = 0;
+
+function updateSnowballInfo(d) {
+  if (!d || !d.city) { snowballInfoEl.textContent = ''; return; }
+  snowballInfoEl.textContent = '❄ снежок: ' + d.city;
+}
+
+function splat(x, y, color) {
+  for (let i = 0; i < 12; i++) {
+    const dot = document.createElement('div');
+    dot.className = 'splat-dot';
+    dot.style.background = i % 3 === 0 ? (color || '#fff') : '#ffffff';
+    dot.style.left = (x + 12) + 'px';
+    dot.style.top = (y + 12) + 'px';
+    document.body.appendChild(dot);
+    const ang = Math.random() * Math.PI * 2;
+    const dist = Math.random() * 70 + 20;
+    dot.animate([
+      { transform: 'translate(0,0) scale(1)', opacity: 1 },
+      { transform: `translate(${Math.cos(ang)*dist}px, ${Math.sin(ang)*dist}px) scale(.2)`, opacity: 0 }
+    ], { duration: 550 + Math.random()*250, easing: 'cubic-bezier(.2,.7,.3,1)' }).onfinish = () => dot.remove();
+  }
+}
+
+function throwSnowballVisual(color = '#ffffff', city = '') {
+  const ball = document.createElement('div');
+  ball.className = 'snowball-fly';
+  ball.style.background = `radial-gradient(circle at 35% 35%, #ffffff, ${color} 65%, #9ecbff)`;
+  document.body.appendChild(ball);
+
+  const startX = innerWidth / 2 - 15;
+  const startY = innerHeight - 110;
+  ball.style.left = startX + 'px';
+  ball.style.top = startY + 'px';
+
+  const endX = Math.random() * innerWidth * 0.72 + innerWidth * 0.14;
+  const endY = Math.random() * innerHeight * 0.34 + innerHeight * 0.08;
+  const dx = endX - startX;
+  const dy = endY - startY;
+  const rot = Math.random() * 720 - 360;
+
+  const anim = ball.animate([
+    { transform: 'translate(0,0) rotate(0deg) scale(.5)', opacity: 0 },
+    { transform: `translate(${dx * 0.55}px, ${dy * 0.8}px) rotate(${rot * 0.55}deg) scale(1.15)`, opacity: 1, offset: 0.55 },
+    { transform: `translate(${dx}px, ${dy}px) rotate(${rot}deg) scale(.45)`, opacity: 0.95 }
+  ], {
+    duration: 950,
+    easing: 'cubic-bezier(.2,.75,.3,1)'
+  });
+
+  anim.onfinish = () => {
+    ball.remove();
+    splat(endX - 15, endY - 15, color);
+  };
+
+  if (navigator.vibrate) navigator.vibrate(30);
+  showToastMsg(city ? `${city} кинул(а) снежок! ❄` : 'Снежок полетел! ❄');
+}
+
+async function sendSnowball() {
+  const now = Date.now();
+  if (now - lastThrowAt < 1500) return;
+  lastThrowAt = now;
+
+  const city = sanitizeText(cityEl.value).slice(0, 40) || guessCityByTZ();
+  const payload = { ts: now, color: myColor, city };
+
+  lastSnowballTs = now;
+  updateSnowballInfo(payload);
+  throwSnowballVisual(myColor, city);
+
+  try {
+    await fetch(FB + '/snowball.json', {
+      method: 'PUT',
+      body: JSON.stringify(payload)
+    });
+  } catch (e) {
+    console.warn('snowball send error:', e);
+  }
+}
+
+async function pollSnowball() {
+  try {
+    const res = await fetch(FB + '/snowball.json');
+    if (!res.ok) return;
+    const d = await res.json();
+    if (d && d.ts && d.ts > lastSnowballTs) {
+      lastSnowballTs = d.ts;
+      updateSnowballInfo(d);
+      throwSnowballVisual(d.color || '#ffffff', d.city || '');
+    } else if (d && d.city) {
+      updateSnowballInfo(d);
+    }
+  } catch {}
+}
+
+async function initSnowball() {
+  try {
+    const res = await fetch(FB + '/snowball.json');
+    if (res.ok) {
+      const d = await res.json();
+      if (d && d.ts) {
+        lastSnowballTs = d.ts;
+        updateSnowballInfo(d);
+      }
+    }
+  } catch {}
+  setInterval(() => { if (!document.hidden) pollSnowball(); }, 4000);
+}
+
+$('btnSnowball').onclick = sendSnowball;
+initSnowball();
 </script>
 </body>
 </html>
