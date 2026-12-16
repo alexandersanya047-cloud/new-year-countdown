@@ -3,139 +3,186 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>До Нового года 🎄 — открытка и пожелание дня</title>
-<meta name="description" content="Красивый счётчик дней до Нового года: открытка дня, доброе пожелание и стена тёплых слов.">
-<meta property="og:title" content="До Нового года 🎄 — открытка дня">
-<meta property="og:description" content="Сколько дней до Нового года, зимняя открытка дня и добрые пожелания.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: https://images.unsplash.com; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self' https://ipwho.is https://*.firebaseio.com https://*.firebasedatabase.app; base-uri 'none'; form-action 'none'; frame-ancestors 'none';">
+<title>До Нового года 🎄 — яркая открытка и пожелания</title>
+<meta name="description" content="Красочный счётчик дней до Нового года: пейзаж дня, добрые пожелания и общая стена слов с городами.">
+<meta property="og:title" content="До Нового года 🎄 — пейзаж дня">
+<meta property="og:description" content="Сколько дней до Нового года, зимний пейзаж дня и добрые пожелания.">
 <meta property="og:type" content="website">
 <style>
   *{box-sizing:border-box}
   html,body{min-height:100%}
   body{
-    margin:0;padding:24px 14px 48px;
+    margin:0;padding:20px 12px 48px;
     display:flex;flex-direction:column;align-items:center;gap:18px;
-    background:radial-gradient(120% 90% at 50% 0%,#1b2444 0%,#0a0f1c 55%,#05070d 100%);
+    background:
+      radial-gradient(90% 60% at 15% 0%, rgba(255,107,157,.25), transparent 60%),
+      radial-gradient(80% 60% at 85% 10%, rgba(94,234,212,.22), transparent 60%),
+      radial-gradient(120% 90% at 50% 100%, rgba(167,139,250,.25), transparent 65%),
+      linear-gradient(160deg,#0b1026 0%,#101c3d 40%,#05070d 100%);
+    background-attachment:fixed;
     font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
-    color:#e8eefc;-webkit-font-smoothing:antialiased;
+    color:#f0f5ff;-webkit-font-smoothing:antialiased;
   }
   #snow{position:fixed;inset:0;z-index:0;pointer-events:none}
 
   .card{
-    position:relative;z-index:1;width:min(94vw,520px);padding:22px;border-radius:28px;
-    background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.02));
-    border:1px solid rgba(255,255,255,.12);
-    box-shadow:0 30px 80px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.16);
-    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    position:relative;z-index:1;width:min(96vw,560px);padding:22px;border-radius:30px;
+    background:linear-gradient(155deg,rgba(255,255,255,.14),rgba(255,255,255,.03));
+    border:1px solid rgba(255,255,255,.16);
+    box-shadow:0 30px 90px rgba(0,0,0,.7),0 0 60px rgba(126,232,250,.12),inset 0 1px 0 rgba(255,255,255,.22);
+    backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
   }
 
-  .screen{
-    position:relative;padding:22px 18px;border-radius:20px;
-    background:linear-gradient(180deg,#0c1220,#0a0f1c);
-    border:1px solid rgba(126,232,250,.15);
-    box-shadow:inset 0 0 50px rgba(126,232,250,.06);
-    overflow:hidden;
+  .garland{
+    display:flex;justify-content:center;gap:10px;margin:-6px 0 12px;
   }
-  .screen::before{
-    content:"";position:absolute;top:-60px;left:50%;transform:translateX(-50%);
-    width:220px;height:120px;border-radius:50%;
-    background:radial-gradient(closest-side,rgba(255,209,102,.28),transparent);
-    filter:blur(20px);pointer-events:none;
+  .garland span{
+    width:12px;height:12px;border-radius:50%;
+    animation:blink 1.8s infinite ease-in-out;
+    box-shadow:0 0 12px currentColor;
+  }
+  .garland span:nth-child(1){background:#ff6b9d;color:#ff6b9d;animation-delay:0s}
+  .garland span:nth-child(2){background:#ffd166;color:#ffd166;animation-delay:.3s}
+  .garland span:nth-child(3){background:#5eead4;color:#5eead4;animation-delay:.6s}
+  .garland span:nth-child(4){background:#a78bfa;color:#a78bfa;animation-delay:.9s}
+  .garland span:nth-child(5){background:#7ee8fa;color:#7ee8fa;animation-delay:1.2s}
+  @keyframes blink{0%,100%{opacity:.45;transform:scale(.85)}50%{opacity:1;transform:scale(1.15)}}
+
+  .screen{
+    position:relative;padding:22px 18px;border-radius:22px;
+    background:linear-gradient(180deg,rgba(14,22,44,.92),rgba(8,12,24,.96));
+    border:1px solid rgba(126,232,250,.22);
+    box-shadow:inset 0 0 60px rgba(126,232,250,.08);
+    overflow:hidden;
   }
 
   .label{
-    text-align:center;font-size:11px;letter-spacing:.3em;text-transform:uppercase;
-    color:#7ee8fa;opacity:.85;
+    text-align:center;font-size:11px;letter-spacing:.32em;text-transform:uppercase;
+    color:#7ee8fa;opacity:.95;
   }
 
   .days{
-    display:flex;align-items:baseline;justify-content:center;gap:10px;margin:6px 0 2px;
+    display:flex;align-items:baseline;justify-content:center;gap:10px;margin:8px 0 2px;
     font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
   }
   #days{
-    font-size:clamp(58px,18vw,96px);font-weight:700;line-height:1;
-    color:#ffd166;font-variant-numeric:tabular-nums;
-    text-shadow:0 0 30px rgba(255,209,102,.55),0 0 70px rgba(255,209,102,.22);
+    font-size:clamp(62px,19vw,104px);font-weight:800;line-height:1;
+    background:linear-gradient(180deg,#fff3c4,#ffd166 55%,#ff9f43);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 0 26px rgba(255,209,102,.55));
+    font-variant-numeric:tabular-nums;
   }
-  #unit{font-size:17px;color:#9fb0d0}
+  #unit{font-size:18px;color:#b8c7e6}
 
   .time{
     text-align:center;margin-top:4px;
     font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
-    font-size:clamp(20px,6.5vw,30px);letter-spacing:.06em;
+    font-size:clamp(22px,7vw,32px);letter-spacing:.08em;
     color:#7ee8fa;font-variant-numeric:tabular-nums;
-    text-shadow:0 0 20px rgba(126,232,250,.5);
+    text-shadow:0 0 22px rgba(126,232,250,.65);
   }
   .time span{display:inline-block}
   .time i{font-style:normal;opacity:.35;margin:0 4px}
 
-  @keyframes pop{0%{transform:scale(1.25);opacity:.6}100%{transform:scale(1);opacity:1}}
+  @keyframes pop{0%{transform:scale(1.28);opacity:.6}100%{transform:scale(1);opacity:1}}
   .pulse{animation:pop .25s ease-out}
 
-  .progress{margin-top:18px;height:6px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+  .progress{margin-top:18px;height:7px;border-radius:99px;background:rgba(255,255,255,.09);overflow:hidden}
   #bar{
     height:100%;width:0;border-radius:99px;
-    background:linear-gradient(90deg,#7ee8fa,#ffd166);
-    box-shadow:0 0 16px rgba(126,232,250,.7);transition:width .6s ease;
+    background:linear-gradient(90deg,#5eead4,#7ee8fa,#a78bfa,#ff6b9d,#ffd166);
+    box-shadow:0 0 18px rgba(126,232,250,.8);transition:width .6s ease;
   }
   .target{
     margin-top:10px;text-align:center;font-size:11px;
-    letter-spacing:.2em;text-transform:uppercase;color:#8b9bbd;
+    letter-spacing:.2em;text-transform:uppercase;color:#93a4c7;
   }
 
-  /* ---------- Открытка дня ---------- */
-  .postcard{margin-top:16px;border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.12);background:#0a0f1c;position:relative}
-  .postcard svg{display:block;width:100%;height:auto}
+  /* ---------- Пейзаж дня ---------- */
+  .postcard{margin-top:16px;border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,.16);background:#070b16;position:relative;box-shadow:0 14px 40px rgba(0,0,0,.45)}
+  .scene-wrap{position:relative;aspect-ratio:16/9;overflow:hidden;background:linear-gradient(160deg,#13234a,#1c3a6e)}
+  .scene-wrap img{
+    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+    opacity:.92;transition:opacity .5s, transform 6s ease-out;
+  }
+  .scene-wrap:hover img{transform:scale(1.06)}
+  .scene-wrap svg.overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
   .pc-caption{
     display:flex;justify-content:space-between;align-items:center;gap:8px;
-    padding:10px 12px;background:rgba(255,255,255,.04);
-    font-size:12px;color:#a9b8d6;
+    padding:10px 12px;background:linear-gradient(90deg,rgba(126,232,250,.12),rgba(255,209,102,.1));
+    font-size:12px;color:#d6e2ff;
   }
   .pc-badge{
-    padding:3px 9px;border-radius:99px;background:rgba(126,232,250,.15);
-    color:#7ee8fa;font-size:10px;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;
+    padding:3px 9px;border-radius:99px;background:rgba(255,209,102,.2);
+    color:#ffd166;font-size:10px;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;
   }
 
-  /* ---------- Пожелания ---------- */
-  .wish-box{margin-top:14px;padding:14px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09)}
+  /* ---------- Пожелание дня ---------- */
+  .wish-box{margin-top:14px;padding:14px;border-radius:18px;background:linear-gradient(135deg,rgba(167,139,250,.14),rgba(126,232,250,.06));border:1px solid rgba(255,255,255,.12)}
   .wish-title{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#ffd166;margin-bottom:8px}
-  .wish-text{font-size:15px;line-height:1.45;color:#e8eefc;min-height:44px}
-  .row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
-  button, .btn{
-    cursor:pointer;font-family:inherit;color:#e8eefc;border-radius:14px;
-    background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.04));
-    border:1px solid rgba(255,255,255,.14);transition:.2s;padding:10px 14px;font-size:14px;
+  .wish-text{font-size:15px;line-height:1.5;color:#f4f7ff;min-height:44px}
+
+  .row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center}
+  button{
+    cursor:pointer;font-family:inherit;color:#f0f5ff;border-radius:14px;
+    background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.05));
+    border:1px solid rgba(255,255,255,.18);transition:.2s;padding:10px 14px;font-size:14px;
   }
   button:hover{
-    background:linear-gradient(180deg,rgba(126,232,250,.22),rgba(126,232,250,.06));
-    border-color:rgba(126,232,250,.5);box-shadow:0 0 22px rgba(126,232,250,.22);
+    background:linear-gradient(180deg,rgba(126,232,250,.28),rgba(126,232,250,.08));
+    border-color:rgba(126,232,250,.6);box-shadow:0 0 24px rgba(126,232,250,.3);transform:translateY(-1px);
   }
   button:active{transform:translateY(1px) scale(.98)}
 
-  .add-wish{margin-top:14px}
+  /* ---------- Добавление пожелания ---------- */
+  .add-wish{margin-top:16px;padding:14px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1)}
   .add-wish textarea{
-    width:100%;resize:vertical;min-height:68px;padding:12px;border-radius:14px;
-    background:rgba(5,8,15,.75);color:#e8eefc;border:1px solid rgba(255,255,255,.14);
+    width:100%;resize:vertical;min-height:64px;padding:12px;border-radius:14px;
+    background:rgba(5,8,15,.8);color:#f0f5ff;border:1px solid rgba(255,255,255,.18);
     font-family:inherit;font-size:14px;line-height:1.4;outline:none;
   }
-  .add-wish textarea:focus{border-color:rgba(126,232,250,.6);box-shadow:0 0 0 3px rgba(126,232,250,.12)}
-  .add-wish .row{justify-content:space-between;align-items:center}
-  .hint{font-size:11px;color:#7d8eae}
+  .add-wish textarea:focus{border-color:rgba(126,232,250,.7);box-shadow:0 0 0 3px rgba(126,232,250,.16)}
+  .city-row{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
+  .city-row input{
+    flex:1;min-width:140px;padding:9px 12px;border-radius:12px;
+    background:rgba(5,8,15,.8);color:#f0f5ff;border:1px solid rgba(255,255,255,.18);
+    font-family:inherit;font-size:13px;outline:none;
+  }
+  .hint{font-size:11px;color:#8b9cc0}
   .error{color:#ff8a9b;font-size:12px;margin-top:6px;min-height:16px}
+  .ok{color:#5eead4;font-size:12px;margin-top:6px}
   .shake{animation:shake .35s}
   @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 
-  .board{margin-top:14px;display:flex;flex-direction:column;gap:8px;max-height:220px;overflow:auto;padding-right:4px}
+  .board-head{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
+  .board-title{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#7ee8fa}
+  .board{margin-top:10px;display:flex;flex-direction:column;gap:9px;max-height:260px;overflow:auto;padding-right:4px}
   .board-item{
-    padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.045);
-    border:1px solid rgba(255,255,255,.08);font-size:13px;line-height:1.4;
+    padding:11px 12px;border-radius:14px;
+    background:linear-gradient(135deg,rgba(255,255,255,.08),rgba(255,255,255,.03));
+    border:1px solid rgba(255,255,255,.12);
+    font-size:13.5px;line-height:1.45;
   }
-  .board-item small{display:block;margin-top:4px;color:#7d8eae;font-size:10px;letter-spacing:.08em}
+  .board-meta{
+    display:flex;justify-content:space-between;gap:8px;margin-top:6px;
+    font-size:10.5px;color:#94a6c9;letter-spacing:.04em;
+  }
+  .board-meta .city{color:#ffd166}
+  .mine{border-color:rgba(94,234,212,.45);box-shadow:0 0 16px rgba(94,234,212,.12)}
 
   .keys{display:flex;gap:10px;margin-top:16px}
   .keys button{flex:1;padding:14px;font-size:18px}
 
-  .foot{margin:14px 0 0;text-align:center;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#5c6b8a}
+  .foot{margin:14px 0 0;text-align:center;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#6b7da0}
   .confetti{position:fixed;width:9px;height:14px;border-radius:2px;z-index:5;pointer-events:none}
+  .toast{
+    position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);
+    background:rgba(15,23,42,.95);border:1px solid rgba(126,232,250,.4);color:#e8f4ff;
+    padding:10px 16px;border-radius:14px;font-size:13px;z-index:20;opacity:0;
+    transition:.3s;pointer-events:none;box-shadow:0 12px 32px rgba(0,0,0,.5);
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 </style>
 </head>
 <body>
@@ -143,6 +190,8 @@
 <canvas id="snow"></canvas>
 
 <main class="card">
+  <div class="garland" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+
   <div class="screen">
     <div class="label">до Нового года</div>
 
@@ -159,10 +208,27 @@
     <div class="target" id="target"></div>
 
     <div class="postcard">
-      <div id="scene"></div>
+      <div class="scene-wrap" id="sceneWrap">
+        <div id="sceneSvg" style="position:absolute;inset:0"></div>
+        <img id="sceneImg" alt="Зимний пейзаж дня" loading="lazy">
+        <svg class="overlay" viewBox="0 0 800 450" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="ovg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#000" stop-opacity=".15"/>
+              <stop offset="1" stop-color="#000" stop-opacity=".55"/>
+            </linearGradient>
+          </defs>
+          <rect width="800" height="450" fill="url(#ovg)"/>
+          <g fill="#fff" opacity=".75">
+            <circle cx="90" cy="60" r="1.6"/><circle cx="210" cy="110" r="1.2"/>
+            <circle cx="340" cy="50" r="1.8"/><circle cx="470" cy="95" r="1.3"/>
+            <circle cx="610" cy="70" r="1.5"/><circle cx="730" cy="140" r="1.2"/>
+          </g>
+        </svg>
+      </div>
       <div class="pc-caption">
-        <span id="sceneName">Открытка дня</span>
-        <span class="pc-badge" id="sceneDate">сегодня</span>
+        <span id="sceneName">Пейзаж дня</span>
+        <button id="btnNextScene" type="button" style="padding:5px 10px;font-size:11px;border-radius:10px">Другой пейзаж</button>
       </div>
     </div>
 
@@ -178,11 +244,27 @@
   <div class="add-wish">
     <div class="wish-title" style="margin-bottom:8px">Оставить доброе пожелание</div>
     <textarea id="wishInput" maxlength="140" placeholder="Напиши тёплые слова на Новый год (до 140 символов)…"></textarea>
-    <div class="row">
-      <span class="hint" id="charCount">0 / 140</span>
-      <button id="btnAddWish" type="button">🎁 Добавить</button>
+
+    <div class="city-row">
+      <span class="hint">📍 Город:</span>
+      <input id="cityInput" maxlength="40" placeholder="Определяется автоматически…">
+      <button id="btnDetectCity" type="button" style="padding:8px 10px;font-size:12px">Определить</button>
     </div>
+
+    <div class="row" style="justify-content:space-between">
+      <span class="hint" id="charCount">0 / 140</span>
+      <div style="display:flex;gap:8px">
+        <button id="btnShare" type="button" style="padding:10px 12px;font-size:13px">🔗 Поделиться</button>
+        <button id="btnAddWish" type="button">🎁 Добавить</button>
+      </div>
+    </div>
+
     <div class="error" id="wishError"></div>
+
+    <div class="board-head">
+      <span class="board-title">Стена добрых пожеланий</span>
+      <button id="btnRefresh" type="button" style="padding:6px 10px;font-size:11px">Обновить</button>
+    </div>
     <div class="board" id="wishBoard"></div>
   </div>
 
@@ -194,10 +276,21 @@
   <p class="foot">сделано на вайбе ✨</p>
 </main>
 
+<div class="toast" id="toast"></div>
+
 <script>
 const $ = id => document.getElementById(id);
 const daysEl = $('days'), unitEl = $('unit'), hEl = $('hours'),
       mEl = $('minutes'), sEl = $('seconds'), barEl = $('bar'), targetEl = $('target');
+
+/* =========================================================
+   НАСТРОЙКА ОБЩЕЙ СТЕНЫ (необязательно)
+   Вставь сюда URL из Firebase Realtime Database, например:
+   const FIREBASE_DB_URL = "https://my-project-default-rtdb.firebaseio.com";
+   Оставь пустым "" — тогда работает локальная стена + ссылки-пожелания.
+   Секретов/паролей здесь нет: это публичный URL, защита — в Rules.
+   ========================================================= */
+const FIREBASE_DB_URL = "";
 
 /* ---------- склонение ---------- */
 const plural = (n, f) => {
@@ -207,7 +300,6 @@ const plural = (n, f) => {
   return f[2];
 };
 
-/* ---------- дата и день года ---------- */
 const now0 = new Date();
 const dayOfYear = Math.floor(
   (Date.UTC(now0.getFullYear(), now0.getMonth(), now0.getDate()) -
@@ -215,7 +307,7 @@ const dayOfYear = Math.floor(
 );
 const dateKey = now0.toLocaleDateString('ru-RU', { day:'numeric', month:'long' });
 
-/* ---------- отсчёт до Нового года ---------- */
+/* ---------- отсчёт ---------- */
 const nextNewYear = () => new Date(new Date().getFullYear() + 1, 0, 1, 0, 0, 0, 0);
 let target = nextNewYear();
 let lastSecond = -1;
@@ -254,283 +346,79 @@ setInterval(tick, 250);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
 
 /* =========================================================
-   ОТКРЫТКА ДНЯ (12 SVG-сцен, меняются по календарю)
+   ПЕЙЗАЖИ ДНЯ (фото + SVG-запас)
    ========================================================= */
-const SCENES = [
+const LANDSCAPES = [
   {
-    name: 'Зимний лес',
-    svg: `<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#0b1630"/><stop offset="1" stop-color="#233b6b"/>
-        </linearGradient>
-        <radialGradient id="moon1" cx="50%" cy="50%" r="50%">
-          <stop offset="0" stop-color="#fff8d6"/><stop offset="1" stop-color="#ffd166" stop-opacity="0"/>
-        </radialGradient>
-      </defs>
-      <rect width="800" height="450" fill="url(#sky1)"/>
-      <circle cx="620" cy="110" r="95" fill="url(#moon1)" opacity=".5"/>
-      <circle cx="620" cy="110" r="38" fill="#fff3c4"/>
-      <g fill="#fff">
-        <circle cx="120" cy="70" r="1.6"/><circle cx="210" cy="120" r="1.3"/>
-        <circle cx="330" cy="60" r="1.8"/><circle cx="470" cy="90" r="1.2"/>
-        <circle cx="720" cy="180" r="1.5"/><circle cx="90" cy="190" r="1.2"/>
-      </g>
-      <path d="M0 330 Q120 290 240 325 T480 315 T800 330 L800 450 L0 450 Z" fill="#16264a"/>
-      <g fill="#0d1b36">
-        <path d="M120 330 L165 210 L210 330 Z"/><path d="M180 340 L235 190 L290 340 Z"/>
-        <path d="M500 335 L555 200 L610 335 Z"/><path d="M580 345 L640 215 L700 345 Z"/>
-      </g>
-      <path d="M0 365 Q200 335 400 360 T800 355 L800 450 L0 450 Z" fill="#e9f2ff" opacity=".92"/>
-    </svg>`
+    name: 'Заснеженные горы',
+    photo: 'https://images.unsplash.com/photo-1483664852095-d6cc6870702d?auto=format&fit=crop&w=900&q=80',
+    svg: `<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="s1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d3a73"/><stop offset="1" stop-color="#7aa7e0"/></linearGradient></defs><rect width="800" height="450" fill="url(#s1)"/><circle cx="150" cy="95" r="34" fill="#fff3c4"/><path d="M0 360 L180 150 L340 340 L520 120 L720 350 L800 280 L800 450 L0 450 Z" fill="#152a52"/><path d="M180 150 L235 225 L195 245 L160 220 Z" fill="#eef6ff"/><path d="M520 120 L590 215 L545 235 L500 205 Z" fill="#eef6ff"/><path d="M0 380 Q200 350 400 375 T800 365 L800 450 L0 450 Z" fill="#e9f2ff"/></svg>`
   },
   {
     name: 'Северное сияние',
-    svg: `<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#050b1a"/><stop offset="1" stop-color="#12234a"/>
-        </linearGradient>
-        <linearGradient id="aur1" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stop-color="#5eead4" stop-opacity="0"/>
-          <stop offset=".3" stop-color="#5eead4" stop-opacity=".75"/>
-          <stop offset=".65" stop-color="#a78bfa" stop-opacity=".75"/>
-          <stop offset="1" stop-color="#ff6b9d" stop-opacity="0"/>
-        </linearGradient>
-      </defs>
-      <rect width="800" height="450" fill="url(#sky2)"/>
-      <path d="M-40 190 Q180 40 420 150 T860 120 L860 240 Q560 170 320 260 T-40 230 Z" fill="url(#aur1)"/>
-      <path d="M-40 250 Q220 130 460 220 T860 200 L860 290 Q560 240 300 310 T-40 290 Z" fill="url(#aur1)" opacity=".7"/>
-      <g fill="#fff">
-        <circle cx="80" cy="60" r="1.5"/><circle cx="260" cy="80" r="1.2"/>
-        <circle cx="440" cy="50" r="1.7"/><circle cx="690" cy="70" r="1.4"/>
-      </g>
-      <path d="M0 330 L150 220 L280 340 L420 210 L560 350 L710 230 L800 320 L800 450 L0 450 Z" fill="#0c1834"/>
-      <path d="M0 375 Q200 345 400 370 T800 360 L800 450 L0 450 Z" fill="#dbe8ff"/>
-    </svg>`
+    photo: 'https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format&fit=crop&w=900&q=80',
+    svg: `<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="s2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050b1a"/><stop offset="1" stop-color="#12234a"/></linearGradient><linearGradient id="a2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5eead4" stop-opacity="0"/><stop offset=".4" stop-color="#5eead4" stop-opacity=".8"/><stop offset=".7" stop-color="#a78bfa" stop-opacity=".8"/><stop offset="1" stop-color="#ff6b9d" stop-opacity="0"/></linearGradient></defs><rect width="800" height="450" fill="url(#s2)"/><path d="M-40 190 Q180 40 420 150 T860 120 L860 240 Q560 170 320 260 T-40 230 Z" fill="url(#a2)"/><path d="M-40 250 Q220 130 460 220 T860 200 L860 290 Q560 240 300 310 T-40 290 Z" fill="url(#a2)" opacity=".65"/><path d="M0 330 L150 220 L280 340 L420 210 L560 350 L710 230 L800 320 L800 450 L0 450 Z" fill="#0c1834"/><path d="M0 375 Q200 345 400 370 T800 360 L800 450 L0 450 Z" fill="#dbe8ff"/></svg>`
+  },
+  {
+    name: 'Снежный лес',
+    photo: 'https://images.unsplash.com/photo-1483921020237-2ff51e8e4b22?auto=format&fit=crop&w=900&q=80',
+    svg: `<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="s3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1630"/><stop offset="1" stop-color="#233b6b"/></linearGradient></defs><rect width="800" height="450" fill="url(#s3)"/><circle cx="620" cy="110" r="40" fill="#fff3c4"/><path d="M0 330 Q120 290 240 325 T480 315 T800 330 L800 450 L0 450 Z" fill="#16264a"/><g fill="#0d1b36"><path d="M120 330 L165 210 L210 330 Z"/><path d="M180 340 L235 190 L290 340 Z"/><path d="M500 335 L555 200 L610 335 Z"/><path d="M580 345 L640 215 L700 345 Z"/></g><path d="M0 365 Q200 335 400 360 T800 355 L800 450 L0 450 Z" fill="#e9f2ff"/></svg>`
   },
   {
     name: 'Снежная деревня',
-    svg: `<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="sky3" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#0a1530"/><stop offset="1" stop-color="#28457a"/>
-        </linearGradient>
-      </defs>
-      <rect width="800" height="450" fill="url(#sky3)"/>
-      <g fill="#fff" opacity=".9">
-        <circle cx="100" cy="80" r="1.4"/><circle cx="300" cy="55" r="1.6"/><circle cx="620" cy="90" r="1.3"/>
-      </g>
-      <path d="M0 350 Q200 310 400 340 T800 330 L800 450 L0 450 Z" fill="#e8f1ff"/>
-      <g>
-        <rect x="160" y="270" width="110" height="80" fill="#15254a"/>
-        <path d="M150 275 L215 220 L280 275 Z" fill="#f2f7ff"/>
-        <rect x="195" y="305" width="24" height="22" fill="#ffd166"/>
-        <rect x="420" y="255" width="130" height="95" fill="#132246"/>
-        <path d="M408 260 L485 195 L562 260 Z" fill="#f2f7ff"/>
-        <rect x="450" y="295" width="26" height="24" fill="#ffd166"/>
-        <rect x="495" y="295" width="26" height="24" fill="#ffd166"/>
-        <rect x="645" y="285" width="95" height="70" fill="#172a50"/>
-        <path d="M635 290 L692 240 L750 290 Z" fill="#f2f7ff"/>
-        <rect x="678" y="312" width="22" height="20" fill="#ffd166"/>
-      </g>
-      <g fill="#fff" opacity=".85">
-        <circle cx="220" cy="215" r="3"/><circle cx="485" cy="190" r="3"/><circle cx="692" cy="235" r="2.6"/>
-      </g>
-    </svg>`
+    photo: 'https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=900&q=80',
+    svg: `<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="s4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1530"/><stop offset="1" stop-color="#28457a"/></linearGradient></defs><rect width="800" height="450" fill="url(#s4)"/><path d="M0 350 Q200 310 400 340 T800 330 L800 450 L0 450 Z" fill="#e8f1ff"/><g><rect x="160" y="270" width="110" height="80" fill="#15254a"/><path d="M150 275 L215 220 L280 275 Z" fill="#f2f7ff"/><rect x="195" y="305" width="24" height="22" fill="#ffd166"/><rect x="420" y="255" width="130" height="95" fill="#132246"/><path d="M408 260 L485 195 L562 260 Z" fill="#f2f7ff"/><rect x="450" y="295" width="26" height="24" fill="#ffd166"/><rect x="495" y="295" width="26" height="24" fill="#ffd166"/></g></svg>`
   },
   {
     name: 'Уютный камин',
-    svg: `<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg">
-      <rect width="800" height="450" fill="#17111c"/>
-      <rect x="180" y="60" width="440" height="330" rx="18" fill="#24182b" stroke="#5b3b4a" stroke-width="6"/>
-      <rect x="250" y="230" width="300" height="140" rx="10" fill="#0d0910"/>
-      <path d="M320 360 Q340 280 400 230 Q460 280 480 360 Z" fill="#ff8a3d"/>
-      <path d="M355 360 Q365 305 400 265 Q435 305 445 360 Z" fill="#ffd166"/>
-      <path d="M378 360 Q385 325 400 305 Q415 325 422 360 Z" fill="#fff3c4"/>
-      <g fill="#ffd166" opacity=".7">
-        <circle cx="330" cy="200" r="2"/><circle cx="470" cy="180" r="2.2"/><circle cx="410" cy="150" r="1.8"/>
-      </g>
-      <rect x="520" y="120" width="120" height="150" rx="8" fill="#1b2438" stroke="#5b3b4a" stroke-width="5"/>
-      <rect x="530" y="130" width="100" height="130" fill="#0e1629"/>
-      <circle cx="580" cy="185" r="22" fill="#f2f7ff" opacity=".85"/>
-      <path d="M120 390 L680 390 L710 450 L90 450 Z" fill="#2a1b2e"/>
-    </svg>`
-  },
-  {
-    name: 'Снеговик и фонарь',
-    svg: `<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="sky5" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#09132b"/><stop offset="1" stop-color="#284475"/>
-        </linearGradient>
-        <radialGradient id="lantern" cx="50%" cy="50%" r="50%">
-          <stop offset="0" stop-color="#ffe08a" stop-opacity=".9"/>
-          <stop offset="1" stop-color="#ffd166" stop-opacity="0"/>
-        </radialGradient>
-      </defs>
-      <rect width="800" height="450" fill="url(#sky5)"/>
-      <path d="M0 360 Q200 320 400 345 T800 335 L800 450 L0 450 Z" fill="#eaf2ff"/>
-      <circle cx="580" cy="180" r="90" fill="url(#lantern)"/>
-      <rect x="576" y="180" width="8" height="190" fill="#101a30"/>
-      <rect x="562" y="130" width="36" height="48" rx="6" fill="#ffd166"/>
-      <path d="M558 130 L580 110 L602 130 Z" fill="#101a30"/>
-      <g>
-        <circle cx="280" cy="290" r="48" fill="#fff"/>
-        <circle cx="280" cy="215" r="34" fill="#fff"/>
-        <circle cx="270" cy="208" r="4" fill="#101a30"/>
-        <circle cx="292" cy="208" r="4" fill="#101a30"/>
-        <path d="M280 214 L292 226 L268 226 Z" fill="#ff8a3d"/>
-        <rect x="248" y="150" width="64" height="14" rx="6" fill="#101a30"/>
-        <rect x="244" y="132" width="72" height="24" rx="8" fill="#101a30"/>
-        <path d="M200 230 L230 205 L260 225" stroke="#5b3b4a" stroke-width="6" fill="none" stroke-linecap="round"/>
-      </g>
-    </svg>`
+    photo: 'https://images.unsplash.com/photo-1513297887119-d46091b24bfa?auto=format&fit=crop&w=900&q=80',
+    svg: `<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#17111c"/><rect x="180" y="60" width="440" height="330" rx="18" fill="#24182b" stroke="#5b3b4a" stroke-width="6"/><rect x="250" y="230" width="300" height="140" rx="10" fill="#0d0910"/><path d="M320 360 Q340 280 400 230 Q460 280 480 360 Z" fill="#ff8a3d"/><path d="M355 360 Q365 305 400 265 Q435 305 445 360 Z" fill="#ffd166"/><path d="M378 360 Q385 325 400 305 Q415 325 422 360 Z" fill="#fff3c4"/></svg>`
   },
   {
     name: 'Новогодняя ёлка',
-    svg: `<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg">
-      <rect width="800" height="450" fill="#0b1224"/>
-      <g fill="#fff" opacity=".8">
-        <circle cx="120" cy="90" r="1.6"/><circle cx="680" cy="110" r="1.4"/><circle cx="200" cy="180" r="1.2"/>
-      </g>
-      <rect x="385" y="360" width="30" height="50" fill="#5b3b2a"/>
-      <path d="M400 90 L520 360 L280 360 Z" fill="#124a3a"/>
-      <path d="M400 170 L560 390 L240 390 Z" fill="#145943"/>
-      <path d="M400 260 L600 420 L200 420 Z" fill="#186b50"/>
-      <g fill="#ffd166">
-        <circle cx="400" cy="110" r="14"/>
-        <circle cx="350" cy="200" r="7"/><circle cx="455" cy="220" r="6"/>
-        <circle cx="320" cy="290" r="8"/><circle cx="480" cy="300" r="7"/>
-        <circle cx="370" cy="340" r="6"/><circle cx="440" cy="365" r="7"/>
-      </g>
-      <g fill="#ff6b9d">
-        <circle cx="385" cy="250" r="6"/><circle cx="420" cy="320" r="6"/><circle cx="340" cy="380" r="5"/>
-      </g>
-      <path d="M0 395 Q200 370 400 390 T800 385 L800 450 L0 450 Z" fill="#e9f2ff"/>
-    </svg>`
+    photo: 'https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=900&q=80',
+    svg: `<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#0b1224"/><rect x="385" y="360" width="30" height="50" fill="#5b3b2a"/><path d="M400 90 L520 360 L280 360 Z" fill="#124a3a"/><path d="M400 170 L560 390 L240 390 Z" fill="#145943"/><path d="M400 260 L600 420 L200 420 Z" fill="#186b50"/><g fill="#ffd166"><circle cx="400" cy="110" r="14"/><circle cx="350" cy="200" r="7"/><circle cx="455" cy="220" r="6"/><circle cx="320" cy="290" r="8"/><circle cx="480" cy="300" r="7"/></g><path d="M0 395 Q200 370 400 390 T800 385 L800 450 L0 450 Z" fill="#e9f2ff"/></svg>`
   },
   {
-    name: 'Звёздная ночь',
-    svg: `<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="sky7" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#030816"/><stop offset="1" stop-color="#142c5a"/>
-        </linearGradient>
-      </defs>
-      <rect width="800" height="450" fill="url(#sky7)"/>
-      <g fill="#fff">
-        <circle cx="90" cy="70" r="1.8"/><circle cx="180" cy="140" r="1.4"/><circle cx="290" cy="60" r="2"/>
-        <circle cx="420" cy="110" r="1.5"/><circle cx="540" cy="60" r="1.7"/><circle cx="700" cy="120" r="1.3"/>
-        <circle cx="120" cy="230" r="1.2"/><circle cx="620" cy="210" r="1.5"/>
-      </g>
-      <path d="M510 160 L650 90" stroke="#fff" stroke-width="2" opacity=".75"/>
-      <circle cx="650" cy="90" r="5" fill="#fff3c4"/>
-      <path d="M0 340 Q160 290 320 335 T640 325 T800 345 L800 450 L0 450 Z" fill="#0b1730"/>
-      <rect x="560" y="250" width="90" height="90" fill="#122146"/>
-      <path d="M545 255 L605 210 L665 255 Z" fill="#e9f2ff"/>
-      <rect x="592" y="285" width="24" height="24" fill="#ffd166"/>
-    </svg>`
+    name: 'Праздничные огни',
+    photo: 'https://images.unsplash.com/photo-1498931299472-f7a63a5a1cfa?auto=format&fit=crop&w=900&q=80',
+    svg: `<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#0a1024"/><g fill="#ffd166"><circle cx="180" cy="160" r="7"/><circle cx="340" cy="110" r="8"/><circle cx="520" cy="170" r="7"/><circle cx="650" cy="120" r="8"/></g><g fill="#ff6b9d"><circle cx="260" cy="220" r="6"/><circle cx="430" cy="190" r="6"/><circle cx="590" cy="230" r="6"/></g><g fill="#7ee8fa"><circle cx="120" cy="250" r="5"/><circle cx="710" cy="220" r="5"/></g><path d="M0 350 Q200 320 400 345 T800 335 L800 450 L0 450 Z" fill="#e9f2ff"/></svg>`
   },
   {
     name: 'Ледяной замок',
-    svg: `<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="sky8" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#07142c"/><stop offset="1" stop-color="#234a7d"/>
-        </linearGradient>
-      </defs>
-      <rect width="800" height="450" fill="url(#sky8)"/>
-      <g fill="#cfefff" stroke="#9ad9ff" stroke-width="3">
-        <path d="M230 360 L230 210 L280 130 L330 210 L330 360 Z"/>
-        <path d="M360 360 L360 170 L410 80 L460 170 L460 360 Z"/>
-        <path d="M490 360 L490 220 L540 145 L590 220 L590 360 Z"/>
-      </g>
-      <g fill="#7ee8fa" opacity=".55">
-        <rect x="265" y="240" width="30" height="46" rx="15"/>
-        <rect x="395" y="200" width="30" height="52" rx="15"/>
-        <rect x="525" y="250" width="30" height="44" rx="15"/>
-      </g>
-      <path d="M0 360 Q200 335 400 355 T800 350 L800 450 L0 450 Z" fill="#e8f1ff"/>
-    </svg>`
+    photo: 'https://images.unsplash.com/photo-1513883049090-d0b7439799bf?auto=format&fit=crop&w=900&q=80',
+    svg: `<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="s8" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#07142c"/><stop offset="1" stop-color="#234a7d"/></linearGradient></defs><rect width="800" height="450" fill="url(#s8)"/><g fill="#cfefff" stroke="#9ad9ff" stroke-width="3"><path d="M230 360 L230 210 L280 130 L330 210 L330 360 Z"/><path d="M360 360 L360 170 L410 80 L460 170 L460 360 Z"/><path d="M490 360 L490 220 L540 145 L590 220 L590 360 Z"/></g><g fill="#7ee8fa" opacity=".55"><rect x="265" y="240" width="30" height="46" rx="15"/><rect x="395" y="200" width="30" height="52" rx="15"/><rect x="525" y="250" width="30" height="44" rx="15"/></g><path d="M0 360 Q200 335 400 355 T800 350 L800 450 L0 450 Z" fill="#e8f1ff"/></svg>`
   },
   {
     name: 'Уютное окно',
-    svg: `<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg">
-      <rect width="800" height="450" fill="#1b1418"/>
-      <rect x="190" y="60" width="420" height="330" rx="16" fill="#2a1b22" stroke="#6b4654" stroke-width="8"/>
-      <rect x="220" y="90" width="360" height="270" fill="#0e1a33"/>
-      <path d="M400 90 L400 360 M220 225 L580 225" stroke="#6b4654" stroke-width="10"/>
-      <circle cx="480" cy="160" r="34" fill="#fff3c4"/>
-      <g fill="#fff"><circle cx="280" cy="140" r="2"/><circle cx="330" cy="190" r="1.6"/><circle cx="520" cy="260" r="2"/></g>
-      <path d="M220 320 Q320 285 400 315 T580 305 L580 360 L220 360 Z" fill="#e9f2ff"/>
-      <rect x="240" y="330" width="70" height="50" rx="8" fill="#ffd166" opacity=".85"/>
-    </svg>`
+    photo: 'https://images.unsplash.com/photo-1543589077-47d81606c1bf?auto=format&fit=crop&w=900&q=80',
+    svg: `<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#1b1418"/><rect x="190" y="60" width="420" height="330" rx="16" fill="#2a1b22" stroke="#6b4654" stroke-width="8"/><rect x="220" y="90" width="360" height="270" fill="#0e1a33"/><path d="M400 90 L400 360 M220 225 L580 225" stroke="#6b4654" stroke-width="10"/><circle cx="480" cy="160" r="34" fill="#fff3c4"/><path d="M220 320 Q320 285 400 315 T580 305 L580 360 L220 360 Z" fill="#e9f2ff"/></svg>`
   },
   {
     name: 'Подарки под снегом',
-    svg: `<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg">
-      <rect width="800" height="450" fill="#0a1530"/>
-      <path d="M0 330 Q200 300 400 325 T800 315 L800 450 L0 450 Z" fill="#eaf2ff"/>
-      <g>
-        <rect x="250" y="260" width="130" height="110" rx="8" fill="#c94b6b"/>
-        <rect x="250" y="290" width="130" height="18" fill="#ffd166"/>
-        <rect x="305" y="260" width="20" height="110" fill="#ffd166"/>
-        <path d="M315 260 Q280 220 255 245 Q280 255 315 260 Q350 220 375 245 Q350 255 315 260 Z" fill="#ffd166"/>
-      </g>
-      <g>
-        <rect x="410" y="285" width="110" height="90" rx="8" fill="#3b6fd4"/>
-        <rect x="410" y="310" width="110" height="14" fill="#7ee8fa"/>
-        <rect x="455" y="285" width="18" height="90" fill="#7ee8fa"/>
-        <path d="M464 285 Q435 250 415 270 Q438 278 464 285 Q493 250 513 270 Q490 278 464 285 Z" fill="#7ee8fa"/>
-      </g>
-      <g fill="#ffd166"><circle cx="560" cy="200" r="4"/><circle cx="230" cy="180" r="3"/><circle cx="640" cy="250" r="3.5"/></g>
-    </svg>`
-  },
-  {
-    name: 'Заснеженные горы',
-    svg: `<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="sky11" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#081226"/><stop offset="1" stop-color="#2c4f86"/>
-        </linearGradient>
-      </defs>
-      <rect width="800" height="450" fill="url(#sky11)"/>
-      <circle cx="150" cy="95" r="30" fill="#fff3c4"/>
-      <path d="M0 360 L180 150 L340 340 L520 120 L720 350 L800 280 L800 450 L0 450 Z" fill="#152a52"/>
-      <path d="M180 150 L235 225 L195 245 L160 220 Z" fill="#eef6ff"/>
-      <path d="M520 120 L590 215 L545 235 L500 205 Z" fill="#eef6ff"/>
-      <path d="M0 380 Q200 350 400 375 T800 365 L800 450 L0 450 Z" fill="#e9f2ff"/>
-      <rect x="620" y="290" width="54" height="46" fill="#122146"/>
-      <path d="M610 295 L647 260 L684 295 Z" fill="#eef6ff"/>
-      <rect x="640" y="308" width="14" height="14" fill="#ffd166"/>
-    </svg>`
-  },
-  {
-    name: 'Волшебный мост',
-    svg: `<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg">
-      <rect width="800" height="450" fill="#09152c"/>
-      <path d="M0 340 Q200 310 400 330 T800 325 L800 450 L0 450 Z" fill="#eaf2ff"/>
-      <path d="M120 360 Q400 210 680 360" stroke="#1c315c" stroke-width="18" fill="none"/>
-      <path d="M120 330 Q400 180 680 330" stroke="#1c315c" stroke-width="8" fill="none"/>
-      <g fill="#ffd166">
-        <circle cx="200" cy="300" r="5"/><circle cx="280" cy="255" r="5"/>
-        <circle cx="360" cy="228" r="5"/><circle cx="440" cy="228" r="5"/>
-        <circle cx="520" cy="255" r="5"/><circle cx="600" cy="300" r="5"/>
-      </g>
-      <g fill="#fff" opacity=".85">
-        <circle cx="130" cy="80" r="1.6"/><circle cx="320" cy="60" r="1.4"/><circle cx="650" cy="90" r="1.7"/>
-      </g>
-    </svg>`
+    photo: 'https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=900&q=80',
+    svg: `<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#0a1530"/><path d="M0 330 Q200 300 400 325 T800 315 L800 450 L0 450 Z" fill="#eaf2ff"/><rect x="250" y="260" width="130" height="110" rx="8" fill="#c94b6b"/><rect x="250" y="290" width="130" height="18" fill="#ffd166"/><rect x="305" y="260" width="20" height="110" fill="#ffd166"/><rect x="410" y="285" width="110" height="90" rx="8" fill="#3b6fd4"/><rect x="410" y="310" width="110" height="14" fill="#7ee8fa"/><rect x="455" y="285" width="18" height="90" fill="#7ee8fa"/></svg>`
   }
 ];
 
-/* Выбор сцены по дню года: меняется каждый день */
-const sceneIndex = Math.abs(now0.getFullYear() * 367 + dayOfYear) % SCENES.length;
-const scene = SCENES[sceneIndex];
-$('scene').innerHTML = scene.svg;
-$('sceneName').textContent = scene.name;
-$('sceneDate').textContent = dateKey;
+let sceneIdx = Math.abs(now0.getFullYear() * 367 + dayOfYear) % LANDSCAPES.length;
+
+function renderScene(idx) {
+  const s = LANDSCAPES[idx];
+  $('sceneSvg').innerHTML = s.svg;
+  const img = $('sceneImg');
+  img.onerror = () => { img.style.display = 'none'; };
+  img.onload = () => { img.style.display = 'block'; };
+  img.style.display = 'block';
+  img.src = s.photo;
+  $('sceneName').textContent = s.name;
+}
+renderScene(sceneIdx);
+
+$('btnNextScene').onclick = () => {
+  sceneIdx = (sceneIdx + 1) % LANDSCAPES.length;
+  renderScene(sceneIdx);
+};
 
 /* =========================================================
    ПОЖЕЛАНИЯ ДНЯ
@@ -557,37 +445,40 @@ const WISHES = [
   'Желаю спокойствия в мыслях, лёгкости в решениях и радости в мелочах.',
   'Пусть каждый новый день приносит что-то хорошее, пусть даже маленькое.'
 ];
-
 const dailyWishIndex = Math.abs(now0.getFullYear() * 131 + dayOfYear) % WISHES.length;
 $('dailyWish').textContent = WISHES[dailyWishIndex];
 
 $('btnAnotherWish').onclick = () => {
   let idx = Math.floor(Math.random() * WISHES.length);
-  if (WISHES[idx] === $('dailyWish').textContent && WISHES.length > 1) {
-    idx = (idx + 1) % WISHES.length;
-  }
+  if (WISHES[idx] === $('dailyWish').textContent && WISHES.length > 1) idx = (idx + 1) % WISHES.length;
   $('dailyWish').textContent = WISHES[idx];
 };
 
 /* =========================================================
-   ФИЛЬТР ПЛОХИХ СЛОВ
+   ФИЛЬТР НЕЖЕЛАТЕЛЬНОГО КОНТЕНТА + САНИТИЗАЦИЯ
    ========================================================= */
 const BAD_PATTERNS = [
-  // русский мат и грубые корни (проверка по нормализованной строке без разделителей)
   /ху[йеёяию]/, /ху[ип]/, /пизд/, /бля/, /бляд/,
   /еб[а-яё]/, /ёб[а-яё]/, /наеб/, /заеб/, /уеб/, /выеб/, /долбоеб/,
-  /сук[аиеуой]/, /сук$/, /сукин/, /сучк/, /сучар/,
+  /сук[аиеуой]/, /сукин/, /сучк/, /сучар/,
   /муда[кч]/, /мудил/, /гандон/, /гондон/, /залуп/, /манда/,
   /шлюх/, /мраз/, /тварь/, /твари/, /ублюд/, /пидор/, /пидар/, /педик/,
   /гнид/, /говн/, /жоп/, /срак/, /похер/, /нахер/, /херня/,
-  // оскорбления
-  /дебил/, /идиот/, /дурак/, /дура$/, /кретин/, /лох$/, /чмо/,
-  /урод/, /скотин/, /сволоч/, /подонок/, /мерзавец/, /отброс/, /быдло/,
-  // английские ругательства
+  /дебил/, /идиот/, /дурак/, /кретин/, /лох$/, /чмо/, /урод/, /скотин/,
+  /сволоч/, /подонок/, /мерзавец/, /отброс/, /быдло/,
   /fuck/, /shit/, /bitch/, /cunt/, /dick/, /cock/, /pussy/, /asshole/,
   /bastard/, /whore/, /slut/, /nigger/, /nigga/, /faggot/, /retard/,
   /motherfuck/, /bullshit/
 ];
+
+function sanitizeText(raw) {
+  return String(raw)
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/[\u200B-\u200F\u202A-\u202E\uFEFF]/g, '')
+    .replace(/[\u0000-\u001F\u007F]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
 
 function normalizeForCheck(str) {
   let s = str.toLowerCase().normalize('NFKC');
@@ -599,18 +490,60 @@ function normalizeForCheck(str) {
   return s.replace(/[^а-яёa-z]/g, '');
 }
 
+function hasLinks(text) {
+  return /https?:\/\/|www\.|t\.me\/|\.ru\b|\.com\b|\.net\b|\.org\b|\.io\b/i.test(text);
+}
+
 function isCleanText(text) {
+  if (hasLinks(text)) return false;
   const norm = normalizeForCheck(text);
   return !BAD_PATTERNS.some(re => re.test(norm));
 }
 
 /* =========================================================
-   СТЕНА ПОЖЕЛАНИЙ (localStorage)
+   ГОРОД ПОЛЬЗОВАТЕЛЯ
    ========================================================= */
-const STORAGE_KEY = 'ny_dobrye_zhelaniya_v1';
+const TZ_CITIES = {
+  'Europe/Moscow':'Москва','Europe/Minsk':'Минск','Europe/Kiev':'Киев','Europe/Kyiv':'Киев',
+  'Europe/Chisinau':'Кишинёв','Europe/Riga':'Рига','Europe/Vilnius':'Вильнюс','Europe/Tallinn':'Таллин',
+  'Europe/Warsaw':'Варшава','Europe/Berlin':'Берлин','Europe/Paris':'Париж','Europe/London':'Лондон',
+  'Asia/Almaty':'Алматы','Asia/Tashkent':'Ташкент','Asia/Bishkek':'Бишкек','Asia/Yerevan':'Ереван',
+  'Asia/Tbilisi':'Тбилиси','Asia/Baku':'Баку','Asia/Yekaterinburg':'Екатеринбург','Asia/Novosibirsk':'Новосибирск',
+  'Asia/Krasnoyarsk':'Красноярск','Asia/Irkutsk':'Иркутск','Asia/Vladivostok':'Владивосток',
+  'Europe/Samara':'Самара','Europe/Kazan':'Казань','Asia/Omsk':'Омск'
+};
+
+function guessCityByTZ() {
+  try {
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+    return TZ_CITIES[tz] || tz.split('/').pop().replace(/_/g,' ') || 'Таинственный город';
+  } catch { return 'Таинственный город'; }
+}
+
+async function detectCity() {
+  const input = $('cityInput');
+  input.value = 'Определяем…';
+  try {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 2500);
+    const res = await fetch('https://ipwho.is/', { signal: ctrl.signal });
+    clearTimeout(timer);
+    const data = await res.json();
+    if (data && data.success && data.city) {
+      input.value = String(data.city).slice(0, 40);
+      return;
+    }
+  } catch {}
+  input.value = guessCityByTZ();
+}
+
+/* =========================================================
+   СТЕНА ПОЖЕЛАНИЙ (localStorage + Firebase REST + URL)
+   ========================================================= */
+const STORAGE_KEY = 'ny_dobrye_zhelaniya_v2';
 const boardEl = $('wishBoard');
 
-function loadWishes() {
+function loadLocal() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     const arr = raw ? JSON.parse(raw) : [];
@@ -618,37 +551,130 @@ function loadWishes() {
   } catch { return []; }
 }
 
-function saveWishes(arr) {
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(arr.slice(0, 60))); } catch {}
+function saveLocal(arr) {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(arr.slice(0, 80))); } catch {}
+}
+
+function decodeWishesFromURL() {
+  try {
+    const params = new URLSearchParams(location.search);
+    const w = params.get('w');
+    if (!w) return null;
+    const json = decodeURIComponent(escape(atob(w.replace(/-/g,'+').replace(/_/g,'/'))));
+    const obj = JSON.parse(json);
+    if (!obj || typeof obj.text !== 'string') return null;
+    const text = sanitizeText(obj.text).slice(0, 140);
+    const city = sanitizeText(obj.city || '').slice(0, 40) || 'От друга';
+    if (text.length < 3 || !isCleanText(text)) return null;
+    return { text, city, ts: Date.now(), date: obj.date || dateKey, fromLink: true };
+  } catch { return null; }
 }
 
 const seedWishes = [
-  { text: 'Пусть новый год будет добрым к тебе и твоим близким!', date: 'сегодня' },
-  { text: 'Счастья, здоровья и уютных зимних вечеров ❄️', date: 'сегодня' }
+  { text: 'Пусть новый год будет добрым к тебе и твоим близким!', city: 'Полярная звезда', ts: Date.now() - 86400000, date: 'вчера' },
+  { text: 'Счастья, здоровья и уютных зимних вечеров ❄️', city: 'Снежный город', ts: Date.now() - 3600000, date: dateKey }
 ];
 
-function renderWishes() {
-  let list = loadWishes();
-  if (!list.length) {
-    list = seedWishes;
-    saveWishes(list);
-  }
+let localList = loadLocal();
+if (!localList.length) {
+  localList = seedWishes.slice();
+  saveLocal(localList);
+}
+const fromURL = decodeWishesFromURL();
+if (fromURL && !localList.some(x => x.text === fromURL.text)) {
+  localList.unshift(fromURL);
+  saveLocal(localList);
+}
+
+async function fetchCloudWishes() {
+  if (!FIREBASE_DB_URL) return null;
+  try {
+    const res = await fetch(FIREBASE_DB_URL.replace(/\/$/, '') + '/wishes.json');
+    if (!res.ok) return null;
+    const data = await res.json();
+    if (!data || typeof data !== 'object') return [];
+    return Object.values(data)
+      .filter(x => x && typeof x.text === 'string')
+      .map(x => ({
+        text: sanitizeText(x.text).slice(0, 140),
+        city: sanitizeText(x.city || 'Неизвестный город').slice(0, 40),
+        ts: Number(x.ts) || Date.now(),
+        date: x.date || ''
+      }))
+      .filter(x => x.text.length >= 3 && isCleanText(x.text))
+      .sort((a, b) => b.ts - a.ts)
+      .slice(0, 80);
+  } catch { return null; }
+}
+
+async function pushCloudWish(item) {
+  if (!FIREBASE_DB_URL) return false;
+  try {
+    const res = await fetch(FIREBASE_DB_URL.replace(/\/$/, '') + '/wishes.json', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(item)
+    });
+    return res.ok;
+  } catch { return false; }
+}
+
+function fmtDate(ts, fallback) {
+  if (fallback) return fallback;
+  if (!ts) return '';
+  try {
+    return new Date(ts).toLocaleString('ru-RU', { day:'numeric', month:'short', hour:'2-digit', minute:'2-digit' });
+  } catch { return ''; }
+}
+
+function renderBoard(list) {
   boardEl.innerHTML = '';
-  list.forEach(item => {
+  list.slice(0, 60).forEach(item => {
     const div = document.createElement('div');
     div.className = 'board-item';
-    const p = document.createElement('div');
-    p.textContent = item.text; // безопасный вывод, без HTML
-    const small = document.createElement('small');
-    small.textContent = item.date || '';
-    div.appendChild(p);
-    div.appendChild(small);
+
+    const txt = document.createElement('div');
+    txt.textContent = item.text; // безопасный вывод
+
+    const meta = document.createElement('div');
+    meta.className = 'board-meta';
+
+    const city = document.createElement('span');
+    city.className = 'city';
+    city.textContent = '📍 ' + (item.city || 'Где-то на Земле');
+
+    const dt = document.createElement('span');
+    dt.textContent = fmtDate(item.ts, item.date);
+
+    meta.appendChild(city);
+    meta.appendChild(dt);
+    div.appendChild(txt);
+    div.appendChild(meta);
     boardEl.appendChild(div);
   });
 }
-renderWishes();
 
+let currentBoard = localList.slice().sort((a,b) => (b.ts||0) - (a.ts||0));
+renderBoard(currentBoard);
+
+async function refreshBoard(showToast = false) {
+  const cloud = await fetchCloudWishes();
+  if (cloud && cloud.length) {
+    currentBoard = cloud;
+  } else {
+    currentBoard = loadLocal().sort((a,b) => (b.ts||0) - (a.ts||0));
+  }
+  renderBoard(currentBoard);
+  if (showToast) showToastMsg(cloud ? 'Стена обновлена (облако)' : 'Стена обновлена (локально)');
+}
+refreshBoard();
+
+setInterval(() => { if (!document.hidden) refreshBoard(); }, 20000);
+$('btnRefresh').onclick = () => refreshBoard(true);
+
+/* ---------- ввод и отправка ---------- */
 const inputEl = $('wishInput');
+const cityEl = $('cityInput');
 const errEl = $('wishError');
 const countEl = $('charCount');
 
@@ -657,31 +683,94 @@ inputEl.addEventListener('input', () => {
   errEl.textContent = '';
 });
 
-$('btnAddWish').onclick = () => {
-  const text = inputEl.value.trim().replace(/\s+/g, ' ');
+$('btnDetectCity').onclick = detectCity;
+cityEl.value = guessCityByTZ();
+detectCity();
+
+const COOLDOWN_MS = 30000;
+let lastPostAt = 0;
+
+$('btnAddWish').onclick = async () => {
+  const raw = inputEl.value;
+  const text = sanitizeText(raw);
+
   if (text.length < 3) {
     errEl.textContent = 'Напиши хотя бы пару слов ✨';
-    inputEl.classList.add('shake');
-    setTimeout(() => inputEl.classList.remove('shake'), 400);
+    shake(inputEl);
+    return;
+  }
+  if (text.length > 140) {
+    errEl.textContent = 'Слишком длинно — максимум 140 символов.';
+    shake(inputEl);
+    return;
+  }
+  if (hasLinks(text)) {
+    errEl.textContent = '🚫 Ссылки в пожеланиях запрещены.';
+    shake(inputEl);
     return;
   }
   if (!isCleanText(text)) {
     errEl.textContent = '🚫 Пожалуйста, только добрые и приличные слова — без мата и грубостей.';
-    inputEl.classList.add('shake');
-    setTimeout(() => inputEl.classList.remove('shake'), 400);
+    shake(inputEl);
     return;
   }
 
-  const list = loadWishes();
-  list.unshift({ text, date: dateKey });
-  saveWishes(list);
-  renderWishes();
+  const nowTs = Date.now();
+  if (nowTs - lastPostAt < COOLDOWN_MS) {
+    const left = Math.ceil((COOLDOWN_MS - (nowTs - lastPostAt)) / 1000);
+    errEl.textContent = `Подожди ${left} сек перед следующим пожеланием.`;
+    return;
+  }
+  lastPostAt = nowTs;
+
+  const city = sanitizeText(cityEl.value).slice(0, 40) || guessCityByTZ();
+  const item = { text, city, ts: nowTs, date: dateKey };
+
+  const pushed = await pushCloudWish(item);
+
+  const list = loadLocal();
+  list.unshift(item);
+  saveLocal(list);
+
+  if (pushed) {
+    await refreshBoard();
+  } else {
+    currentBoard = loadLocal().sort((a,b) => (b.ts||0) - (a.ts||0));
+    renderBoard(currentBoard);
+  }
 
   inputEl.value = '';
   countEl.textContent = '0 / 140';
   errEl.textContent = '';
+  showToastMsg(pushed ? 'Пожелание добавлено на общую стену!' : 'Пожелание сохранено (видно на этом устройстве).');
   burst(60);
 };
+
+$('btnShare').onclick = () => {
+  const text = sanitizeText(inputEl.value) || $('dailyWish').textContent;
+  const city = sanitizeText(cityEl.value) || guessCityByTZ();
+  const payload = JSON.stringify({ text: text.slice(0, 140), city: city.slice(0, 40), date: dateKey });
+  const b64 = btoa(unescape(encodeURIComponent(payload))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  const url = location.origin + location.pathname + '?w=' + b64;
+  navigator.clipboard?.writeText(url).then(
+    () => showToastMsg('Ссылка с пожеланием скопирована!'),
+    () => showToastMsg('Ссылка: ' + url)
+  );
+};
+
+function shake(el) {
+  el.classList.add('shake');
+  setTimeout(() => el.classList.remove('shake'), 400);
+}
+
+let toastTimer = null;
+function showToastMsg(msg) {
+  const t = $('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+}
 
 /* =========================================================
    СНЕГ
@@ -696,14 +785,14 @@ function resize() {
 resize();
 addEventListener('resize', resize);
 
-const N = Math.min(130, Math.floor(innerWidth / 13));
+const N = Math.min(140, Math.floor(innerWidth / 12));
 for (let i = 0; i < N; i++) {
   flakes.push({
     x: Math.random() * W, y: Math.random() * H,
-    r: Math.random() * 2.2 + 0.6,
-    vy: Math.random() * 0.5 + 0.25,
+    r: Math.random() * 2.4 + 0.6,
+    vy: Math.random() * 0.55 + 0.25,
     vx: Math.random() * 0.4 - 0.2,
-    a: Math.random() * 0.6 + 0.25,
+    a: Math.random() * 0.65 + 0.25,
     ph: Math.random() * Math.PI * 2
   });
 }
