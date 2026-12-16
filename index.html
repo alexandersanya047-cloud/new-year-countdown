@@ -1,0 +1,281 @@
+html
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>До Нового года 🎄</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;display:grid;place-items:center;overflow:hidden;
+    background:radial-gradient(120% 90% at 50% 0%,#1b2444 0%,#0a0f1c 55%,#05070d 100%);
+    font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
+    color:#e8eefc;-webkit-font-smoothing:antialiased;
+  }
+
+  /* ---------- снег ---------- */
+  #snow{position:fixed;inset:0;z-index:0;pointer-events:none}
+
+  /* ---------- карточка-калькулятор ---------- */
+  .card{
+    position:relative;z-index:1;width:min(92vw,460px);padding:26px;border-radius:28px;
+    background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.02));
+    border:1px solid rgba(255,255,255,.12);
+    box-shadow:0 30px 80px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.16);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  }
+
+  .screen{
+    position:relative;padding:24px 20px;border-radius:20px;
+    background:linear-gradient(180deg,#0c1220,#0a0f1c);
+    border:1px solid rgba(126,232,250,.15);
+    box-shadow:inset 0 0 50px rgba(126,232,250,.06);
+    overflow:hidden;
+  }
+  .screen::before{
+    content:"";position:absolute;top:-60px;left:50%;transform:translateX(-50%);
+    width:220px;height:120px;border-radius:50%;
+    background:radial-gradient(closest-side,rgba(255,209,102,.28),transparent);
+    filter:blur(20px);pointer-events:none;
+  }
+
+  .label{
+    text-align:center;font-size:11px;letter-spacing:.3em;text-transform:uppercase;
+    color:#7ee8fa;opacity:.85;
+  }
+
+  .days{
+    display:flex;align-items:baseline;justify-content:center;gap:10px;
+    margin:6px 0 2px;
+    font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+  }
+  #days{
+    font-size:clamp(64px,20vw,104px);font-weight:700;line-height:1;
+    color:#ffd166;font-variant-numeric:tabular-nums;
+    text-shadow:0 0 30px rgba(255,209,102,.55),0 0 70px rgba(255,209,102,.22);
+  }
+  #unit{font-size:18px;color:#9fb0d0}
+
+  .time{
+    text-align:center;margin-top:4px;
+    font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+    font-size:clamp(22px,7vw,32px);letter-spacing:.06em;
+    color:#7ee8fa;font-variant-numeric:tabular-nums;
+    text-shadow:0 0 20px rgba(126,232,250,.5);
+  }
+  .time span{display:inline-block}
+  .time i{font-style:normal;opacity:.35;margin:0 4px}
+
+  @keyframes pop{0%{transform:scale(1.3);opacity:.6}100%{transform:scale(1);opacity:1}}
+  .pulse{animation:pop .25s ease-out}
+
+  .progress{
+    margin-top:20px;height:6px;border-radius:99px;
+    background:rgba(255,255,255,.08);overflow:hidden;
+  }
+  #bar{
+    height:100%;width:0;border-radius:99px;
+    background:linear-gradient(90deg,#7ee8fa,#ffd166);
+    box-shadow:0 0 16px rgba(126,232,250,.7);
+    transition:width .6s ease;
+  }
+
+  .target{
+    margin-top:12px;text-align:center;font-size:11px;
+    letter-spacing:.2em;text-transform:uppercase;color:#8b9bbd;
+  }
+
+  /* ---------- клавиши ---------- */
+  .keys{display:flex;gap:10px;margin-top:18px}
+  .keys button{
+    flex:1;padding:14px;font-size:18px;font-family:inherit;cursor:pointer;
+    border-radius:16px;color:#e8eefc;
+    background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.04));
+    border:1px solid rgba(255,255,255,.14);
+    transition:.2s;
+  }
+  .keys button:hover{
+    background:linear-gradient(180deg,rgba(126,232,250,.22),rgba(126,232,250,.06));
+    border-color:rgba(126,232,250,.5);
+    box-shadow:0 0 24px rgba(126,232,250,.25);
+  }
+  .keys button:active{transform:translateY(1px) scale(.98)}
+
+  .foot{
+    margin:16px 0 0;text-align:center;font-size:10px;
+    letter-spacing:.22em;text-transform:uppercase;color:#5c6b8a;
+  }
+
+  /* ---------- конфетти ---------- */
+  .confetti{position:fixed;width:9px;height:14px;border-radius:2px;z-index:5;pointer-events:none}
+</style>
+</head>
+<body>
+
+<canvas id="snow"></canvas>
+
+<main class="card">
+  <div class="screen">
+    <div class="label">до Нового года</div>
+
+    <div class="days">
+      <span id="days">00</span>
+      <span id="unit">дней</span>
+    </div>
+
+    <div class="time">
+      <span id="hours">00</span><i>:</i><span id="minutes">00</span><i>:</i><span id="seconds">00</span>
+    </div>
+
+    <div class="progress"><div id="bar"></div></div>
+    <div class="target" id="target"></div>
+  </div>
+
+  <div class="keys">
+    <button id="btnSnow" title="Вкл/выкл снег">❄</button>
+    <button id="btnConfetti" title="Салют">🎁</button>
+  </div>
+
+  <p class="foot">сделано на вайбе ✨</p>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const daysEl = $('days'), unitEl = $('unit'), hEl = $('hours'),
+      mEl = $('minutes'), sEl = $('seconds'), barEl = $('bar'), targetEl = $('target');
+
+/* --- склонение: 1 день / 2 дня / 5 дней --- */
+const plural = (n, f) => {
+  const a = n % 10, b = n % 100;
+  if (a === 1 && b !== 11) return f[0];
+  if (a >= 2 && a <= 4 && (b < 10 || b >= 20)) return f[1];
+  return f[2];
+};
+
+/* --- ближайший Новый год (1 января следующего года) --- */
+const nextNewYear = () => {
+  const n = new Date();
+  return new Date(n.getFullYear() + 1, 0, 1, 0, 0, 0, 0);
+};
+
+let target = nextNewYear();
+let lastSecond = -1;
+
+function tick() {
+  const now = new Date();
+
+  if (now >= target) {           // 🎉 Новый год наступил
+    target = nextNewYear();
+    burst(140);
+  }
+
+  const total = Math.max(0, Math.floor((target - now) / 1000));
+  const d = Math.floor(total / 86400);
+  const h = Math.floor(total % 86400 / 3600);
+  const m = Math.floor(total % 3600 / 60);
+  const s = total % 60;
+
+  daysEl.textContent = String(d).padStart(2, '0');
+  unitEl.textContent = plural(d, ['день', 'дня', 'дней']);
+  hEl.textContent = String(h).padStart(2, '0');
+  mEl.textContent = String(m).padStart(2, '0');
+  sEl.textContent = String(s).padStart(2, '0');
+
+  if (s !== lastSecond) {        // «пульс» на каждой секунде
+    lastSecond = s;
+    sEl.classList.remove('pulse');
+    void sEl.offsetWidth;
+    sEl.classList.add('pulse');
+  }
+
+  /* прогресс года */
+  const start = new Date(target.getFullYear() - 1, 0, 1);
+  const p = (now - start) / (target - start) * 100;
+  barEl.style.width = Math.max(0, Math.min(100, p)) + '%';
+
+  targetEl.textContent = 'до ' + target.toLocaleDateString('ru-RU',
+    { day: 'numeric', month: 'long', year: 'numeric' });
+}
+
+tick();
+setInterval(tick, 250);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
+
+/* ---------- снег ---------- */
+const canvas = $('snow'), ctx = canvas.getContext('2d');
+let W, H, flakes = [], snowOn = true;
+
+function resize() {
+  W = canvas.width = innerWidth;
+  H = canvas.height = innerHeight;
+}
+resize();
+addEventListener('resize', resize);
+
+const N = Math.min(150, Math.floor(innerWidth / 12));
+for (let i = 0; i < N; i++) {
+  flakes.push({
+    x: Math.random() * W, y: Math.random() * H,
+    r: Math.random() * 2.2 + 0.6,
+    vy: Math.random() * 0.5 + 0.25,
+    vx: Math.random() * 0.4 - 0.2,
+    a: Math.random() * 0.6 + 0.25,
+    ph: Math.random() * Math.PI * 2
+  });
+}
+
+function drawSnow() {
+  ctx.clearRect(0, 0, W, H);
+  if (snowOn) {
+    for (const f of flakes) {
+      f.ph += 0.01;
+      f.y += f.vy;
+      f.x += f.vx + Math.sin(f.ph) * 0.3;
+      if (f.y > H + 5) { f.y = -5; f.x = Math.random() * W; }
+      if (f.x > W + 5) f.x = -5;
+      if (f.x < -5) f.x = W + 5;
+
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.r, 0, 7);
+      ctx.fillStyle = `rgba(255,255,255,${f.a})`;
+      ctx.fill();
+    }
+  }
+  requestAnimationFrame(drawSnow);
+}
+drawSnow();
+
+/* ---------- конфетти ---------- */
+function burst(n = 90) {
+  const colors = ['#ffd166', '#7ee8fa', '#ff6b9d', '#a78bfa', '#5eead4', '#ffffff'];
+  for (let i = 0; i < n; i++) {
+    const p = document.createElement('div');
+    p.className = 'confetti';
+    p.style.background = colors[i % colors.length];
+    p.style.left = (50 + (Math.random() * 40 - 20)) + 'vw';
+    p.style.top = '50vh';
+    document.body.appendChild(p);
+
+    const dx = (Math.random() - 0.5) * innerWidth * 0.9;
+    const dy = -Math.random() * innerHeight * 0.5 - 50;
+    const rot = Math.random() * 1080 - 540;
+
+    p.animate([
+      { transform: 'translate(0,0) rotate(0deg)', opacity: 1 },
+      { transform: `translate(${dx}px,${dy}px) rotate(${rot * .4}deg)`, opacity: 1, offset: .5 },
+      { transform: `translate(${dx * 1.2}px,${innerHeight * .7}px) rotate(${rot}deg)`, opacity: 0 }
+    ], {
+      duration: 1600 + Math.random() * 900,
+      easing: 'cubic-bezier(.15,.7,.3,1)'
+    }).onfinish = () => p.remove();
+  }
+}
+
+/* ---------- кнопки ---------- */
+$('btnSnow').onclick = () => { snowOn = !snowOn; };
+$('btnConfetti').onclick = () => burst(120);
+</script>
+</body>
+</html>
