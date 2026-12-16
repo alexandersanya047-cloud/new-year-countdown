@@ -35,7 +35,9 @@
   @keyframes blobA{0%{transform:translate(0,0) scale(1)}100%{transform:translate(60px,40px) scale(1.15)}}
   @keyframes blobB{0%{transform:translate(0,0) scale(1)}100%{transform:translate(-50px,-30px) scale(1.1)}}
 
-  #snow{position:fixed;inset:0;z-index:0;pointer-events:none}
+  /* снег поверх всего контента: z-index выше карточки, ниже тоста и панели онлайна */
+  #snow{position:fixed;inset:0;z-index:15;pointer-events:none}
+  #fw{position:fixed;inset:0;z-index:4;pointer-events:none}
 
   .card{
     position:relative;z-index:1;width:min(96vw,580px);padding:22px;border-radius:32px;
@@ -679,7 +681,8 @@ function renderBoard(list) {
 async function fetchCloudWishes() {
   if (!FIREBASE_DB_URL) return [];
   try {
-    const res = await fetch(FB + '/wishes.json');
+    /* экономный запрос: только последние 50 записей по индексу ts */
+    const res = await fetch(FB + '/wishes.json?orderBy="ts"&limitToLast=50');
     if (!res.ok) return null;
     const data = await res.json();
     if (!data || typeof data !== 'object') return [];
@@ -723,7 +726,7 @@ async function deleteCloudWishes() {
   if (!FIREBASE_DB_URL) return;
   try {
     const res = await fetch(FB + '/wishes.json');
-    if (!res.ok) return;
+    if (!res.ok) return; /* правила могут запрещать удаление — это нормально */
     const data = await res.json();
     if (!data || typeof data !== 'object') return;
     const ids = Object.keys(data);
@@ -769,28 +772,9 @@ async function performWipe() {
   }, 500);
 }
 
-function startAutoCleanTimer() {
-  const startedAt = Date.now();
-  setInterval(() => {
-    const elapsed = Date.now() - startedAt;
-    const remaining = Math.max(0, Math.ceil((CLEAN_INTERVAL - (elapsed % CLEAN_INTERVAL)) / 1000));
-
-    if (!isWiping) {
-      cleanTimerEl.textContent = '🧹 ' + remaining + 'с';
-      cleanTimerEl.classList.toggle('warn', remaining <= 5);
-    }
-
-    if (elapsed >= CLEAN_INTERVAL && !isWiping) {
-      // сбрасываем цикл
-      startedAt = Date.now(); // нельзя менять const, поэтому используем ниже объект
-    }
-  }, 250);
-}
-
-/* Используем объект для таймера, чтобы корректно сбрасывать */
+/* таймер очистки (устранённая мёртвая функция startAutoCleanTimer не нужна) */
 const wipeState = {
-  startedAt: Date.now(),
-  timerId: null
+  startedAt: Date.now()
 };
 
 function tickCleanTimer() {
@@ -806,9 +790,9 @@ function tickCleanTimer() {
     }
   }
 }
-wipeState.timerId = setInterval(tickCleanTimer, 200);
+setInterval(tickCleanTimer, 200);
 
-/* Первичная загрузка и периодический опрос новых пожеланий (раз в 3 сек) */
+/* первичная загрузка и периодический опрос новых пожеланий (раз в 3 сек) */
 pollWishes(false);
 setInterval(() => { if (!document.hidden) pollWishes(false); }, 3000);
 
@@ -915,7 +899,7 @@ function showToastMsg(msg) {
 }
 
 /* =========================================================
-   СНЕГ
+   СНЕГ (по всей странице, поверх контента)
    ========================================================= */
 const canvas = $('snow'), ctx = canvas.getContext('2d');
 let W, H, flakes = [], snowOn = true;
@@ -927,11 +911,11 @@ function resize() {
 resize();
 addEventListener('resize', resize);
 
-const N = Math.min(140, Math.floor(innerWidth / 12));
+const N = Math.min(200, Math.floor(innerWidth / 9)); /* густой снег */
 for (let i = 0; i < N; i++) {
   flakes.push({
     x: Math.random() * W, y: Math.random() * H,
-    r: Math.random() * 2.4 + 0.6,
+    r: Math.random() * 3.2 + 0.9,           /* чуть крупнее снежинки */
     vy: Math.random() * 0.55 + 0.25,
     vx: Math.random() * 0.4 - 0.2,
     a: Math.random() * 0.65 + 0.25,
@@ -988,8 +972,98 @@ function burst(n = 90) {
   }
 }
 
-$('btnSnow').onclick = () => { snowOn = !snowOn; };
-$('btnConfetti').onclick = () => burst(120);
+/* =========================================================
+   САЛЮТ: за 60 секунд до полуночи + демо по кнопке
+   ========================================================= */
+const fw = document.createElement('canvas');
+fw.id = 'fw';
+document.body.appendChild(fw);
+const fctx = fw.getContext('2d');
+function resizeFw(){ fw.width = innerWidth; fw.height = innerHeight; }
+resizeFw(); addEventListener('resize', resizeFw);
+
+let rockets = [], sparks = [], saluting = false;
+const FW_COLORS = ['#ff4d4d','#ffd166','#4dff88','#4da6ff','#e04dff','#ffffff'];
+
+function launchRocket(){
+  rockets.push({
+    x: fw.width * (0.15 + Math.random() * 0.7),
+    y: fw.height + 10,
+    vy: -(fw.height * 0.013 + Math.random() * fw.height * 0.006),
+    color: FW_COLORS[Math.floor(Math.random() * FW_COLORS.length)]
+  });
+}
+
+function explode(x, y, color){
+  const n = 60 + Math.floor(Math.random() * 40);
+  for(let i = 0; i < n; i++){
+    const a = Math.random() * Math.PI * 2;
+    const sp = 2 + Math.random() * 4.5;
+    sparks.push({
+      x, y,
+      vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
+      life: 60 + Math.random() * 40,
+      color: Math.random() < 0.8 ? color : '#fff'
+    });
+  }
+}
+
+function drawFw(){
+  fctx.clearRect(0, 0, fw.width, fw.height);
+  fctx.globalCompositeOperation = 'lighter';
+  for(let i = rockets.length - 1; i >= 0; i--){
+    const r = rockets[i];
+    r.y += r.vy;
+    r.vy += fw.height * 0.00016;
+    fctx.fillStyle = r.color;
+    fctx.beginPath(); fctx.arc(r.x, r.y, 2.5, 0, Math.PI * 2); fctx.fill();
+    if(r.vy > -fw.height * 0.003){
+      explode(r.x, r.y, r.color);
+      rockets.splice(i, 1);
+    }
+  }
+  for(let i = sparks.length - 1; i >= 0; i--){
+    const s = sparks[i];
+    s.x += s.vx; s.y += s.vy;
+    s.vy += 0.04; s.vx *= 0.985; s.vy *= 0.985;
+    s.life--;
+    fctx.globalAlpha = Math.max(0, s.life / 100);
+    fctx.fillStyle = s.color;
+    fctx.beginPath(); fctx.arc(s.x, s.y, 2, 0, Math.PI * 2); fctx.fill();
+    if(s.life <= 0) sparks.splice(i, 1);
+  }
+  fctx.globalAlpha = 1;
+  requestAnimationFrame(drawFw);
+}
+drawFw();
+
+function fireworkVolley(count = 5){
+  for(let i = 0; i < count; i++) setTimeout(launchRocket, i * 180);
+}
+
+function checkMidnight(){
+  const now = new Date();
+  /* ДЛЯ ТЕСТА замените следующую строку на:
+     const ny = new Date(now.getTime() + 30000);
+     и через 30 секунд увидите салют. После теста верните строку обратно. */
+  const ny = new Date(now.getFullYear() + 1, 0, 1);
+  const left = (ny - now) / 1000;
+  if(left <= 60 && left > 0 && !saluting){
+    saluting = true;
+    const barrage = setInterval(() => { if(Math.random() < 0.45) launchRocket(); }, 250);
+    setTimeout(() => {
+      clearInterval(barrage);
+      fireworkVolley(8);
+      saluting = false;
+      showToastMsg('🎆 С Новым годом!');
+    }, 61000);
+  }
+}
+setInterval(checkMidnight, 1000);
+checkMidnight();
+
+/* кнопка 🎁 — конфетти + демо-залп салюта */
+$('btnConfetti').onclick = () => { burst(120); fireworkVolley(4); };
 
 /* =========================================================
    ОНЛАЙН / ЧЕЛОВЕЧКИ
@@ -1217,6 +1291,7 @@ async function initSnowball() {
   setInterval(() => { if (!document.hidden) pollSnowball(); }, 4000);
 }
 
+$('btnSnow').onclick = () => { snowOn = !snowOn; };
 $('btnSnowball').onclick = sendSnowball;
 initSnowball();
 </script>
