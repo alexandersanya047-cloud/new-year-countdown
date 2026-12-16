@@ -3,10 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: https://images.unsplash.com; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self' https://ipwho.is https://wishes-dd8d7-default-rtdb.europe-west1.firebasedatabase.app; base-uri 'none'; form-action 'none'; frame-ancestors 'none';">
 <title>До Нового года 🎄 — яркая открытка и пожелания</title>
-<meta name="description" content="Красочный счётчик дней до Нового года: пейзаж дня, добрые пожелания и общая стена слов с городами.">
+<meta name="description" content="Красочный счётчик дней до Нового года: пейзаж дня, добрые пожелания, реакции и общая стена с городами.">
 <style>
+  @property --border-angle {
+    syntax: '<angle>';
+    initial-value: 0deg;
+    inherits: false;
+  }
   :root{
     --line:rgba(255,255,255,.15);
     --gold:#ffd166;
@@ -35,9 +43,21 @@
   @keyframes blobA{0%{transform:translate(0,0) scale(1)}100%{transform:translate(60px,40px) scale(1.15)}}
   @keyframes blobB{0%{transform:translate(0,0) scale(1)}100%{transform:translate(-50px,-30px) scale(1.1)}}
 
-  /* снег поверх всего контента: выше карточки, ниже тоста и панели онлайна */
-  #snow{position:fixed;inset:0;z-index:15;pointer-events:none}
-  #fw{position:fixed;inset:0;z-index:4;pointer-events:none}
+  #parallaxLayer{
+    position:fixed;inset:-8%;z-index:0;pointer-events:none;overflow:hidden;
+    will-change:transform;
+  }
+  #parallaxLayer .orb{
+    position:absolute;border-radius:50%;filter:blur(70px);opacity:.38;
+    animation:orbFloat 14s ease-in-out infinite alternate;
+  }
+  #parallaxLayer .o1{width:280px;height:280px;left:6%;top:10%;background:#7ee8fa}
+  #parallaxLayer .o2{width:240px;height:240px;right:8%;top:18%;background:#ff6b9d;animation-delay:-4s}
+  #parallaxLayer .o3{width:320px;height:320px;left:30%;bottom:8%;background:#a78bfa;animation-delay:-8s}
+  #parallaxLayer .o4{width:200px;height:200px;right:22%;bottom:20%;background:#ffd166;animation-delay:-2s}
+  @keyframes orbFloat{from{transform:translate(0,0) scale(1)}to{transform:translate(30px,-20px) scale(1.1)}}
+
+  #snow{position:fixed;inset:0;z-index:0;pointer-events:none}
 
   .card{
     position:relative;z-index:1;width:min(96vw,580px);padding:22px;border-radius:32px;
@@ -46,6 +66,19 @@
     box-shadow:0 30px 90px rgba(0,0,0,.65),0 0 70px rgba(126,232,250,.10),inset 0 1px 0 rgba(255,255,255,.22);
     backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
   }
+  .card::before{
+    content:"";position:absolute;inset:-2px;border-radius:34px;padding:2px;
+    --border-angle:0deg;
+    background:conic-gradient(from var(--border-angle),
+      rgba(126,232,250,0), #7ee8fa, #a78bfa, #ff6b9d, #ffd166, rgba(126,232,250,0));
+    -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor;
+    mask-composite:exclude;
+    animation:borderSpin 8s linear infinite;
+    pointer-events:none;z-index:-1;
+    filter:drop-shadow(0 0 16px rgba(126,232,250,.25));
+  }
+  @keyframes borderSpin{to{--border-angle:360deg}}
 
   .garland{display:flex;justify-content:center;gap:10px;margin:-4px 0 12px}
   .garland span{width:12px;height:12px;border-radius:50%;animation:blink 1.8s infinite ease-in-out;box-shadow:0 0 14px currentColor}
@@ -173,9 +206,7 @@
     max-height:260px;overflow:auto;padding-right:4px;
     transition:opacity .25s ease, transform .25s ease, filter .25s ease;
   }
-  .board.wiping .board-item{
-    animation:wipeOut .45s ease-in forwards;
-  }
+  .board.wiping .board-item{animation:wipeOut .45s ease-in forwards}
   @keyframes wipeOut{
     0%{opacity:1;transform:none;filter:none}
     100%{opacity:0;transform:translateY(-26px) scale(.82) rotate(-2deg);filter:blur(4px)}
@@ -190,13 +221,21 @@
   @keyframes itemIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
   .board-meta{display:flex;justify-content:space-between;gap:8px;margin-top:6px;font-size:10.5px;color:#94a6c9;letter-spacing:.04em}
   .board-meta .city{color:var(--gold)}
+  .reactions{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+  .react-btn{
+    display:inline-flex;align-items:center;gap:4px;padding:4px 8px;border-radius:999px;
+    font-size:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);
+    color:#dbe7ff;cursor:pointer;transition:.15s;font-family:inherit;
+  }
+  .react-btn:hover{background:rgba(126,232,250,.18);border-color:rgba(126,232,250,.5);transform:translateY(-1px)}
+  .react-btn.active{background:rgba(255,209,102,.22);border-color:rgba(255,209,102,.6);color:#fff;box-shadow:0 0 14px rgba(255,209,102,.25)}
   .board-empty{
     padding:16px 12px;text-align:center;font-size:13px;color:#9fb2d8;
     border:1px dashed rgba(255,255,255,.18);border-radius:16px;background:rgba(255,255,255,.025);
   }
 
-  .keys{display:flex;gap:10px;margin-top:16px}
-  .keys button{flex:1;padding:14px;font-size:15px;display:flex;align-items:center;justify-content:center;gap:6px}
+  .keys{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+  .keys button{flex:1;min-width:70px;padding:14px;font-size:15px;display:flex;align-items:center;justify-content:center;gap:6px}
   .keys .btn-snowball{
     background:linear-gradient(180deg,rgba(126,232,250,.25),rgba(59,130,246,.12));
     border-color:rgba(126,232,250,.5);
@@ -214,7 +253,6 @@
   }
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
-  /* ---------- нижняя панель онлайна ---------- */
   .online-bar{
     position:fixed;left:0;right:0;bottom:0;z-index:20;
     display:flex;flex-direction:column;align-items:center;gap:4px;
@@ -240,7 +278,6 @@
   @keyframes personIn{from{transform:translateY(8px) scale(.5);opacity:0}to{transform:none;opacity:1}}
   .people .more{font-size:11px;color:#9fb0d0;margin-left:2px;white-space:nowrap}
 
-  /* ---------- снежок ---------- */
   .snowball-fly{
     position:fixed;width:30px;height:30px;border-radius:50%;z-index:30;pointer-events:none;
     box-shadow:0 0 22px rgba(255,255,255,.85), inset -4px -4px 8px rgba(126,200,255,.65);
@@ -252,6 +289,13 @@
 </style>
 </head>
 <body>
+
+<div id="parallaxLayer" aria-hidden="true">
+  <span class="orb o1"></span>
+  <span class="orb o2"></span>
+  <span class="orb o3"></span>
+  <span class="orb o4"></span>
+</div>
 
 <canvas id="snow"></canvas>
 
@@ -311,6 +355,11 @@
     </div>
 
     <div class="city-row">
+      <span class="hint">👤 Имя:</span>
+      <input id="nameInput" maxlength="24" placeholder="Необязательно">
+    </div>
+
+    <div class="city-row">
       <span class="hint">📍 Город:</span>
       <input id="cityInput" maxlength="40" placeholder="Определяется автоматически…">
       <button id="btnDetectCity" type="button" style="padding:8px 10px;font-size:12px">Определить</button>
@@ -339,6 +388,7 @@
     <button id="btnSnow" title="Вкл/выкл снег" type="button">❄</button>
     <button id="btnSnowball" class="btn-snowball" title="Кинуть снежок" type="button">❄ Кинуть снежок</button>
     <button id="btnConfetti" title="Салют" type="button">🎁</button>
+    <button id="btnMute" title="Звук" type="button">🔊</button>
   </div>
 
   <p class="foot">сделано на вайбе ✨</p>
@@ -365,6 +415,19 @@ const daysEl = $('days'), unitEl = $('unit'), hEl = $('hours'),
    ========================================================= */
 const FIREBASE_DB_URL = "https://wishes-dd8d7-default-rtdb.europe-west1.firebasedatabase.app/";
 const FB = FIREBASE_DB_URL.replace(/\/$/, '');
+const CLEAN_INTERVAL = 20000;
+
+const PALETTE = ['#ff6b9d','#ffd166','#5eead4','#a78bfa','#7ee8fa','#f472b6','#34d399','#fb923c','#60a5fa','#facc15'];
+let myPid = localStorage.getItem('ny_pid');
+if (!myPid) {
+  myPid = 'p_' + Math.random().toString(36).slice(2, 10);
+  localStorage.setItem('ny_pid', myPid);
+}
+let myColor = localStorage.getItem('ny_color');
+if (!myColor || !/^#[0-9a-fA-F]{6}$/.test(myColor)) {
+  myColor = PALETTE[Math.floor(Math.random() * PALETTE.length)];
+  localStorage.setItem('ny_color', myColor);
+}
 
 /* ---------- склонение ---------- */
 const plural = (n, f) => {
@@ -614,14 +677,19 @@ async function detectCity() {
 }
 
 /* =========================================================
-   СТЕНА ПОЖЕЛАНИЙ (самоочистка раз в 20 секунд)
+   СТЕНА ПОЖЕЛАНИЙ (общий 20-секундный цикл)
    ========================================================= */
-const STORAGE_KEY = 'ny_dobrye_zhelaniya_v3';
+const STORAGE_KEY = 'ny_dobrye_zhelaniya_v4';
 const boardEl = $('wishBoard');
 const cleanTimerEl = $('cleanTimer');
-const CLEAN_INTERVAL = 20000;
-let lastCleanTime = Date.now();
+let currentBoard = [];
+let reactionsMap = {};
 let isWiping = false;
+let lastWipeCycle = Math.floor(Date.now() / CLEAN_INTERVAL) * CLEAN_INTERVAL;
+
+function cycleStartNow() {
+  return Math.floor(Date.now() / CLEAN_INTERVAL) * CLEAN_INTERVAL;
+}
 
 function loadLocal() {
   try {
@@ -648,6 +716,7 @@ function fmtDate(ts, fallback) {
 }
 
 function renderBoard(list) {
+  currentBoard = list.slice();
   boardEl.innerHTML = '';
   if (!list.length) {
     renderEmptyBoard();
@@ -665,7 +734,10 @@ function renderBoard(list) {
 
     const city = document.createElement('span');
     city.className = 'city';
-    city.textContent = '📍 ' + (item.city || 'Где-то на Земле');
+    const parts = [];
+    if (item.name) parts.push('👤 ' + item.name);
+    parts.push('📍 ' + (item.city || 'Где-то на Земле'));
+    city.textContent = parts.join(' • ');
 
     const dt = document.createElement('span');
     dt.textContent = fmtDate(item.ts, item.date);
@@ -674,18 +746,66 @@ function renderBoard(list) {
     meta.appendChild(dt);
     div.appendChild(txt);
     div.appendChild(meta);
+
+    if (item.id) {
+      const r = reactionsMap[item.id] || {};
+      const defs = [['heart','❤️'], ['party','🎉'], ['snow','❄️']];
+      const reactionsDiv = document.createElement('div');
+      reactionsDiv.className = 'reactions';
+      defs.forEach(([key, emoji]) => {
+        const map = r[key] || {};
+        const count = Object.keys(map).length;
+        const mine = !!map[myPid];
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'react-btn' + (mine ? ' active' : '');
+        btn.textContent = emoji + (count ? ' ' + count : '');
+        btn.title = mine ? 'Убрать реакцию' : 'Поставить реакцию';
+        btn.addEventListener('click', () => toggleReaction(item.id, key));
+        reactionsDiv.appendChild(btn);
+      });
+      div.appendChild(reactionsDiv);
+    }
+
     boardEl.appendChild(div);
   });
+}
+
+async function fetchReactions() {
+  if (!FB) return;
+  try {
+    const res = await fetch(FB + '/reactions.json');
+    if (res.ok) {
+      const data = await res.json();
+      reactionsMap = data && typeof data === 'object' ? data : {};
+    }
+  } catch {}
+}
+
+async function toggleReaction(wishId, key) {
+  if (!FB || !wishId) return;
+  const r = reactionsMap[wishId] || {};
+  const mine = !!(r[key] && r[key][myPid]);
+  const url = FB + '/reactions/' + encodeURIComponent(wishId) + '/' + key + '/' + encodeURIComponent(myPid) + '.json';
+  try {
+    if (mine) await fetch(url, { method: 'DELETE' });
+    else await fetch(url, { method: 'PUT', body: 'true' });
+  } catch {}
+  if (!reactionsMap[wishId]) reactionsMap[wishId] = {};
+  if (!reactionsMap[wishId][key]) reactionsMap[wishId][key] = {};
+  if (mine) delete reactionsMap[wishId][key][myPid];
+  else reactionsMap[wishId][key][myPid] = true;
+  renderBoard(currentBoard);
 }
 
 async function fetchCloudWishes() {
   if (!FIREBASE_DB_URL) return [];
   try {
-    /* экономный запрос: только последние 50 записей по индексу ts */
-    const res = await fetch(FB + '/wishes.json?orderBy="ts"&limitToLast=50');
+    const res = await fetch(FB + '/wishes.json');
     if (!res.ok) return null;
     const data = await res.json();
     if (!data || typeof data !== 'object') return [];
+    const cycleStart = cycleStartNow();
     const nowTs = Date.now();
     return Object.entries(data)
       .filter(([id, x]) => x && typeof x.text === 'string')
@@ -693,14 +813,15 @@ async function fetchCloudWishes() {
         id,
         text: sanitizeText(x.text).slice(0, 140),
         city: sanitizeText(x.city || 'Неизвестный город').slice(0, 40),
+        name: sanitizeText(x.name || '').slice(0, 24),
         ts: Number(x.ts) || 0,
         date: x.date || ''
       }))
       .filter(x =>
         x.text.length >= 3 &&
         isCleanText(x.text) &&
-        x.ts >= lastCleanTime &&
-        (nowTs - x.ts) < CLEAN_INTERVAL + 3000
+        x.ts >= cycleStart &&
+        (nowTs - x.ts) < CLEAN_INTERVAL + 5000
       )
       .sort((a, b) => b.ts - a.ts)
       .slice(0, 80);
@@ -708,61 +829,73 @@ async function fetchCloudWishes() {
 }
 
 async function pushCloudWish(item) {
-  if (!FIREBASE_DB_URL) return false;
+  if (!FIREBASE_DB_URL) return null;
+  const id = 'w_' + myPid + '_' + item.ts;
   try {
-    const res = await fetch(FB + '/wishes.json', {
-      method: 'POST',
+    const res = await fetch(FB + '/wishes/' + encodeURIComponent(id) + '.json', {
+      method: 'PUT',
       body: JSON.stringify(item)
     });
-    if (!res.ok) console.warn('Firebase write error:', res.status, await res.text());
-    return res.ok;
+    if (!res.ok) {
+      console.warn('Firebase write error:', res.status, await res.text());
+      return null;
+    }
+    return id;
   } catch (e) {
     console.warn('Firebase fetch error:', e);
-    return false;
+    return null;
   }
 }
 
-async function deleteCloudWishes() {
+async function deleteCloudWishes(cutoffTs) {
   if (!FIREBASE_DB_URL) return;
   try {
     const res = await fetch(FB + '/wishes.json');
-    if (!res.ok) return; /* правила могут запрещать удаление — это нормально */
+    if (!res.ok) return;
     const data = await res.json();
     if (!data || typeof data !== 'object') return;
-    const ids = Object.keys(data);
-    await Promise.all(ids.map(id =>
-      fetch(FB + '/wishes/' + encodeURIComponent(id) + '.json', { method: 'DELETE' }).catch(() => {})
-    ));
+    const ids = Object.entries(data)
+      .filter(([id, x]) => x && typeof x.ts === 'number' && x.ts < cutoffTs)
+      .map(([id]) => id);
+    await Promise.all(ids.map(id => Promise.all([
+      fetch(FB + '/wishes/' + encodeURIComponent(id) + '.json', { method: 'DELETE' }).catch(() => {}),
+      fetch(FB + '/reactions/' + encodeURIComponent(id) + '.json', { method: 'DELETE' }).catch(() => {})
+    ])));
   } catch {}
 }
 
 async function pollWishes(showToast = false) {
   if (isWiping) return;
   const cloud = await fetchCloudWishes();
+  await fetchReactions();
+  const cycleStart = cycleStartNow();
+  const localCurrent = loadLocal().filter(x => (x.ts || 0) >= cycleStart);
+  let list = [];
   if (cloud !== null) {
-    const combined = cloud.length ? cloud : loadLocal().filter(x => x.ts >= lastCleanTime);
-    renderBoard(combined);
-    if (showToast) showToastMsg(cloud.length ? 'Стена обновлена (облако)' : 'Стена пуста');
+    const localUnsent = localCurrent.filter(x => !x.id);
+    list = cloud.concat(localUnsent).sort((a, b) => (b.ts || 0) - (a.ts || 0)).slice(0, 80);
   } else {
-    const localOnly = loadLocal().filter(x => x.ts >= lastCleanTime);
-    renderBoard(localOnly);
-    if (showToast) showToastMsg('Стена обновлена (локально)');
+    list = localCurrent.sort((a, b) => (b.ts || 0) - (a.ts || 0));
   }
+  renderBoard(list);
+  if (showToast) showToastMsg(cloud !== null ? (list.length ? 'Стена обновлена (облако)' : 'Стена пуста') : 'Стена обновлена (локально)');
 }
 
-async function performWipe() {
+async function performWipe(cutoffTs) {
   if (isWiping) return;
   isWiping = true;
-
   boardEl.classList.add('wiping');
 
   setTimeout(async () => {
-    lastCleanTime = Date.now();
-    localStorage.removeItem(STORAGE_KEY);
+    const keptLocal = loadLocal().filter(x => (x.ts || 0) >= cutoffTs);
+    if (keptLocal.length) saveLocal(keptLocal);
+    else localStorage.removeItem(STORAGE_KEY);
+
+    reactionsMap = {};
     boardEl.innerHTML = '';
     renderEmptyBoard();
 
-    await deleteCloudWishes();
+    await deleteCloudWishes(cutoffTs);
 
     setTimeout(() => {
       boardEl.classList.remove('wiping');
@@ -772,32 +905,34 @@ async function performWipe() {
   }, 500);
 }
 
-const wipeState = {
-  startedAt: Date.now()
-};
-
 function tickCleanTimer() {
+  const now = Date.now();
+  const cycleStart = Math.floor(now / CLEAN_INTERVAL) * CLEAN_INTERVAL;
+  const elapsed = now - cycleStart;
+  const remaining = Math.max(0, Math.ceil((CLEAN_INTERVAL - elapsed) / 1000));
+
   if (!isWiping) {
-    const elapsed = Date.now() - wipeState.startedAt;
-    const remaining = Math.max(0, Math.ceil((CLEAN_INTERVAL - elapsed) / 1000));
     cleanTimerEl.textContent = '🧹 ' + remaining + 'с';
     cleanTimerEl.classList.toggle('warn', remaining <= 5);
+  }
 
-    if (elapsed >= CLEAN_INTERVAL) {
-      wipeState.startedAt = Date.now();
-      performWipe();
-    }
+  if (cycleStart > lastWipeCycle) {
+    lastWipeCycle = cycleStart;
+    performWipe(cycleStart);
   }
 }
+tickCleanTimer();
 setInterval(tickCleanTimer, 200);
 
-pollWishes(false);
+renderBoard([]);
+deleteCloudWishes(cycleStartNow()).finally(() => { pollWishes(false); });
 setInterval(() => { if (!document.hidden) pollWishes(false); }, 3000);
 
 $('btnRefresh').onclick = () => pollWishes(true);
 
 /* ---------- ввод и отправка ---------- */
 const inputEl = $('wishInput');
+const nameEl = $('nameInput');
 const cityEl = $('cityInput');
 const errEl = $('wishError');
 const countEl = $('charCount');
@@ -807,11 +942,16 @@ inputEl.addEventListener('input', () => {
   errEl.textContent = '';
 });
 
+nameEl.value = localStorage.getItem('ny_name') || '';
+nameEl.addEventListener('input', () => {
+  localStorage.setItem('ny_name', nameEl.value.slice(0, 24));
+});
+
 $('btnDetectCity').onclick = detectCity;
 cityEl.value = guessCityByTZ();
 detectCity();
 
-const COOLDOWN_MS = 30000;
+const COOLDOWN_MS = 10000;
 let lastPostAt = 0;
 
 $('btnAddWish').onclick = async () => {
@@ -848,21 +988,21 @@ $('btnAddWish').onclick = async () => {
   lastPostAt = nowTs;
 
   const city = sanitizeText(cityEl.value).slice(0, 40) || guessCityByTZ();
-  const item = { text, city, ts: nowTs, date: dateKey };
+  const name = sanitizeText(nameEl.value).slice(0, 24);
 
-  const pushed = await pushCloudWish(item);
+  const payload = { text, city, ts: nowTs, date: dateKey };
+  if (name) payload.name = name;
+
+  const pushedId = await pushCloudWish(payload);
+  const localItem = { ...payload };
+  if (pushedId) localItem.id = pushedId;
 
   const list = loadLocal();
-  list.unshift(item);
+  list.unshift(localItem);
   saveLocal(list);
 
-  if (pushed) {
-    await pollWishes(false);
-    showToastMsg('Пожелание добавлено! Оно будет на стене до следующей очистки.');
-  } else {
-    await pollWishes(false);
-    showToastMsg('Пожелание сохранено локально. Проверь правила Firebase.');
-  }
+  await pollWishes(false);
+  showToastMsg(pushedId ? 'Пожелание добавлено! Оно будет на стене до следующей очистки.' : 'Пожелание сохранено локально. Проверь правила Firebase.');
 
   inputEl.value = '';
   countEl.textContent = '0 / 140';
@@ -897,130 +1037,120 @@ function showToastMsg(msg) {
 }
 
 /* =========================================================
-   СНЕГ v3: кристаллы + звёздочки + пыль, вся страница
+   ЗВУК СНЕЖКА
    ========================================================= */
-(function () {
-  const cnv = document.getElementById('snow');
-  const c2d = cnv.getContext('2d');
-  let sw, sh, particles = [];
-  let snowEnabled = true;
+let audioCtx = null;
+let soundMuted = localStorage.getItem('ny_muted') === '1';
 
-  function sizeCanvas() {
-    sw = cnv.width = window.innerWidth;
-    sh = cnv.height = window.innerHeight;
+function ensureAudio() {
+  if (!audioCtx) {
+    try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); }
+    catch { audioCtx = null; }
   }
-  sizeCanvas();
-  window.addEventListener('resize', sizeCanvas);
+  return audioCtx;
+}
 
-  const COUNT = Math.min(110, Math.floor(window.innerWidth / 11));
+function playSnowballSound() {
+  if (soundMuted) return;
+  const ctx = ensureAudio();
+  if (!ctx) return;
+  if (ctx.state === 'suspended') ctx.resume().catch(() => {});
 
-  for (let i = 0; i < COUNT; i++) {
-    const roll = Math.random();
-    // 25% крупные кристаллы, 20% звёздочки, 55% мелкая пыль
-    const kind = roll < 0.25 ? 'crystal' : roll < 0.45 ? 'star' : 'dust';
-    particles.push({
-      kind,
-      x: Math.random() * sw,
-      y: Math.random() * sh,
-      r: kind === 'crystal' ? 4 + Math.random() * 6
-         : kind === 'star' ? 2 + Math.random() * 2.5
-         : 0.6 + Math.random() * 1.8,
-      vy: kind === 'crystal' ? 0.3 + Math.random() * 0.45
-         : kind === 'star' ? 0.25 + Math.random() * 0.4
-         : 0.2 + Math.random() * 0.4,
-      sway: Math.random() * 0.4 - 0.2,
-      alpha: 0.35 + Math.random() * 0.5,
-      rot: Math.random() * Math.PI * 2,
-      spin: (0.004 + Math.random() * 0.012) * (Math.random() < 0.5 ? 1 : -1),
-      ph: Math.random() * Math.PI * 2
-    });
+  const now = ctx.currentTime;
+
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.type = 'sine';
+  osc.frequency.setValueAtTime(650, now);
+  osc.frequency.exponentialRampToValueAtTime(140, now + 0.18);
+  gain.gain.setValueAtTime(0.0001, now);
+  gain.gain.exponentialRampToValueAtTime(0.12, now + 0.02);
+  gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.22);
+  osc.connect(gain).connect(ctx.destination);
+  osc.start(now);
+  osc.stop(now + 0.24);
+
+  const bufferSize = Math.floor(ctx.sampleRate * 0.12);
+  const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+  const data = buffer.getChannelData(0);
+  for (let i = 0; i < bufferSize; i++) {
+    data[i] = (Math.random() * 2 - 1) * (1 - i / bufferSize);
   }
+  const noise = ctx.createBufferSource();
+  noise.buffer = buffer;
+  const filter = ctx.createBiquadFilter();
+  filter.type = 'lowpass';
+  filter.frequency.value = 1200;
+  const nGain = ctx.createGain();
+  nGain.gain.setValueAtTime(0.08, now + 0.2);
+  nGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.34);
+  noise.connect(filter).connect(nGain).connect(ctx.destination);
+  noise.start(now + 0.2);
+}
 
-  // кристалл: 6 лучей, на каждом по две веточки под 60 градусов
-  function paintCrystal(p) {
-    c2d.save();
-    c2d.translate(p.x, p.y);
-    c2d.rotate(p.rot);
-    c2d.strokeStyle = 'rgba(235,245,255,' + p.alpha + ')';
-    c2d.lineWidth = 1.3;
-    c2d.lineCap = 'round';
-    c2d.beginPath();
-    const R = p.r;
-    for (let i = 0; i < 6; i++) {
-      const ang = i * Math.PI / 3;
-      const ux = Math.cos(ang), uy = Math.sin(ang);
-      c2d.moveTo(0, 0);
-      c2d.lineTo(ux * R, uy * R);
-      const branches = [0.45, 0.75];
-      for (const t of branches) {
-        const bx = ux * R * t, by = uy * R * t;
-        const bl = R * (1 - t) * 0.8;
-        c2d.moveTo(bx, by);
-        c2d.lineTo(bx + Math.cos(ang + Math.PI / 3) * bl, by + Math.sin(ang + Math.PI / 3) * bl);
-        c2d.moveTo(bx, by);
-        c2d.lineTo(bx + Math.cos(ang - Math.PI / 3) * bl, by + Math.sin(ang - Math.PI / 3) * bl);
-      }
-    }
-    c2d.stroke();
-    c2d.fillStyle = 'rgba(255,255,255,' + (p.alpha * 0.4) + ')';
-    c2d.beginPath();
-    c2d.arc(0, 0, R * 0.2, 0, Math.PI * 2);
-    c2d.fill();
-    c2d.restore();
+function updateMuteButton() {
+  const btn = $('btnMute');
+  if (!btn) return;
+  btn.textContent = soundMuted ? '🔇' : '🔊';
+  btn.title = soundMuted ? 'Звук выключен' : 'Звук включён';
+}
+updateMuteButton();
+
+$('btnMute').onclick = () => {
+  soundMuted = !soundMuted;
+  localStorage.setItem('ny_muted', soundMuted ? '1' : '0');
+  updateMuteButton();
+  if (!soundMuted) {
+    const ctx = ensureAudio();
+    if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {});
   }
+};
 
-  // звёздочка: крест из четырёх лучей
-  function paintStar(p) {
-    c2d.save();
-    c2d.translate(p.x, p.y);
-    c2d.rotate(p.rot);
-    c2d.strokeStyle = 'rgba(255,255,255,' + p.alpha + ')';
-    c2d.lineWidth = 1;
-    c2d.lineCap = 'round';
-    c2d.beginPath();
-    const R = p.r;
-    for (let i = 0; i < 4; i++) {
-      const ang = i * Math.PI / 2;
-      c2d.moveTo(0, 0);
-      c2d.lineTo(Math.cos(ang) * R, Math.sin(ang) * R);
-    }
-    c2d.stroke();
-    c2d.restore();
-  }
+/* =========================================================
+   СНЕГ
+   ========================================================= */
+const canvas = $('snow'), ctx = canvas.getContext('2d');
+let W, H, flakes = [], snowOn = true;
 
-  function paintDust(p) {
-    c2d.beginPath();
-    c2d.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-    c2d.fillStyle = 'rgba(255,255,255,' + p.alpha + ')';
-    c2d.fill();
-  }
+function resize() {
+  W = canvas.width = innerWidth;
+  H = canvas.height = innerHeight;
+}
+resize();
+addEventListener('resize', resize);
 
-  function frame() {
-    c2d.clearRect(0, 0, sw, sh);
-    if (snowEnabled) {
-      for (const p of particles) {
-        p.ph += 0.012;
-        p.y += p.vy;
-        p.x += p.sway + Math.sin(p.ph) * 0.35;
-        p.rot += p.spin;
-        if (p.y > sh + 12) { p.y = -12; p.x = Math.random() * sw; }
-        if (p.x > sw + 12) p.x = -12;
-        if (p.x < -12) p.x = sw + 12;
-
-        if (p.kind === 'crystal') paintCrystal(p);
-        else if (p.kind === 'star') paintStar(p);
-        else paintDust(p);
-      }
-    }
-    requestAnimationFrame(frame);
-  }
-  frame();
-
-  // кнопка ❄ управляет этим снегом
-  document.getElementById('btnSnow').addEventListener('click', function () {
-    snowEnabled = !snowEnabled;
+const N = Math.min(140, Math.floor(innerWidth / 12));
+for (let i = 0; i < N; i++) {
+  flakes.push({
+    x: Math.random() * W, y: Math.random() * H,
+    r: Math.random() * 2.4 + 0.6,
+    vy: Math.random() * 0.55 + 0.25,
+    vx: Math.random() * 0.4 - 0.2,
+    a: Math.random() * 0.65 + 0.25,
+    ph: Math.random() * Math.PI * 2
   });
-})();
+}
+
+function drawSnow() {
+  ctx.clearRect(0, 0, W, H);
+  if (snowOn) {
+    for (const f of flakes) {
+      f.ph += 0.01;
+      f.y += f.vy;
+      f.x += f.vx + Math.sin(f.ph) * 0.3;
+      if (f.y > H + 5) { f.y = -5; f.x = Math.random() * W; }
+      if (f.x > W + 5) f.x = -5;
+      if (f.x < -5) f.x = W + 5;
+
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.r, 0, 7);
+      ctx.fillStyle = `rgba(255,255,255,${f.a})`;
+      ctx.fill();
+    }
+  }
+  requestAnimationFrame(drawSnow);
+}
+drawSnow();
 
 /* =========================================================
    КОНФЕТТИ
@@ -1050,114 +1180,12 @@ function burst(n = 90) {
   }
 }
 
-/* =========================================================
-   САЛЮТ: за 60 секунд до полуночи + демо по кнопке
-   ========================================================= */
-const fw = document.createElement('canvas');
-fw.id = 'fw';
-document.body.appendChild(fw);
-const fctx = fw.getContext('2d');
-function resizeFw(){ fw.width = innerWidth; fw.height = innerHeight; }
-resizeFw(); addEventListener('resize', resizeFw);
-
-let rockets = [], sparks = [], saluting = false;
-const FW_COLORS = ['#ff4d4d','#ffd166','#4dff88','#4da6ff','#e04dff','#ffffff'];
-
-function launchRocket(){
-  rockets.push({
-    x: fw.width * (0.15 + Math.random() * 0.7),
-    y: fw.height + 10,
-    vy: -(fw.height * 0.013 + Math.random() * fw.height * 0.006),
-    color: FW_COLORS[Math.floor(Math.random() * FW_COLORS.length)]
-  });
-}
-
-function explode(x, y, color){
-  const n = 60 + Math.floor(Math.random() * 40);
-  for(let i = 0; i < n; i++){
-    const a = Math.random() * Math.PI * 2;
-    const sp = 2 + Math.random() * 4.5;
-    sparks.push({
-      x, y,
-      vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
-      life: 60 + Math.random() * 40,
-      color: Math.random() < 0.8 ? color : '#fff'
-    });
-  }
-}
-
-function drawFw(){
-  fctx.clearRect(0, 0, fw.width, fw.height);
-  fctx.globalCompositeOperation = 'lighter';
-  for(let i = rockets.length - 1; i >= 0; i--){
-    const r = rockets[i];
-    r.y += r.vy;
-    r.vy += fw.height * 0.00016;
-    fctx.fillStyle = r.color;
-    fctx.beginPath(); fctx.arc(r.x, r.y, 2.5, 0, Math.PI * 2); fctx.fill();
-    if(r.vy > -fw.height * 0.003){
-      explode(r.x, r.y, r.color);
-      rockets.splice(i, 1);
-    }
-  }
-  for(let i = sparks.length - 1; i >= 0; i--){
-    const s = sparks[i];
-    s.x += s.vx; s.y += s.vy;
-    s.vy += 0.04; s.vx *= 0.985; s.vy *= 0.985;
-    s.life--;
-    fctx.globalAlpha = Math.max(0, s.life / 100);
-    fctx.fillStyle = s.color;
-    fctx.beginPath(); fctx.arc(s.x, s.y, 2, 0, Math.PI * 2); fctx.fill();
-    if(s.life <= 0) sparks.splice(i, 1);
-  }
-  fctx.globalAlpha = 1;
-  requestAnimationFrame(drawFw);
-}
-drawFw();
-
-function fireworkVolley(count = 5){
-  for(let i = 0; i < count; i++) setTimeout(launchRocket, i * 180);
-}
-
-function checkMidnight(){
-  const now = new Date();
-  /* ДЛЯ ТЕСТА замените следующую строку на:
-     const ny = new Date(now.getTime() + 30000);
-     и через 30 секунд увидите салют. После теста верните строку обратно. */
-  const ny = new Date(now.getFullYear() + 1, 0, 1);
-  const left = (ny - now) / 1000;
-  if(left <= 60 && left > 0 && !saluting){
-    saluting = true;
-    const barrage = setInterval(() => { if(Math.random() < 0.45) launchRocket(); }, 250);
-    setTimeout(() => {
-      clearInterval(barrage);
-      fireworkVolley(8);
-      saluting = false;
-      showToastMsg('🎆 С Новым годом!');
-    }, 61000);
-  }
-}
-setInterval(checkMidnight, 1000);
-checkMidnight();
-
-/* кнопка 🎁 — конфетти + демо-залп салюта */
-$('btnConfetti').onclick = () => { burst(120); fireworkVolley(4); };
+$('btnSnow').onclick = () => { snowOn = !snowOn; };
+$('btnConfetti').onclick = () => burst(120);
 
 /* =========================================================
    ОНЛАЙН / ЧЕЛОВЕЧКИ
    ========================================================= */
-const PALETTE = ['#ff6b9d','#ffd166','#5eead4','#a78bfa','#7ee8fa','#f472b6','#34d399','#fb923c','#60a5fa','#facc15'];
-let myPid = localStorage.getItem('ny_pid');
-if (!myPid) {
-  myPid = 'p_' + Math.random().toString(36).slice(2, 10);
-  localStorage.setItem('ny_pid', myPid);
-}
-let myColor = localStorage.getItem('ny_color');
-if (!myColor || !/^#[0-9a-fA-F]{6}$/.test(myColor)) {
-  myColor = PALETTE[Math.floor(Math.random() * PALETTE.length)];
-  localStorage.setItem('ny_color', myColor);
-}
-
 const peopleRow = $('peopleRow');
 const onlineCountEl = $('onlineCount');
 let presenceMap = {};
@@ -1284,6 +1312,8 @@ function splat(x, y, color) {
 }
 
 function throwSnowballVisual(color = '#ffffff', city = '') {
+  playSnowballSound();
+
   const ball = document.createElement('div');
   ball.className = 'snowball-fly';
   ball.style.background = `radial-gradient(circle at 35% 35%, #ffffff, ${color} 65%, #9ecbff)`;
@@ -1371,6 +1401,27 @@ async function initSnowball() {
 
 $('btnSnowball').onclick = sendSnowball;
 initSnowball();
+
+/* =========================================================
+   ПАРАЛЛАКС
+   ========================================================= */
+const parallaxLayer = $('parallaxLayer');
+let targetX = 0, targetY = 0, curX = 0, curY = 0;
+
+document.addEventListener('mousemove', (e) => {
+  targetX = (e.clientX / innerWidth - 0.5) * 2;
+  targetY = (e.clientY / innerHeight - 0.5) * 2;
+});
+
+function parallaxTick() {
+  curX += (targetX - curX) * 0.06;
+  curY += (targetY - curY) * 0.06;
+  if (parallaxLayer) {
+    parallaxLayer.style.transform = `translate3d(${(-curX * 18).toFixed(2)}px, ${(-curY * 18).toFixed(2)}px, 0)`;
+  }
+  requestAnimationFrame(parallaxTick);
+}
+parallaxTick();
 </script>
 </body>
 </html>
