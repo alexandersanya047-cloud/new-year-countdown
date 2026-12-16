@@ -15,7 +15,7 @@
   *{box-sizing:border-box}
   html,body{min-height:100%}
   body{
-    margin:0;padding:22px 12px 96px;
+    margin:0;padding:22px 12px 110px;
     display:flex;flex-direction:column;align-items:center;gap:18px;
     background:
       radial-gradient(85% 55% at 10% 0%,rgba(255,107,157,.24),transparent 60%),
@@ -162,7 +162,7 @@
   .confetti{position:fixed;width:9px;height:14px;border-radius:2px;z-index:5;pointer-events:none}
 
   .toast{
-    position:fixed;left:50%;bottom:78px;transform:translateX(-50%) translateY(20px);
+    position:fixed;left:50%;bottom:92px;transform:translateX(-50%) translateY(20px);
     background:rgba(10,18,36,.96);border:1px solid rgba(126,232,250,.4);color:#e8f4ff;
     padding:10px 16px;border-radius:14px;font-size:13px;z-index:25;opacity:0;
     transition:.3s;pointer-events:none;box-shadow:0 12px 32px rgba(0,0,0,.55);
@@ -172,22 +172,26 @@
   /* ---------- нижняя панель онлайна ---------- */
   .online-bar{
     position:fixed;left:0;right:0;bottom:0;z-index:20;
-    display:flex;align-items:center;justify-content:center;gap:12px;
-    padding:8px 14px;
-    background:linear-gradient(180deg,rgba(8,14,28,.5),rgba(8,14,28,.94));
+    display:flex;flex-direction:column;align-items:center;gap:4px;
+    padding:6px 12px 8px;
+    background:linear-gradient(180deg,rgba(8,14,28,.35),rgba(8,14,28,.95));
     backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
-    border-top:1px solid rgba(255,255,255,.12);
-    box-shadow:0 -12px 40px rgba(0,0,0,.35);
+    border-top:1px solid rgba(255,255,255,.14);
+    box-shadow:0 -12px 40px rgba(0,0,0,.45);
     font-size:12px;color:#cfe0ff;
   }
+  .online-top{display:flex;align-items:center;gap:8px}
   .online-dot{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 12px #22c55e;animation:pulseDot 1.6s infinite;flex:none}
   @keyframes pulseDot{0%,100%{opacity:.45;transform:scale(.85)}50%{opacity:1;transform:scale(1.15)}}
   .online-label{white-space:nowrap}
   .online-label b{color:#fff}
-  .people{display:flex;align-items:flex-end;gap:4px;max-width:58vw;overflow:hidden;padding:2px 0}
-  .person{display:inline-flex;animation:personIn .3s ease-out}
-  .person svg{display:block;filter:drop-shadow(0 0 6px rgba(255,255,255,.15))}
-  @keyframes personIn{from{transform:translateY(6px) scale(.6);opacity:0}to{transform:none;opacity:1}}
+  .people{
+    display:flex;align-items:flex-end;justify-content:center;gap:6px;
+    max-width:92vw;overflow:hidden;padding:2px 4px;min-height:30px;
+  }
+  .person{display:inline-flex;animation:personIn .3s ease-out;position:relative}
+  .person svg{display:block;filter:drop-shadow(0 0 8px rgba(255,255,255,.2))}
+  @keyframes personIn{from{transform:translateY(8px) scale(.5);opacity:0}to{transform:none;opacity:1}}
   .people .more{font-size:11px;color:#9fb0d0;margin-left:2px;white-space:nowrap}
 </style>
 </head>
@@ -278,8 +282,10 @@
 </main>
 
 <div class="online-bar" id="onlineBar" aria-live="polite">
-  <span class="online-dot"></span>
-  <span class="online-label">Онлайн: <b id="onlineCount">1</b></span>
+  <div class="online-top">
+    <span class="online-dot"></span>
+    <span class="online-label">Онлайн: <b id="onlineCount">1</b></span>
+  </div>
   <div class="people" id="peopleRow"></div>
 </div>
 
@@ -869,7 +875,7 @@ $('btnConfetti').onclick = () => burst(120);
 const PALETTE = ['#ff6b9d','#ffd166','#5eead4','#a78bfa','#7ee8fa','#f472b6','#34d399','#fb923c','#60a5fa','#facc15'];
 let myPid = localStorage.getItem('ny_pid');
 if (!myPid) {
-  myPid = 'p_' + (window.crypto && crypto.randomUUID ? crypto.randomUUID().slice(0,8) : Math.random().toString(36).slice(2,10));
+  myPid = 'p_' + Math.random().toString(36).slice(2, 10);
   localStorage.setItem('ny_pid', myPid);
 }
 let myColor = localStorage.getItem('ny_color');
@@ -881,43 +887,28 @@ if (!myColor || !/^#[0-9a-fA-F]{6}$/.test(myColor)) {
 const peopleRow = $('peopleRow');
 const onlineCountEl = $('onlineCount');
 let presenceMap = {};
-let serverOffset = 0;
-
-async function syncServerTime() {
-  try {
-    const r = await fetch(FB + '/.info/serverTimeOffset.json');
-    if (r.ok) {
-      const v = await r.json();
-      if (typeof v === 'number') serverOffset = v;
-    }
-  } catch {}
-}
-const serverNow = () => Date.now() + serverOffset;
 
 function personSvg(color, isMe) {
-  return `<svg width="15" height="19" viewBox="0 0 15 19" xmlns="http://www.w3.org/2000/svg">
-    <circle cx="7.5" cy="4.5" r="3.6" fill="${color}" ${isMe?'stroke="#fff" stroke-width="1.2"':''}/>
-    <path d="M1.5 18 Q1.5 10.5 7.5 10.5 Q13.5 10.5 13.5 18 Z" fill="${color}" ${isMe?'stroke="#fff" stroke-width="1.2"':''}/>
+  return `<svg width="20" height="26" viewBox="0 0 20 26" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="10" cy="6" r="4.5" fill="${color}" ${isMe ? 'stroke="#ffffff" stroke-width="1.3"' : ''}/>
+    <path d="M2 25 Q2 14 10 14 Q18 14 18 25 Z" fill="${color}" ${isMe ? 'stroke="#ffffff" stroke-width="1.3"' : ''}/>
   </svg>`;
 }
 
 function renderPeople() {
-  const now = serverNow();
+  const now = Date.now();
   const entries = Object.entries(presenceMap).filter(([id, p]) =>
-    p && typeof p.lastSeen === 'number' && (now - p.lastSeen) < 35000
+    p && typeof p.lastSeen === 'number' && (now - p.lastSeen) < 40000
   );
 
   if (!entries.some(([id]) => id === myPid)) {
     entries.push([myPid, { lastSeen: now, color: myColor }]);
   }
 
-  entries.sort((a, b) => (a[0] === myPid ? -1 : 0) - (b[0] === myPid ? -1 : 0));
-
-  const count = entries.length;
-  onlineCountEl.textContent = count;
+  onlineCountEl.textContent = entries.length;
   peopleRow.innerHTML = '';
 
-  const maxShow = 22;
+  const maxShow = 24;
   entries.slice(0, maxShow).forEach(([id, p]) => {
     const span = document.createElement('span');
     span.className = 'person';
@@ -925,20 +916,20 @@ function renderPeople() {
     span.innerHTML = personSvg(p.color || '#7ee8fa', id === myPid);
     peopleRow.appendChild(span);
   });
-  if (count > maxShow) {
+
+  if (entries.length > maxShow) {
     const more = document.createElement('span');
     more.className = 'more';
-    more.textContent = '+' + (count - maxShow);
+    more.textContent = '+' + (entries.length - maxShow);
     peopleRow.appendChild(more);
   }
 }
 
 async function sendPresence() {
-  if (!FIREBASE_DB_URL) return;
   try {
     const res = await fetch(FB + '/presence/' + myPid + '.json', {
       method: 'PUT',
-      body: JSON.stringify({ lastSeen: serverNow(), color: myColor })
+      body: JSON.stringify({ lastSeen: Date.now(), color: myColor })
     });
     if (!res.ok) console.warn('presence write error:', res.status);
   } catch (e) {
@@ -947,7 +938,6 @@ async function sendPresence() {
 }
 
 async function fetchPresence() {
-  if (!FIREBASE_DB_URL) return;
   try {
     const res = await fetch(FB + '/presence.json');
     if (res.ok) {
@@ -962,18 +952,17 @@ async function fetchPresence() {
   renderPeople();
 }
 
-async function initPresence() {
-  renderPeople();
-  await syncServerTime();
-  await sendPresence();
-  await fetchPresence();
+function initPresence() {
+  renderPeople(); // сразу показываем себя, даже если сеть тормозит
+  sendPresence();
+  fetchPresence();
 
   setInterval(() => {
     if (!document.hidden) {
       sendPresence();
       fetchPresence();
     }
-  }, 8000);
+  }, 7000);
 
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden) {
@@ -988,6 +977,7 @@ async function initPresence() {
     } catch {}
   });
 }
+
 initPresence();
 </script>
 </body>
