@@ -156,14 +156,28 @@
   .shake{animation:shake .35s}
   @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 
-  .board-head{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
+  .board-head{display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:8px}
   .board-title{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--cyan)}
+  .board-controls{display:flex;align-items:center;gap:6px}
+  .clean-timer{
+    font-size:11px;padding:5px 9px;border-radius:99px;
+    background:rgba(126,232,250,.14);border:1px solid rgba(126,232,250,.35);
+    color:#bff3ff;white-space:nowrap;transition:.2s;
+  }
+  .clean-timer.warn{background:rgba(255,107,157,.25);border-color:rgba(255,107,157,.6);color:#ffd1e0}
+
   .board{
     margin-top:10px;display:flex;flex-direction:column;gap:9px;
     max-height:260px;overflow:auto;padding-right:4px;
     transition:opacity .25s ease, transform .25s ease, filter .25s ease;
   }
-  .board.clearing{opacity:0;transform:translateY(8px);filter:blur(3px)}
+  .board.wiping .board-item{
+    animation:wipeOut .45s ease-in forwards;
+  }
+  @keyframes wipeOut{
+    0%{opacity:1;transform:none;filter:none}
+    100%{opacity:0;transform:translateY(-26px) scale(.82) rotate(-2deg);filter:blur(4px)}
+  }
   .board-item{
     padding:11px 12px;border-radius:16px;
     background:linear-gradient(135deg,rgba(255,255,255,.085),rgba(255,255,255,.03));
@@ -174,6 +188,10 @@
   @keyframes itemIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
   .board-meta{display:flex;justify-content:space-between;gap:8px;margin-top:6px;font-size:10.5px;color:#94a6c9;letter-spacing:.04em}
   .board-meta .city{color:var(--gold)}
+  .board-empty{
+    padding:16px 12px;text-align:center;font-size:13px;color:#9fb2d8;
+    border:1px dashed rgba(255,255,255,.18);border-radius:16px;background:rgba(255,255,255,.025);
+  }
 
   .keys{display:flex;gap:10px;margin-top:16px}
   .keys button{flex:1;padding:14px;font-size:15px;display:flex;align-items:center;justify-content:center;gap:6px}
@@ -307,7 +325,10 @@
 
     <div class="board-head">
       <span class="board-title">Стена добрых пожеланий</span>
-      <button id="btnRefresh" type="button" style="padding:6px 10px;font-size:11px">Обновить</button>
+      <div class="board-controls">
+        <span class="clean-timer" id="cleanTimer">🧹 20с</span>
+        <button id="btnRefresh" type="button" style="padding:5px 9px;font-size:11px">Обновить</button>
+      </div>
     </div>
     <div class="board" id="wishBoard"></div>
   </div>
@@ -591,10 +612,14 @@ async function detectCity() {
 }
 
 /* =========================================================
-   СТЕНА ПОЖЕЛАНИЙ
+   СТЕНА ПОЖЕЛАНИЙ (самоочистка раз в 20 секунд)
    ========================================================= */
-const STORAGE_KEY = 'ny_dobrye_zhelaniya_v2';
+const STORAGE_KEY = 'ny_dobrye_zhelaniya_v3';
 const boardEl = $('wishBoard');
+const cleanTimerEl = $('cleanTimer');
+const CLEAN_INTERVAL = 20000;
+let lastCleanTime = Date.now();
+let isWiping = false;
 
 function loadLocal() {
   try {
@@ -608,73 +633,8 @@ function saveLocal(arr) {
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(arr.slice(0, 80))); } catch {}
 }
 
-function decodeWishesFromURL() {
-  try {
-    const params = new URLSearchParams(location.search);
-    const w = params.get('w');
-    if (!w) return null;
-    const json = decodeURIComponent(escape(atob(w.replace(/-/g,'+').replace(/_/g,'/'))));
-    const obj = JSON.parse(json);
-    if (!obj || typeof obj.text !== 'string') return null;
-    const text = sanitizeText(obj.text).slice(0, 140);
-    const city = sanitizeText(obj.city || '').slice(0, 40) || 'От друга';
-    if (text.length < 3 || !isCleanText(text)) return null;
-    return { text, city, ts: Date.now(), date: obj.date || dateKey, fromLink: true };
-  } catch { return null; }
-}
-
-const seedWishes = [
-  { text: 'Пусть новый год будет добрым к тебе и твоим близким!', city: 'Полярная звезда', ts: Date.now() - 86400000, date: 'вчера' },
-  { text: 'Счастья, здоровья и уютных зимних вечеров ❄️', city: 'Снежный город', ts: Date.now() - 3600000, date: dateKey }
-];
-
-let localList = loadLocal();
-if (!localList.length) {
-  localList = seedWishes.slice();
-  saveLocal(localList);
-}
-const fromURL = decodeWishesFromURL();
-if (fromURL && !localList.some(x => x.text === fromURL.text)) {
-  localList.unshift(fromURL);
-  saveLocal(localList);
-}
-
-async function fetchCloudWishes() {
-  if (!FIREBASE_DB_URL) return null;
-  try {
-    const res = await fetch(FB + '/wishes.json');
-    if (!res.ok) return null;
-    const data = await res.json();
-    if (!data || typeof data !== 'object') return [];
-    return Object.values(data)
-      .filter(x => x && typeof x.text === 'string')
-      .map(x => ({
-        text: sanitizeText(x.text).slice(0, 140),
-        city: sanitizeText(x.city || 'Неизвестный город').slice(0, 40),
-        ts: Number(x.ts) || Date.now(),
-        date: x.date || ''
-      }))
-      .filter(x => x.text.length >= 3 && isCleanText(x.text))
-      .sort((a, b) => b.ts - a.ts)
-      .slice(0, 80);
-  } catch { return null; }
-}
-
-async function pushCloudWish(item) {
-  if (!FIREBASE_DB_URL) return false;
-  try {
-    const res = await fetch(FB + '/wishes.json', {
-      method: 'POST',
-      body: JSON.stringify(item)
-    });
-    if (!res.ok) {
-      console.warn('Firebase write error:', res.status, await res.text());
-    }
-    return res.ok;
-  } catch (e) {
-    console.warn('Firebase fetch error:', e);
-    return false;
-  }
+function renderEmptyBoard() {
+  boardEl.innerHTML = '<div class="board-empty">✨ Стена очищается каждые 20 секунд. Успей оставить доброе пожелание!</div>';
 }
 
 function fmtDate(ts, fallback) {
@@ -687,6 +647,10 @@ function fmtDate(ts, fallback) {
 
 function renderBoard(list) {
   boardEl.innerHTML = '';
+  if (!list.length) {
+    renderEmptyBoard();
+    return;
+  }
   list.slice(0, 60).forEach(item => {
     const div = document.createElement('div');
     div.className = 'board-item';
@@ -712,41 +676,143 @@ function renderBoard(list) {
   });
 }
 
-let currentBoard = localList.slice().sort((a,b) => (b.ts||0) - (a.ts||0));
-renderBoard(currentBoard);
-
-let refreshing = false;
-async function refreshBoard(showToast = false) {
-  if (refreshing) return;
-  refreshing = true;
+async function fetchCloudWishes() {
+  if (!FIREBASE_DB_URL) return [];
   try {
-    const cloud = await fetchCloudWishes();
-    if (cloud !== null) {
-      currentBoard = cloud.length ? cloud : loadLocal().sort((a,b) => (b.ts||0) - (a.ts||0));
-      renderBoard(currentBoard);
-      if (showToast) showToastMsg('Стена обновлена (облако)');
-    } else {
-      currentBoard = loadLocal().sort((a,b) => (b.ts||0) - (a.ts||0));
-      renderBoard(currentBoard);
-      if (showToast) showToastMsg('Стена обновлена (локально)');
-    }
-  } finally {
-    refreshing = false;
+    const res = await fetch(FB + '/wishes.json');
+    if (!res.ok) return null;
+    const data = await res.json();
+    if (!data || typeof data !== 'object') return [];
+    const nowTs = Date.now();
+    return Object.entries(data)
+      .filter(([id, x]) => x && typeof x.text === 'string')
+      .map(([id, x]) => ({
+        id,
+        text: sanitizeText(x.text).slice(0, 140),
+        city: sanitizeText(x.city || 'Неизвестный город').slice(0, 40),
+        ts: Number(x.ts) || 0,
+        date: x.date || ''
+      }))
+      .filter(x =>
+        x.text.length >= 3 &&
+        isCleanText(x.text) &&
+        x.ts >= lastCleanTime &&
+        (nowTs - x.ts) < CLEAN_INTERVAL + 3000
+      )
+      .sort((a, b) => b.ts - a.ts)
+      .slice(0, 80);
+  } catch { return null; }
+}
+
+async function pushCloudWish(item) {
+  if (!FIREBASE_DB_URL) return false;
+  try {
+    const res = await fetch(FB + '/wishes.json', {
+      method: 'POST',
+      body: JSON.stringify(item)
+    });
+    if (!res.ok) console.warn('Firebase write error:', res.status, await res.text());
+    return res.ok;
+  } catch (e) {
+    console.warn('Firebase fetch error:', e);
+    return false;
   }
 }
-refreshBoard();
 
-/* Стена сама «очищается» каждые 20 секунд */
-function autoClearWall() {
-  boardEl.classList.add('clearing');
-  setTimeout(async () => {
-    await refreshBoard(false);
-    boardEl.classList.remove('clearing');
-  }, 280);
+async function deleteCloudWishes() {
+  if (!FIREBASE_DB_URL) return;
+  try {
+    const res = await fetch(FB + '/wishes.json');
+    if (!res.ok) return;
+    const data = await res.json();
+    if (!data || typeof data !== 'object') return;
+    const ids = Object.keys(data);
+    await Promise.all(ids.map(id =>
+      fetch(FB + '/wishes/' + encodeURIComponent(id) + '.json', { method: 'DELETE' }).catch(() => {})
+    ));
+  } catch {}
 }
-setInterval(() => { if (!document.hidden) autoClearWall(); }, 20000);
 
-$('btnRefresh').onclick = () => autoClearWall();
+async function pollWishes(showToast = false) {
+  if (isWiping) return;
+  const cloud = await fetchCloudWishes();
+  if (cloud !== null) {
+    const combined = cloud.length ? cloud : loadLocal().filter(x => x.ts >= lastCleanTime);
+    renderBoard(combined);
+    if (showToast) showToastMsg(cloud.length ? 'Стена обновлена (облако)' : 'Стена пуста');
+  } else {
+    const localOnly = loadLocal().filter(x => x.ts >= lastCleanTime);
+    renderBoard(localOnly);
+    if (showToast) showToastMsg('Стена обновлена (локально)');
+  }
+}
+
+async function performWipe() {
+  if (isWiping) return;
+  isWiping = true;
+
+  boardEl.classList.add('wiping');
+
+  setTimeout(async () => {
+    lastCleanTime = Date.now();
+    localStorage.removeItem(STORAGE_KEY);
+    boardEl.innerHTML = '';
+    renderEmptyBoard();
+
+    await deleteCloudWishes();
+
+    setTimeout(() => {
+      boardEl.classList.remove('wiping');
+      isWiping = false;
+      pollWishes(false);
+    }, 350);
+  }, 500);
+}
+
+function startAutoCleanTimer() {
+  const startedAt = Date.now();
+  setInterval(() => {
+    const elapsed = Date.now() - startedAt;
+    const remaining = Math.max(0, Math.ceil((CLEAN_INTERVAL - (elapsed % CLEAN_INTERVAL)) / 1000));
+
+    if (!isWiping) {
+      cleanTimerEl.textContent = '🧹 ' + remaining + 'с';
+      cleanTimerEl.classList.toggle('warn', remaining <= 5);
+    }
+
+    if (elapsed >= CLEAN_INTERVAL && !isWiping) {
+      // сбрасываем цикл
+      startedAt = Date.now(); // нельзя менять const, поэтому используем ниже объект
+    }
+  }, 250);
+}
+
+/* Используем объект для таймера, чтобы корректно сбрасывать */
+const wipeState = {
+  startedAt: Date.now(),
+  timerId: null
+};
+
+function tickCleanTimer() {
+  if (!isWiping) {
+    const elapsed = Date.now() - wipeState.startedAt;
+    const remaining = Math.max(0, Math.ceil((CLEAN_INTERVAL - elapsed) / 1000));
+    cleanTimerEl.textContent = '🧹 ' + remaining + 'с';
+    cleanTimerEl.classList.toggle('warn', remaining <= 5);
+
+    if (elapsed >= CLEAN_INTERVAL) {
+      wipeState.startedAt = Date.now();
+      performWipe();
+    }
+  }
+}
+wipeState.timerId = setInterval(tickCleanTimer, 200);
+
+/* Первичная загрузка и периодический опрос новых пожеланий (раз в 3 сек) */
+pollWishes(false);
+setInterval(() => { if (!document.hidden) pollWishes(false); }, 3000);
+
+$('btnRefresh').onclick = () => pollWishes(true);
 
 /* ---------- ввод и отправка ---------- */
 const inputEl = $('wishInput');
@@ -809,11 +875,10 @@ $('btnAddWish').onclick = async () => {
   saveLocal(list);
 
   if (pushed) {
-    await refreshBoard(false);
-    showToastMsg('Пожелание добавлено на общую стену! (облако)');
+    await pollWishes(false);
+    showToastMsg('Пожелание добавлено! Оно будет на стене до следующей очистки.');
   } else {
-    currentBoard = loadLocal().sort((a,b) => (b.ts||0) - (a.ts||0));
-    renderBoard(currentBoard);
+    await pollWishes(false);
     showToastMsg('Пожелание сохранено локально. Проверь правила Firebase.');
   }
 
