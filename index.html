@@ -612,7 +612,6 @@ async function pushCloudWish(item) {
   try {
     const res = await fetch(FIREBASE_DB_URL.replace(/\/$/, '') + '/wishes.json', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(item)
     });
     return res.ok;
@@ -659,7 +658,7 @@ renderBoard(currentBoard);
 
 async function refreshBoard(showToast = false) {
   const cloud = await fetchCloudWishes();
-  if (cloud && cloud.length) {
+  if (cloud !== null) {
     currentBoard = cloud;
   } else {
     currentBoard = loadLocal().sort((a,b) => (b.ts||0) - (a.ts||0));
