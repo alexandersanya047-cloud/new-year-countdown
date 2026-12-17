@@ -6,20 +6,12 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: https://images.unsplash.com; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self' https://ipwho.is https://wishes-dd8d7-default-rtdb.europe-west1.firebasedatabase.app; base-uri 'none'; form-action 'none'; frame-ancestors 'none';">
-<title>До Нового года 🎄 — яркая открытка и пожелания</title>
-<meta name="description" content="Красочный счётчик дней до Нового года: пейзаж дня, добрые пожелания, реакции и общая стена с городами.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: https:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self' https://ipwho.is https://wishes-dd8d7-default-rtdb.europe-west1.firebasedatabase.app; media-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none';">
+<title>До Нового года 🎄 — фото дня и пожелания</title>
+<meta name="description" content="Красочный счётчик дней до Нового года: фото дня, ёлка с огоньками-людьми, добрые пожелания.">
 <style>
-  @property --border-angle {
-    syntax: '<angle>';
-    initial-value: 0deg;
-    inherits: false;
-  }
-  :root{
-    --line:rgba(255,255,255,.15);
-    --gold:#ffd166;
-    --cyan:#7ee8fa;
-  }
+  @property --border-angle { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+  :root{ --line:rgba(255,255,255,.15); --gold:#ffd166; --cyan:#7ee8fa; }
   *{box-sizing:border-box}
   html,body{min-height:100%}
   body{
@@ -34,34 +26,24 @@
     font-family:'Inter','Segoe UI',system-ui,-apple-system,sans-serif;
     color:#eef4ff;-webkit-font-smoothing:antialiased;overflow-x:hidden;
   }
-  body::before,body::after{
-    content:"";position:fixed;z-index:0;border-radius:50%;filter:blur(100px);
-    opacity:.42;pointer-events:none;
-  }
+  body::before,body::after{content:"";position:fixed;z-index:0;border-radius:50%;filter:blur(100px);opacity:.42;pointer-events:none;}
   body::before{width:520px;height:520px;left:-160px;top:-180px;background:#7c3aed;animation:blobA 18s ease-in-out infinite alternate}
   body::after{width:480px;height:480px;right:-140px;bottom:-160px;background:#0ea5e9;animation:blobB 22s ease-in-out infinite alternate}
   @keyframes blobA{0%{transform:translate(0,0) scale(1)}100%{transform:translate(60px,40px) scale(1.15)}}
   @keyframes blobB{0%{transform:translate(0,0) scale(1)}100%{transform:translate(-50px,-30px) scale(1.1)}}
 
-  #parallaxLayer{
-    position:fixed;inset:-8%;z-index:0;pointer-events:none;overflow:hidden;
-    will-change:transform;
-  }
-  #parallaxLayer .orb{
-    position:absolute;border-radius:50%;filter:blur(70px);opacity:.38;
-    animation:orbFloat 14s ease-in-out infinite alternate;
-  }
+  #parallaxLayer{position:fixed;inset:-8%;z-index:0;pointer-events:none;overflow:hidden;will-change:transform;}
+  #parallaxLayer .orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.38;animation:orbFloat 14s ease-in-out infinite alternate;}
   #parallaxLayer .o1{width:280px;height:280px;left:6%;top:10%;background:#7ee8fa}
   #parallaxLayer .o2{width:240px;height:240px;right:8%;top:18%;background:#ff6b9d;animation-delay:-4s}
   #parallaxLayer .o3{width:320px;height:320px;left:30%;bottom:8%;background:#a78bfa;animation-delay:-8s}
   #parallaxLayer .o4{width:200px;height:200px;right:22%;bottom:20%;background:#ffd166;animation-delay:-2s}
   @keyframes orbFloat{from{transform:translate(0,0) scale(1)}to{transform:translate(30px,-20px) scale(1.1)}}
 
-  /* снег поверх всего контента: выше карточки, ниже тоста и панели онлайна */
   #snow{position:fixed;inset:0;z-index:15;pointer-events:none}
 
   .card{
-    position:relative;z-index:1;width:min(96vw,580px);padding:22px;border-radius:32px;
+    position:relative;z-index:1;width:min(96vw,620px);padding:22px;border-radius:32px;
     background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.03));
     border:1px solid var(--line);
     box-shadow:0 30px 90px rgba(0,0,0,.65),0 0 70px rgba(126,232,250,.10),inset 0 1px 0 rgba(255,255,255,.22);
@@ -70,86 +52,76 @@
   .card::before{
     content:"";position:absolute;inset:-2px;border-radius:34px;padding:2px;
     --border-angle:0deg;
-    background:conic-gradient(from var(--border-angle),
-      rgba(126,232,250,0), #7ee8fa, #a78bfa, #ff6b9d, #ffd166, rgba(126,232,250,0));
-    -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    -webkit-mask-composite:xor;
-    mask-composite:exclude;
-    animation:borderSpin 8s linear infinite;
-    pointer-events:none;z-index:-1;
+    background:conic-gradient(from var(--border-angle),rgba(126,232,250,0),#7ee8fa,#a78bfa,#ff6b9d,#ffd166,rgba(126,232,250,0));
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor;mask-composite:exclude;
+    animation:borderSpin 8s linear infinite;pointer-events:none;z-index:-1;
     filter:drop-shadow(0 0 16px rgba(126,232,250,.25));
   }
   @keyframes borderSpin{to{--border-angle:360deg}}
 
-  /* Гирлянда */
-  .garland{display:flex;justify-content:center;margin:-6px 0 14px;pointer-events:none}
-  .garland svg{display:block;width:min(100%,440px);height:auto;overflow:visible}
-  .garland .bulb{animation:bulbTwinkle 2.4s infinite ease-in-out; transform-origin:center}
-  .garland .b1{animation-delay:0s}
-  .garland .b2{animation-delay:.25s}
-  .garland .b3{animation-delay:.5s}
-  .garland .b4{animation-delay:.75s}
-  .garland .b5{animation-delay:1s}
-  .garland .b6{animation-delay:1.25s}
-  .garland .b7{animation-delay:1.5s}
-  .garland .b8{animation-delay:1.75s}
-  .garland .b9{animation-delay:2s}
-  @keyframes bulbTwinkle{0%,100%{opacity:.55;transform:scale(.9)}50%{opacity:1;transform:scale(1.15)}}
-
   .screen{
-    position:relative;padding:24px 18px;border-radius:24px;
+    position:relative;padding:20px 18px;border-radius:24px;
     background:linear-gradient(180deg,rgba(13,21,44,.9),rgba(6,10,20,.96));
     border:1px solid rgba(126,232,250,.22);
     box-shadow:inset 0 0 70px rgba(126,232,250,.08);
     overflow:hidden;
   }
 
-  .label{text-align:center;font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--cyan);opacity:.95}
+  .hero{display:flex;gap:14px;align-items:flex-end}
+  .counter-area{flex:1;min-width:0}
 
-  .days{
-    display:flex;align-items:baseline;justify-content:center;gap:10px;margin:8px 0 2px;
-    font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
-  }
+  .label{text-align:center;font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--cyan);opacity:.95}
+
+  .days{display:flex;align-items:baseline;justify-content:center;gap:8px;margin:6px 0 2px;font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;}
   #days{
-    font-size:clamp(62px,19vw,106px);font-weight:850;line-height:1;
+    font-size:clamp(46px,14vw,84px);font-weight:850;line-height:1;
     background:linear-gradient(180deg,#fff7d6,#ffd166 55%,#ff9f43);
     -webkit-background-clip:text;background-clip:text;color:transparent;
-    filter:drop-shadow(0 0 28px rgba(255,209,102,.55));
+    filter:drop-shadow(0 0 24px rgba(255,209,102,.55));
     font-variant-numeric:tabular-nums;
   }
-  #unit{font-size:18px;color:#b9c8e8}
+  #unit{font-size:15px;color:#b9c8e8}
 
   .time{
     text-align:center;margin-top:4px;
     font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
-    font-size:clamp(22px,7vw,32px);letter-spacing:.08em;
+    font-size:clamp(18px,5.5vw,26px);letter-spacing:.06em;
     color:var(--cyan);font-variant-numeric:tabular-nums;
-    text-shadow:0 0 24px rgba(126,232,250,.65);
+    text-shadow:0 0 20px rgba(126,232,250,.65);
   }
   .time span{display:inline-block}
-  .time i{font-style:normal;opacity:.35;margin:0 4px}
+  .time i{font-style:normal;opacity:.35;margin:0 3px}
 
   @keyframes pop{0%{transform:scale(1.28);opacity:.6}100%{transform:scale(1);opacity:1}}
   .pulse{animation:pop .25s ease-out}
 
-  .progress{margin-top:18px;height:8px;border-radius:99px;background:rgba(255,255,255,.09);overflow:hidden}
-  #bar{
-    height:100%;width:0;border-radius:99px;
-    background:linear-gradient(90deg,#5eead4,#7ee8fa,#a78bfa,#ff6b9d,#ffd166);
-    box-shadow:0 0 20px rgba(126,232,250,.85);transition:width .6s ease;
+  .progress{margin-top:14px;height:8px;border-radius:99px;background:rgba(255,255,255,.09);overflow:hidden}
+  #bar{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#5eead4,#7ee8fa,#a78bfa,#ff6b9d,#ffd166);box-shadow:0 0 20px rgba(126,232,250,.85);transition:width .6s ease;}
+  .target{margin-top:8px;text-align:center;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#93a4c7}
+
+  .tree-area{width:190px;flex:none;display:flex;flex-direction:column;align-items:center}
+  #treeSvg{width:100%;height:auto;display:block;overflow:visible}
+  .record-info{margin-top:6px;font-size:10.5px;color:var(--gold);text-align:center;line-height:1.35;text-shadow:0 0 12px rgba(255,209,102,.35);}
+  .tree-light{animation:treeTwinkle 2.2s infinite ease-in-out;transform-box:fill-box;transform-origin:center}
+  @keyframes treeTwinkle{0%,100%{opacity:.35}50%{opacity:1}}
+  @media(max-width:520px){
+    .hero{flex-direction:column;align-items:stretch}
+    .tree-area{width:170px;margin:6px auto 0}
   }
-  .target{margin-top:10px;text-align:center;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#93a4c7}
 
   .postcard{margin-top:18px;border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.16);background:#070b16;position:relative;box-shadow:0 16px 44px rgba(0,0,0,.5)}
   .scene-wrap{position:relative;aspect-ratio:16/9;overflow:hidden;background:linear-gradient(160deg,#13234a,#1c3a6e)}
-  .scene-wrap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.92;transition:opacity .5s,transform 6s ease-out}
+  .scene-wrap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s,transform 6s ease-out}
   .scene-wrap:hover img{transform:scale(1.06)}
+  .scene-wrap .fallback{position:absolute;inset:0}
   .scene-wrap svg.overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
   .pc-caption{
     display:flex;justify-content:space-between;align-items:center;gap:8px;
     padding:10px 12px;background:linear-gradient(90deg,rgba(126,232,250,.12),rgba(255,209,102,.10));
     font-size:12px;color:#d6e2ff;
   }
+  .pc-caption .caption-text{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0}
 
   .wish-box{margin-top:14px;padding:14px;border-radius:20px;background:linear-gradient(135deg,rgba(167,139,250,.14),rgba(126,232,250,.06));border:1px solid rgba(255,255,255,.12)}
   .wish-title{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
@@ -161,10 +133,7 @@
     background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.05));
     border:1px solid rgba(255,255,255,.18);transition:.2s;padding:10px 14px;font-size:14px;
   }
-  button:hover{
-    background:linear-gradient(180deg,rgba(126,232,250,.28),rgba(126,232,250,.08));
-    border-color:rgba(126,232,250,.6);box-shadow:0 0 24px rgba(126,232,250,.3);transform:translateY(-1px);
-  }
+  button:hover{background:linear-gradient(180deg,rgba(126,232,250,.28),rgba(126,232,250,.08));border-color:rgba(126,232,250,.6);box-shadow:0 0 24px rgba(126,232,250,.3);transform:translateY(-1px);}
   button:active{transform:translateY(1px) scale(.98)}
 
   .add-wish{margin-top:16px;padding:14px;border-radius:22px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.10)}
@@ -195,29 +164,17 @@
   .board-head{display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:8px}
   .board-title{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--cyan)}
   .board-controls{display:flex;align-items:center;gap:6px}
-  .clean-timer{
-    font-size:11px;padding:5px 9px;border-radius:99px;
-    background:rgba(126,232,250,.14);border:1px solid rgba(126,232,250,.35);
-    color:#bff3ff;white-space:nowrap;transition:.2s;
-  }
+  .clean-timer{font-size:11px;padding:5px 9px;border-radius:99px;background:rgba(126,232,250,.14);border:1px solid rgba(126,232,250,.35);color:#bff3ff;white-space:nowrap;transition:.2s;}
   .clean-timer.warn{background:rgba(255,107,157,.25);border-color:rgba(255,107,157,.6);color:#ffd1e0}
 
-  .board{
-    margin-top:10px;display:flex;flex-direction:column;gap:9px;
-    max-height:260px;overflow:auto;padding-right:4px;
-    transition:opacity .25s ease, transform .25s ease, filter .25s ease;
-  }
+  .board{margin-top:10px;display:flex;flex-direction:column;gap:9px;max-height:260px;overflow:auto;padding-right:4px;transition:opacity .25s ease, transform .25s ease, filter .25s ease;}
   .board.wiping .board-item{animation:wipeOut .45s ease-in forwards}
-  @keyframes wipeOut{
-    0%{opacity:1;transform:none;filter:none}
-    100%{opacity:0;transform:translateY(-26px) scale(.82) rotate(-2deg);filter:blur(4px)}
-  }
+  @keyframes wipeOut{0%{opacity:1;transform:none;filter:none}100%{opacity:0;transform:translateY(-26px) scale(.82) rotate(-2deg);filter:blur(4px)}}
   .board-item{
     padding:11px 12px;border-radius:16px;
     background:linear-gradient(135deg,rgba(255,255,255,.085),rgba(255,255,255,.03));
     border:1px solid rgba(255,255,255,.12);
-    font-size:13.5px;line-height:1.45;
-    animation:itemIn .3s ease-out;
+    font-size:13.5px;line-height:1.45;animation:itemIn .3s ease-out;
   }
   @keyframes itemIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
   .board-meta{display:flex;justify-content:space-between;gap:8px;margin-top:6px;font-size:10.5px;color:#94a6c9;letter-spacing:.04em}
@@ -230,17 +187,11 @@
   }
   .react-btn:hover{background:rgba(126,232,250,.18);border-color:rgba(126,232,250,.5);transform:translateY(-1px)}
   .react-btn.active{background:rgba(255,209,102,.22);border-color:rgba(255,209,102,.6);color:#fff;box-shadow:0 0 14px rgba(255,209,102,.25)}
-  .board-empty{
-    padding:16px 12px;text-align:center;font-size:13px;color:#9fb2d8;
-    border:1px dashed rgba(255,255,255,.18);border-radius:16px;background:rgba(255,255,255,.025);
-  }
+  .board-empty{padding:16px 12px;text-align:center;font-size:13px;color:#9fb2d8;border:1px dashed rgba(255,255,255,.18);border-radius:16px;background:rgba(255,255,255,.025);}
 
   .keys{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
   .keys button{flex:1;min-width:70px;padding:14px;font-size:15px;display:flex;align-items:center;justify-content:center;gap:6px}
-  .keys .btn-snowball{
-    background:linear-gradient(180deg,rgba(126,232,250,.25),rgba(59,130,246,.12));
-    border-color:rgba(126,232,250,.5);
-  }
+  .keys .btn-snowball{background:linear-gradient(180deg,rgba(126,232,250,.25),rgba(59,130,246,.12));border-color:rgba(126,232,250,.5);}
 
   .foot{margin:14px 0 0;text-align:center;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#6b7da0}
   .confetti{position:fixed;width:9px;height:14px;border-radius:2px;z-index:5;pointer-events:none}
@@ -264,139 +215,113 @@
     box-shadow:0 -12px 40px rgba(0,0,0,.45);
     font-size:12px;color:#cfe0ff;
   }
-  .online-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center}
+  .online-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center}
   .online-dot{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 12px #22c55e;animation:pulseDot 1.6s infinite;flex:none}
   @keyframes pulseDot{0%,100%{opacity:.45;transform:scale(.85)}50%{opacity:1;transform:scale(1.15)}}
   .online-label{white-space:nowrap}
   .online-label b{color:#fff}
   .snowball-info{font-size:11px;color:#9fd6ff;white-space:nowrap}
-  .record-info{font-size:11px;color:#ffd166;white-space:nowrap}
-  .people{
-    display:flex;align-items:flex-end;justify-content:center;gap:6px;
-    max-width:92vw;overflow:hidden;padding:2px 4px;min-height:30px;
-  }
-  .person{display:inline-flex;animation:personIn .3s ease-out;position:relative}
-  .person svg{display:block;filter:drop-shadow(0 0 8px rgba(255,255,255,.2))}
-  @keyframes personIn{from{transform:translateY(8px) scale(.5);opacity:0}to{transform:none;opacity:1}}
-  .people .more{font-size:11px;color:#9fb0d0;margin-left:2px;white-space:nowrap}
 
-  .snowball-fly{
-    position:fixed;width:30px;height:30px;border-radius:50%;z-index:30;pointer-events:none;
-    box-shadow:0 0 22px rgba(255,255,255,.85), inset -4px -4px 8px rgba(126,200,255,.65);
-  }
-  .splat-dot{
-    position:fixed;width:7px;height:7px;border-radius:50%;background:#fff;z-index:29;
-    pointer-events:none;box-shadow:0 0 10px #fff;
-  }
+  .snowball-fly{position:fixed;width:30px;height:30px;border-radius:50%;z-index:30;pointer-events:none;box-shadow:0 0 22px rgba(255,255,255,.85), inset -4px -4px 8px rgba(126,200,255,.65);}
+  .splat-dot{position:fixed;width:7px;height:7px;border-radius:50%;background:#fff;z-index:29;pointer-events:none;box-shadow:0 0 10px #fff;}
 </style>
 </head>
 <body>
 
 <div id="parallaxLayer" aria-hidden="true">
-  <span class="orb o1"></span>
-  <span class="orb o2"></span>
-  <span class="orb o3"></span>
-  <span class="orb o4"></span>
+  <span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span><span class="orb o4"></span>
 </div>
 
 <canvas id="snow"></canvas>
 
 <main class="card">
-  <div class="garland" aria-hidden="true">
-    <svg viewBox="0 0 440 70" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
-          <feGaussianBlur stdDeviation="3" result="blur"/>
-          <feMerge>
-            <feMergeNode in="blur"/>
-            <feMergeNode in="SourceGraphic"/>
-          </feMerge>
-        </filter>
-        <linearGradient id="wire" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#cbd5e1" stop-opacity=".9"/>
-          <stop offset="1" stop-color="#64748b" stop-opacity=".4"/>
-        </linearGradient>
-      </defs>
-      <path d="M10 12 Q 220 58 430 12" fill="none" stroke="url(#wire)" stroke-width="1.6" stroke-linecap="round"/>
-      <g filter="url(#glow)">
-        <circle cx="50" cy="23" r="4.5" fill="#ff6b9d" class="bulb b1"/>
-        <circle cx="95" cy="31" r="4.5" fill="#ffd166" class="bulb b2"/>
-        <circle cx="140" cy="36" r="4.5" fill="#5eead4" class="bulb b3"/>
-        <circle cx="185" cy="39" r="4.5" fill="#a78bfa" class="bulb b4"/>
-        <circle cx="230" cy="40" r="4.5" fill="#7ee8fa" class="bulb b5"/>
-        <circle cx="275" cy="39" r="4.5" fill="#ff6b9d" class="bulb b6"/>
-        <circle cx="320" cy="36" r="4.5" fill="#ffd166" class="bulb b7"/>
-        <circle cx="365" cy="31" r="4.5" fill="#5eead4" class="bulb b8"/>
-        <circle cx="410" cy="23" r="4.5" fill="#a78bfa" class="bulb b9"/>
-      </g>
-      <g fill="#fff" opacity=".8">
-        <circle cx="70" cy="44" r="1.2"/><circle cx="160" cy="52" r="1.2"/>
-        <circle cx="250" cy="54" r="1.2"/><circle cx="340" cy="50" r="1.2"/>
-      </g>
-    </svg>
-  </div>
-
   <div class="screen">
-    <div class="label">до Нового года</div>
+    <div class="hero">
+      <div class="counter-area">
+        <div class="label">до Нового года</div>
+        <div class="days"><span id="days">00</span><span id="unit">дней</span></div>
+        <div class="time"><span id="hours">00</span><i>:</i><span id="minutes">00</span><i>:</i><span id="seconds">00</span></div>
+        <div class="progress"><div id="bar"></div></div>
+        <div class="target" id="target"></div>
+      </div>
 
-    <div class="days">
-      <span id="days">00</span>
-      <span id="unit">дней</span>
+      <div class="tree-area">
+        <svg id="treeSvg" viewBox="0 0 260 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Новогодняя ёлка">
+          <defs>
+            <linearGradient id="treeG1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e7a5a"/><stop offset="1" stop-color="#0e4a38"/></linearGradient>
+            <linearGradient id="treeG2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#248f68"/><stop offset="1" stop-color="#126048"/></linearGradient>
+            <linearGradient id="treeG3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2aa277"/><stop offset="1" stop-color="#157055"/></linearGradient>
+            <linearGradient id="starG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset="1" stop-color="#ffb703"/></linearGradient>
+            <filter id="lightGlow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="2.6" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+          <rect x="116" y="262" width="28" height="46" rx="8" fill="#5b3a26"/>
+          <rect x="122" y="262" width="8" height="46" rx="4" fill="#7a5036" opacity=".7"/>
+          <path d="M130 36 L92 118 Q130 128 168 118 Z" fill="url(#treeG1)" stroke="#0b3a2c" stroke-width="1.5"/>
+          <path d="M130 78 L70 188 Q130 202 190 188 Z" fill="url(#treeG2)" stroke="#0b3a2c" stroke-width="1.5"/>
+          <path d="M130 126 L46 262 Q130 282 214 262 Z" fill="url(#treeG3)" stroke="#0b3a2c" stroke-width="1.5"/>
+          <path d="M94 116 Q130 126 166 116" fill="none" stroke="#e9f2ff" stroke-width="5" stroke-linecap="round" opacity=".85"/>
+          <path d="M72 186 Q130 200 188 186" fill="none" stroke="#e9f2ff" stroke-width="5" stroke-linecap="round" opacity=".82"/>
+          <path d="M50 258 Q130 276 210 258" fill="none" stroke="#e9f2ff" stroke-width="5.5" stroke-linecap="round" opacity=".8"/>
+          <path d="M96 140 Q130 154 164 140" fill="none" stroke="#ffd166" stroke-width="3" opacity=".85"/>
+          <path d="M78 198 Q130 216 182 198" fill="none" stroke="#ff6b9d" stroke-width="3" opacity=".8"/>
+          <path d="M58 244 Q130 262 202 244" fill="none" stroke="#7ee8fa" stroke-width="3" opacity=".8"/>
+          <g>
+            <circle cx="126" cy="78" r="6" fill="#ffd166"/><circle cx="124" cy="76" r="1.8" fill="#fff" opacity=".8"/>
+            <circle cx="106" cy="120" r="6.5" fill="#ff6b9d"/><circle cx="104" cy="118" r="1.8" fill="#fff" opacity=".8"/>
+            <circle cx="152" cy="124" r="6" fill="#7ee8fa"/><circle cx="150" cy="122" r="1.8" fill="#fff" opacity=".8"/>
+            <circle cx="86" cy="166" r="7" fill="#a78bfa"/><circle cx="84" cy="164" r="2" fill="#fff" opacity=".8"/>
+            <circle cx="122" cy="160" r="6.5" fill="#ffd166"/><circle cx="120" cy="158" r="1.8" fill="#fff" opacity=".8"/>
+            <circle cx="160" cy="172" r="6" fill="#ff6b9d"/><circle cx="158" cy="170" r="1.8" fill="#fff" opacity=".8"/>
+            <circle cx="70" cy="216" r="7" fill="#7ee8fa"/><circle cx="68" cy="214" r="2" fill="#fff" opacity=".8"/>
+            <circle cx="106" cy="212" r="6.5" fill="#ffd166"/><circle cx="104" cy="210" r="1.8" fill="#fff" opacity=".8"/>
+            <circle cx="136" cy="206" r="6.5" fill="#ff6b9d"/><circle cx="134" cy="204" r="1.8" fill="#fff" opacity=".8"/>
+            <circle cx="170" cy="216" r="7" fill="#a78bfa"/><circle cx="168" cy="214" r="2" fill="#fff" opacity=".8"/>
+            <circle cx="90" cy="246" r="6.5" fill="#ffd166"/><circle cx="88" cy="244" r="1.8" fill="#fff" opacity=".8"/>
+            <circle cx="130" cy="240" r="6" fill="#5eead4"/><circle cx="128" cy="238" r="1.8" fill="#fff" opacity=".8"/>
+            <circle cx="166" cy="248" r="6.5" fill="#ff6b9d"/><circle cx="164" cy="246" r="1.8" fill="#fff" opacity=".8"/>
+          </g>
+          <polygon points="130 4 137 18 152 20 141 32 144 48 130 40 116 48 119 32 108 20 123 18" fill="url(#starG)" stroke="#c98900" stroke-width="1.4"/>
+          <g id="treeLights"></g>
+        </svg>
+        <div class="record-info" id="recordInfo">🏆 Рекорд этой ёлки: 1 человек ✨</div>
+      </div>
     </div>
-
-    <div class="time">
-      <span id="hours">00</span><i>:</i><span id="minutes">00</span><i>:</i><span id="seconds">00</span>
-    </div>
-
-    <div class="progress"><div id="bar"></div></div>
-    <div class="target" id="target"></div>
 
     <div class="postcard">
       <div class="scene-wrap" id="sceneWrap">
-        <div id="sceneSvg" style="position:absolute;inset:0"></div>
-        <img id="sceneImg" alt="Зимний пейзаж дня" loading="lazy">
+        <div class="fallback" id="photoFallback"></div>
+        <img id="sceneImg" alt="Фото дня" loading="lazy" style="display:none">
         <svg class="overlay" viewBox="0 0 800 450" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="ovg" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#000" stop-opacity=".12"/>
-              <stop offset="1" stop-color="#000" stop-opacity=".55"/>
-            </linearGradient>
-          </defs>
+          <defs><linearGradient id="ovg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></linearGradient></defs>
           <rect width="800" height="450" fill="url(#ovg)"/>
         </svg>
       </div>
       <div class="pc-caption">
-        <span id="sceneName">Пейзаж дня</span>
-        <button id="btnNextScene" type="button" style="padding:5px 10px;font-size:11px;border-radius:12px">Другой пейзаж</button>
+        <span class="caption-text" id="photoCaption">Фото дня</span>
+        <div style="display:flex;gap:6px;flex:none">
+          <button id="btnNextPhoto" type="button" style="padding:5px 10px;font-size:11px;border-radius:12px">Другое фото</button>
+        </div>
       </div>
     </div>
 
     <div class="wish-box">
       <div class="wish-title">Пожелание дня</div>
       <div class="wish-text" id="dailyWish">…</div>
-      <div class="row">
-        <button id="btnAnotherWish" type="button">✨ Другое пожелание</button>
-      </div>
+      <div class="row"><button id="btnAnotherWish" type="button">✨ Другое пожелание</button></div>
     </div>
   </div>
 
   <div class="add-wish">
     <div class="wish-title" style="margin-bottom:8px">Оставить доброе пожелание</div>
-
     <div class="wish-input-row">
       <textarea id="wishInput" maxlength="140" placeholder="Напиши тёплые слова на Новый год (до 140 символов)…"></textarea>
       <button id="btnAddWish" class="btn-add" type="button">🎁 Добавить пожелание</button>
     </div>
-
     <div class="row" style="justify-content:space-between">
       <span class="hint" id="charCount">0 / 140</span>
-      <div style="display:flex;gap:8px">
-        <button id="btnShare" type="button" style="padding:10px 12px;font-size:13px">🔗 Поделиться</button>
-      </div>
+      <div style="display:flex;gap:8px"><button id="btnShare" type="button" style="padding:10px 12px;font-size:13px">🔗 Поделиться</button></div>
     </div>
-
     <div class="error" id="wishError"></div>
-
     <div class="board-head">
       <span class="board-title">Стена добрых пожеланий</span>
       <div class="board-controls">
@@ -414,7 +339,6 @@
     <button id="btnMute" title="Звук" type="button">🔊</button>
     <button id="btnMusic" title="Новогодняя музыка" type="button">🎵</button>
   </div>
-
   <p class="foot">сделано на вайбе ✨</p>
 </main>
 
@@ -423,53 +347,57 @@
     <span class="online-dot"></span>
     <span class="online-label">Онлайн: <b id="onlineCount">1</b></span>
     <span class="snowball-info" id="snowballInfo"></span>
-    <span class="record-info" id="recordInfo">🏆 Рекорд: 1 человек ✨</span>
   </div>
-  <div class="people" id="peopleRow"></div>
 </div>
 
 <div class="toast" id="toast"></div>
 
 <script>
+/* =========================================================
+   ФОТО ДНЯ — редактируй этот массив!
+   Добавляй новые фото в начало списка.
+   url: ссылка http(s)://... ИЛИ путь в репозитории: photos/1.jpg
+   ========================================================= */
+const PHOTOS = [
+  // { url: 'photos/1.jpg', caption: 'С Новым годом!' },
+  // { url: 'https://example.com/foto.jpg', caption: 'Зимнее настроение' },
+];
+
+const FALLBACK_SVG = `
+<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="fbSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d3a73"/><stop offset="1" stop-color="#7aa7e0"/></linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#fbSky)"/>
+  <circle cx="150" cy="95" r="34" fill="#fff3c4"/>
+  <path d="M0 360 L180 150 L340 340 L520 120 L720 350 L800 280 L800 450 L0 450 Z" fill="#152a52"/>
+  <path d="M180 150 L235 225 L195 245 L160 220 Z" fill="#eef6ff"/>
+  <path d="M520 120 L590 215 L545 235 L500 205 Z" fill="#eef6ff"/>
+  <path d="M0 380 Q200 350 400 375 T800 365 L800 450 L0 450 Z" fill="#e9f2ff"/>
+</svg>`;
+
 const $ = id => document.getElementById(id);
 const daysEl = $('days'), unitEl = $('unit'), hEl = $('hours'),
       mEl = $('minutes'), sEl = $('seconds'), barEl = $('bar'), targetEl = $('target');
 
-/* =========================================================
-   FIREBASE
-   ========================================================= */
+/* ================= FIREBASE ================= */
 const FIREBASE_DB_URL = "https://wishes-dd8d7-default-rtdb.europe-west1.firebasedatabase.app/";
 const FB = FIREBASE_DB_URL.replace(/\/$/, '');
-const CLEAN_INTERVAL = 30000; /* стена живёт 30 секунд */
+const CLEAN_INTERVAL = 30000;
 
 const PALETTE = ['#ff6b9d','#ffd166','#5eead4','#a78bfa','#7ee8fa','#f472b6','#34d399','#fb923c','#60a5fa','#facc15'];
 let myPid = localStorage.getItem('ny_pid');
-if (!myPid) {
-  myPid = 'p_' + Math.random().toString(36).slice(2, 10);
-  localStorage.setItem('ny_pid', myPid);
-}
+if (!myPid) { myPid = 'p_' + Math.random().toString(36).slice(2, 10); localStorage.setItem('ny_pid', myPid); }
 let myColor = localStorage.getItem('ny_color');
-if (!myColor || !/^#[0-9a-fA-F]{6}$/.test(myColor)) {
-  myColor = PALETTE[Math.floor(Math.random() * PALETTE.length)];
-  localStorage.setItem('ny_color', myColor);
-}
+if (!myColor || !/^#[0-9a-fA-F]{6}$/.test(myColor)) { myColor = PALETTE[Math.floor(Math.random() * PALETTE.length)]; localStorage.setItem('ny_color', myColor); }
 
-/* ---------- склонение ---------- */
-const plural = (n, f) => {
-  const a = n % 10, b = n % 100;
-  if (a === 1 && b !== 11) return f[0];
-  if (a >= 2 && a <= 4 && (b < 10 || b >= 20)) return f[1];
-  return f[2];
-};
+const plural = (n, f) => { const a = n % 10, b = n % 100; if (a === 1 && b !== 11) return f[0]; if (a >= 2 && a <= 4 && (b < 10 || b >= 20)) return f[1]; return f[2]; };
 
 const now0 = new Date();
-const dayOfYear = Math.floor(
-  (Date.UTC(now0.getFullYear(), now0.getMonth(), now0.getDate()) -
-   Date.UTC(now0.getFullYear(), 0, 0)) / 86400000
-);
+const dayOfYear = Math.floor((Date.UTC(now0.getFullYear(), now0.getMonth(), now0.getDate()) - Date.UTC(now0.getFullYear(), 0, 0)) / 86400000);
 const dateKey = now0.toLocaleDateString('ru-RU', { day:'numeric', month:'long' });
 
-/* ---------- отсчёт ---------- */
+/* ================= ОТСЧЁТ ================= */
 const nextNewYear = () => new Date(new Date().getFullYear() + 1, 0, 1, 0, 0, 0, 0);
 let target = nextNewYear();
 let lastSecond = -1;
@@ -477,114 +405,61 @@ let lastSecond = -1;
 function tick() {
   const now = new Date();
   if (now >= target) { target = nextNewYear(); burst(140); }
-
   const total = Math.max(0, Math.floor((target - now) / 1000));
-  const d = Math.floor(total / 86400);
-  const h = Math.floor(total % 86400 / 3600);
-  const m = Math.floor(total % 3600 / 60);
-  const s = total % 60;
-
+  const d = Math.floor(total / 86400), h = Math.floor(total % 86400 / 3600), m = Math.floor(total % 3600 / 60), s = total % 60;
   daysEl.textContent = String(d).padStart(2, '0');
   unitEl.textContent = plural(d, ['день', 'дня', 'дней']);
   hEl.textContent = String(h).padStart(2, '0');
   mEl.textContent = String(m).padStart(2, '0');
   sEl.textContent = String(s).padStart(2, '0');
-
-  if (s !== lastSecond) {
-    lastSecond = s;
-    sEl.classList.remove('pulse');
-    void sEl.offsetWidth;
-    sEl.classList.add('pulse');
-  }
-
+  if (s !== lastSecond) { lastSecond = s; sEl.classList.remove('pulse'); void sEl.offsetWidth; sEl.classList.add('pulse'); }
   const start = new Date(target.getFullYear() - 1, 0, 1);
   const p = (now - start) / (target - start) * 100;
   barEl.style.width = Math.max(0, Math.min(100, p)) + '%';
-  targetEl.textContent = 'до ' + target.toLocaleDateString('ru-RU',
-    { day:'numeric', month:'long', year:'numeric' });
+  targetEl.textContent = 'до ' + target.toLocaleDateString('ru-RU', { day:'numeric', month:'long', year:'numeric' });
 }
 tick();
 setInterval(tick, 250);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
 
-/* =========================================================
-   ПЕЙЗАЖИ ДНЯ
-   ========================================================= */
-const LANDSCAPES = [
-  {
-    name: 'Заснеженные горы',
-    photo: 'https://images.unsplash.com/photo-1483664852095-d6cc6870702d?auto=format&fit=crop&w=900&q=80',
-    svg: `<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="s1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d3a73"/><stop offset="1" stop-color="#7aa7e0"/></linearGradient></defs><rect width="800" height="450" fill="url(#s1)"/><circle cx="150" cy="95" r="34" fill="#fff3c4"/><path d="M0 360 L180 150 L340 340 L520 120 L720 350 L800 280 L800 450 L0 450 Z" fill="#152a52"/><path d="M180 150 L235 225 L195 245 L160 220 Z" fill="#eef6ff"/><path d="M520 120 L590 215 L545 235 L500 205 Z" fill="#eef6ff"/><path d="M0 380 Q200 350 400 375 T800 365 L800 450 L0 450 Z" fill="#e9f2ff"/></svg>`
-  },
-  {
-    name: 'Северное сияние',
-    photo: 'https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format&fit=crop&w=900&q=80',
-    svg: `<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="s2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050b1a"/><stop offset="1" stop-color="#12234a"/></linearGradient><linearGradient id="a2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5eead4" stop-opacity="0"/><stop offset=".4" stop-color="#5eead4" stop-opacity=".8"/><stop offset=".7" stop-color="#a78bfa" stop-opacity=".8"/><stop offset="1" stop-color="#ff6b9d" stop-opacity="0"/></linearGradient></defs><rect width="800" height="450" fill="url(#s2)"/><path d="M-40 190 Q180 40 420 150 T860 120 L860 240 Q560 170 320 260 T-40 230 Z" fill="url(#a2)"/><path d="M-40 250 Q220 130 460 220 T860 200 L860 290 Q560 240 300 310 T-40 290 Z" fill="url(#a2)" opacity=".65"/><path d="M0 330 L150 220 L280 340 L420 210 L560 350 L710 230 L800 320 L800 450 L0 450 Z" fill="#0c1834"/><path d="M0 375 Q200 345 400 370 T800 360 L800 450 L0 450 Z" fill="#dbe8ff"/></svg>`
-  },
-  {
-    name: 'Снежный лес',
-    photo: 'https://images.unsplash.com/photo-1483921020237-2ff51e8e4b22?auto=format&fit=crop&w=900&q=80',
-    svg: `<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="s3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1630"/><stop offset="1" stop-color="#233b6b"/></linearGradient></defs><rect width="800" height="450" fill="url(#s3)"/><circle cx="620" cy="110" r="40" fill="#fff3c4"/><path d="M0 330 Q120 290 240 325 T480 315 T800 330 L800 450 L0 450 Z" fill="#16264a"/><g fill="#0d1b36"><path d="M120 330 L165 210 L210 330 Z"/><path d="M180 340 L235 190 L290 340 Z"/><path d="M500 335 L555 200 L610 335 Z"/><path d="M580 345 L640 215 L700 345 Z"/></g><path d="M0 365 Q200 335 400 360 T800 355 L800 450 L0 450 Z" fill="#e9f2ff"/></svg>`
-  },
-  {
-    name: 'Снежная деревня',
-    photo: 'https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=900&q=80',
-    svg: `<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="s4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1530"/><stop offset="1" stop-color="#28457a"/></linearGradient></defs><rect width="800" height="450" fill="url(#s4)"/><path d="M0 350 Q200 310 400 340 T800 330 L800 450 L0 450 Z" fill="#e8f1ff"/><g><rect x="160" y="270" width="110" height="80" fill="#15254a"/><path d="M150 275 L215 220 L280 275 Z" fill="#f2f7ff"/><rect x="195" y="305" width="24" height="22" fill="#ffd166"/><rect x="420" y="255" width="130" height="95" fill="#132246"/><path d="M408 260 L485 195 L562 260 Z" fill="#f2f7ff"/><rect x="450" y="295" width="26" height="24" fill="#ffd166"/><rect x="495" y="295" width="26" height="24" fill="#ffd166"/></g></svg>`
-  },
-  {
-    name: 'Уютный камин',
-    photo: 'https://images.unsplash.com/photo-1513297887119-d46091b24bfa?auto=format&fit=crop&w=900&q=80',
-    svg: `<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#17111c"/><rect x="180" y="60" width="440" height="330" rx="18" fill="#24182b" stroke="#5b3b4a" stroke-width="6"/><rect x="250" y="230" width="300" height="140" rx="10" fill="#0d0910"/><path d="M320 360 Q340 280 400 230 Q460 280 480 360 Z" fill="#ff8a3d"/><path d="M355 360 Q365 305 400 265 Q435 305 445 360 Z" fill="#ffd166"/><path d="M378 360 Q385 325 400 305 Q415 325 422 360 Z" fill="#fff3c4"/></svg>`
-  },
-  {
-    name: 'Новогодняя ёлка',
-    photo: 'https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=900&q=80',
-    svg: `<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#0b1224"/><rect x="385" y="360" width="30" height="50" fill="#5b3b2a"/><path d="M400 90 L520 360 L280 360 Z" fill="#124a3a"/><path d="M400 170 L560 390 L240 390 Z" fill="#145943"/><path d="M400 260 L600 420 L200 420 Z" fill="#186b50"/><g fill="#ffd166"><circle cx="400" cy="110" r="14"/><circle cx="350" cy="200" r="7"/><circle cx="455" cy="220" r="6"/><circle cx="320" cy="290" r="8"/><circle cx="480" cy="300" r="7"/></g><path d="M0 395 Q200 370 400 390 T800 385 L800 450 L0 450 Z" fill="#e9f2ff"/></svg>`
-  },
-  {
-    name: 'Праздничные огни',
-    photo: 'https://images.unsplash.com/photo-1498931299472-f7a63a5a1cfa?auto=format&fit=crop&w=900&q=80',
-    svg: `<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#0a1024"/><g fill="#ffd166"><circle cx="180" cy="160" r="7"/><circle cx="340" cy="110" r="8"/><circle cx="520" cy="170" r="7"/><circle cx="650" cy="120" r="8"/></g><g fill="#ff6b9d"><circle cx="260" cy="220" r="6"/><circle cx="430" cy="190" r="6"/><circle cx="590" cy="230" r="6"/></g><g fill="#7ee8fa"><circle cx="120" cy="250" r="5"/><circle cx="710" cy="220" r="5"/></g><path d="M0 350 Q200 320 400 345 T800 335 L800 450 L0 450 Z" fill="#e9f2ff"/></svg>`
-  },
-  {
-    name: 'Ледяной замок',
-    photo: 'https://images.unsplash.com/photo-1513883049090-d0b7439799bf?auto=format&fit=crop&w=900&q=80',
-    svg: `<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="s8" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#07142c"/><stop offset="1" stop-color="#234a7d"/></linearGradient></defs><rect width="800" height="450" fill="url(#s8)"/><g fill="#cfefff" stroke="#9ad9ff" stroke-width="3"><path d="M230 360 L230 210 L280 130 L330 210 L330 360 Z"/><path d="M360 360 L360 170 L410 80 L460 170 L460 360 Z"/><path d="M490 360 L490 220 L540 145 L590 220 L590 360 Z"/></g><g fill="#7ee8fa" opacity=".55"><rect x="265" y="240" width="30" height="46" rx="15"/><rect x="395" y="200" width="30" height="52" rx="15"/><rect x="525" y="250" width="30" height="44" rx="15"/></g><path d="M0 360 Q200 335 400 355 T800 350 L800 450 L0 450 Z" fill="#e8f1ff"/></svg>`
-  },
-  {
-    name: 'Уютное окно',
-    photo: 'https://images.unsplash.com/photo-1543589077-47d81606c1bf?auto=format&fit=crop&w=900&q=80',
-    svg: `<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#1b1418"/><rect x="190" y="60" width="420" height="330" rx="16" fill="#2a1b22" stroke="#6b4654" stroke-width="8"/><rect x="220" y="90" width="360" height="270" fill="#0e1a33"/><path d="M400 90 L400 360 M220 225 L580 225" stroke="#6b4654" stroke-width="10"/><circle cx="480" cy="160" r="34" fill="#fff3c4"/><path d="M220 320 Q320 285 400 315 T580 305 L580 360 L220 360 Z" fill="#e9f2ff"/></svg>`
-  },
-  {
-    name: 'Подарки под снегом',
-    photo: 'https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=900&q=80',
-    svg: `<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#0a1530"/><path d="M0 330 Q200 300 400 325 T800 315 L800 450 L0 450 Z" fill="#eaf2ff"/><rect x="250" y="260" width="130" height="110" rx="8" fill="#c94b6b"/><rect x="250" y="290" width="130" height="18" fill="#ffd166"/><rect x="305" y="260" width="20" height="110" fill="#ffd166"/><rect x="410" y="285" width="110" height="90" rx="8" fill="#3b6fd4"/><rect x="410" y="310" width="110" height="14" fill="#7ee8fa"/><rect x="455" y="285" width="18" height="90" fill="#7ee8fa"/></svg>`
+/* ================= ФОТО ДНЯ ================= */
+let currentPhotoOffset = 0;
+const sceneImg = $('sceneImg');
+const photoFallback = $('photoFallback');
+const photoCaption = $('photoCaption');
+
+function renderPhoto() {
+  if (!PHOTOS.length) {
+    sceneImg.style.display = 'none';
+    photoFallback.innerHTML = FALLBACK_SVG;
+    photoFallback.style.display = 'block';
+    photoCaption.textContent = 'Фото дня скоро появится ✨';
+    return;
   }
-];
-
-let sceneIdx = Math.abs(now0.getFullYear() * 367 + dayOfYear) % LANDSCAPES.length;
-
-function renderScene(idx) {
-  const s = LANDSCAPES[idx];
-  $('sceneSvg').innerHTML = s.svg;
-  const img = $('sceneImg');
-  img.onerror = () => { img.style.display = 'none'; };
-  img.onload = () => { img.style.display = 'block'; };
-  img.style.display = 'block';
-  img.src = s.photo;
-  $('sceneName').textContent = s.name;
+  const idx = currentPhotoOffset % PHOTOS.length;
+  const p = PHOTOS[idx];
+  sceneImg.onerror = () => {
+    sceneImg.style.display = 'none';
+    photoFallback.innerHTML = FALLBACK_SVG;
+    photoFallback.style.display = 'block';
+  };
+  sceneImg.onload = () => {
+    sceneImg.style.display = 'block';
+    photoFallback.style.display = 'none';
+  };
+  sceneImg.src = p.url;
+  photoCaption.textContent = p.caption || 'Фото дня';
 }
-renderScene(sceneIdx);
 
-$('btnNextScene').onclick = () => {
-  sceneIdx = (sceneIdx + 1) % LANDSCAPES.length;
-  renderScene(sceneIdx);
+$('btnNextPhoto').onclick = () => {
+  if (!PHOTOS.length) { showToastMsg('Фот пока нет'); return; }
+  currentPhotoOffset = (currentPhotoOffset + 1) % PHOTOS.length;
+  renderPhoto();
 };
 
-/* =========================================================
-   ПОЖЕЛАНИЯ ДНЯ
-   ========================================================= */
+renderPhoto();
+
+/* ================= ПОЖЕЛАНИЯ ДНЯ ================= */
 const WISHES = [
   'Пусть новый год принесёт больше поводов для улыбок, чем для тревог.',
   'Желаю, чтобы близкие были рядом, а планы — осуществимыми.',
@@ -616,9 +491,7 @@ $('btnAnotherWish').onclick = () => {
   $('dailyWish').textContent = WISHES[idx];
 };
 
-/* =========================================================
-   ФИЛЬТР + САНИТИЗАЦИЯ
-   ========================================================= */
+/* ================= ФИЛЬТР + САНИТИЗАЦИЯ ================= */
 const BAD_PATTERNS = [
   /ху[йеёяию]/, /ху[ип]/, /пизд/, /бля/, /бляд/,
   /еб[а-яё]/, /ёб[а-яё]/, /наеб/, /заеб/, /уеб/, /выеб/, /долбоеб/,
@@ -645,17 +518,12 @@ function sanitizeText(raw) {
 
 function normalizeForCheck(str) {
   let s = str.toLowerCase().normalize('NFKC');
-  const map = {
-    'a':'а','e':'е','o':'о','p':'р','c':'с','x':'х','y':'у','k':'к','m':'м','t':'т','b':'в','h':'н',
-    '0':'о','1':'и','3':'е','4':'а','6':'б','7':'т','@':'а','$':'с','!':'и','|':'и'
-  };
+  const map = { 'a':'а','e':'е','o':'о','p':'р','c':'с','x':'х','y':'у','k':'к','m':'м','t':'т','b':'в','h':'н','0':'о','1':'и','3':'е','4':'а','6':'б','7':'т','@':'а','$':'с','!':'и','|':'и' };
   s = s.replace(/[a-z0-9@$!|]/g, ch => map[ch] || ch);
   return s.replace(/[^а-яёa-z]/g, '');
 }
 
-function hasLinks(text) {
-  return /https?:\/\/|www\.|t\.me\/|\.ru\b|\.com\b|\.net\b|\.org\b|\.by\b|\.io\b/i.test(text);
-}
+function hasLinks(text) { return /https?:\/\/|www\.|t\.me\/|\.ru\b|\.com\b|\.net\b|\.org\b|\.by\b|\.io\b/i.test(text); }
 
 function isCleanText(text) {
   if (hasLinks(text)) return false;
@@ -664,9 +532,7 @@ function isCleanText(text) {
   return !BAD_PATTERNS.some(re => re.test(norm));
 }
 
-/* =========================================================
-   ГОРОД: определяется сам, без поля ввода
-   ========================================================= */
+/* ================= ГОРОД ================= */
 const TZ_CITIES = {
   'Europe/Moscow':'Москва','Europe/Minsk':'Минск','Europe/Kiev':'Киев','Europe/Kyiv':'Киев',
   'Europe/Chisinau':'Кишинёв','Europe/Riga':'Рига','Europe/Vilnius':'Вильнюс','Europe/Tallinn':'Таллин',
@@ -685,7 +551,6 @@ function guessCityByTZ() {
 }
 
 let myCity = guessCityByTZ();
-
 (async () => {
   try {
     const ctrl = new AbortController();
@@ -693,80 +558,47 @@ let myCity = guessCityByTZ();
     const res = await fetch('https://ipwho.is/', { signal: ctrl.signal });
     clearTimeout(timer);
     const data = await res.json();
-    if (data && data.success && data.city) {
-      myCity = String(data.city).slice(0, 40);
-    }
+    if (data && data.success && data.city) myCity = String(data.city).slice(0, 40);
   } catch {}
 })();
 
-/* =========================================================
-   СТЕНА ПОЖЕЛАНИЙ (общий 30-секундный цикл)
-   ========================================================= */
+/* ================= СТЕНА ПОЖЕЛАНИЙ ================= */
 const STORAGE_KEY = 'ny_dobrye_zhelaniya_v4';
 const boardEl = $('wishBoard');
 const cleanTimerEl = $('cleanTimer');
-let currentBoard = [];
-let reactionsMap = {};
-let isWiping = false;
+let currentBoard = [], reactionsMap = {}, isWiping = false;
 let lastWipeCycle = Math.floor(Date.now() / CLEAN_INTERVAL) * CLEAN_INTERVAL;
 
-function cycleStartNow() {
-  return Math.floor(Date.now() / CLEAN_INTERVAL) * CLEAN_INTERVAL;
-}
+function cycleStartNow() { return Math.floor(Date.now() / CLEAN_INTERVAL) * CLEAN_INTERVAL; }
 
-function loadLocal() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    const arr = raw ? JSON.parse(raw) : [];
-    return Array.isArray(arr) ? arr : [];
-  } catch { return []; }
-}
-
-function saveLocal(arr) {
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(arr.slice(0, 80))); } catch {}
-}
-
-function renderEmptyBoard() {
-  boardEl.innerHTML = '<div class="board-empty">✨ Стена очищается каждые 30 секунд. Успей оставить доброе пожелание!</div>';
-}
+function loadLocal() { try { const raw = localStorage.getItem(STORAGE_KEY); const arr = raw ? JSON.parse(raw) : []; return Array.isArray(arr) ? arr : []; } catch { return []; } }
+function saveLocal(arr) { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(arr.slice(0, 80))); } catch {} }
+function renderEmptyBoard() { boardEl.innerHTML = '<div class="board-empty">✨ Стена очищается каждые 30 секунд. Успей оставить доброе пожелание!</div>'; }
 
 function fmtDate(ts, fallback) {
   if (fallback) return fallback;
   if (!ts) return '';
-  try {
-    return new Date(ts).toLocaleString('ru-RU', { day:'numeric', month:'short', hour:'2-digit', minute:'2-digit' });
-  } catch { return ''; }
+  try { return new Date(ts).toLocaleString('ru-RU', { day:'numeric', month:'short', hour:'2-digit', minute:'2-digit' }); } catch { return ''; }
 }
 
 function renderBoard(list) {
   currentBoard = list.slice();
   boardEl.innerHTML = '';
-  if (!list.length) {
-    renderEmptyBoard();
-    return;
-  }
+  if (!list.length) { renderEmptyBoard(); return; }
   list.slice(0, 60).forEach(item => {
     const div = document.createElement('div');
     div.className = 'board-item';
-
     const txt = document.createElement('div');
     txt.textContent = item.text;
-
     const meta = document.createElement('div');
     meta.className = 'board-meta';
-
     const city = document.createElement('span');
     city.className = 'city';
     city.textContent = '📍 ' + (item.city || 'Где-то на Земле');
-
     const dt = document.createElement('span');
     dt.textContent = fmtDate(item.ts, item.date);
-
-    meta.appendChild(city);
-    meta.appendChild(dt);
-    div.appendChild(txt);
-    div.appendChild(meta);
-
+    meta.appendChild(city); meta.appendChild(dt);
+    div.appendChild(txt); div.appendChild(meta);
     if (item.id) {
       const r = reactionsMap[item.id] || {};
       const defs = [['heart','❤️'], ['party','🎉'], ['snow','❄️']];
@@ -786,20 +618,13 @@ function renderBoard(list) {
       });
       div.appendChild(reactionsDiv);
     }
-
     boardEl.appendChild(div);
   });
 }
 
 async function fetchReactions() {
   if (!FB) return;
-  try {
-    const res = await fetch(FB + '/reactions.json');
-    if (res.ok) {
-      const data = await res.json();
-      reactionsMap = data && typeof data === 'object' ? data : {};
-    }
-  } catch {}
+  try { const res = await fetch(FB + '/reactions.json'); if (res.ok) { const data = await res.json(); reactionsMap = data && typeof data === 'object' ? data : {}; } } catch {}
 }
 
 async function toggleReaction(wishId, key) {
@@ -807,14 +632,10 @@ async function toggleReaction(wishId, key) {
   const r = reactionsMap[wishId] || {};
   const mine = !!(r[key] && r[key][myPid]);
   const url = FB + '/reactions/' + encodeURIComponent(wishId) + '/' + key + '/' + encodeURIComponent(myPid) + '.json';
-  try {
-    if (mine) await fetch(url, { method: 'DELETE' });
-    else await fetch(url, { method: 'PUT', body: 'true' });
-  } catch {}
+  try { if (mine) await fetch(url, { method: 'DELETE' }); else await fetch(url, { method: 'PUT', body: 'true' }); } catch {}
   if (!reactionsMap[wishId]) reactionsMap[wishId] = {};
   if (!reactionsMap[wishId][key]) reactionsMap[wishId][key] = {};
-  if (mine) delete reactionsMap[wishId][key][myPid];
-  else reactionsMap[wishId][key][myPid] = true;
+  if (mine) delete reactionsMap[wishId][key][myPid]; else reactionsMap[wishId][key][myPid] = true;
   renderBoard(currentBoard);
 }
 
@@ -829,19 +650,8 @@ async function fetchCloudWishes() {
     const nowTs = Date.now();
     return Object.entries(data)
       .filter(([id, x]) => x && typeof x.text === 'string')
-      .map(([id, x]) => ({
-        id,
-        text: sanitizeText(x.text).slice(0, 140),
-        city: sanitizeText(x.city || 'Неизвестный город').slice(0, 40),
-        ts: Number(x.ts) || 0,
-        date: x.date || ''
-      }))
-      .filter(x =>
-        x.text.length >= 3 &&
-        isCleanText(x.text) &&
-        x.ts >= cycleStart &&
-        (nowTs - x.ts) < CLEAN_INTERVAL + 5000
-      )
+      .map(([id, x]) => ({ id, text: sanitizeText(x.text).slice(0, 140), city: sanitizeText(x.city || 'Неизвестный город').slice(0, 40), ts: Number(x.ts) || 0, date: x.date || '' }))
+      .filter(x => x.text.length >= 3 && isCleanText(x.text) && x.ts >= cycleStart && (nowTs - x.ts) < CLEAN_INTERVAL + 5000)
       .sort((a, b) => b.ts - a.ts)
       .slice(0, 80);
   } catch { return null; }
@@ -851,19 +661,10 @@ async function pushCloudWish(item) {
   if (!FIREBASE_DB_URL) return null;
   const id = 'w_' + myPid + '_' + item.ts;
   try {
-    const res = await fetch(FB + '/wishes/' + encodeURIComponent(id) + '.json', {
-      method: 'PUT',
-      body: JSON.stringify(item)
-    });
-    if (!res.ok) {
-      console.warn('Firebase write error:', res.status, await res.text());
-      return null;
-    }
+    const res = await fetch(FB + '/wishes/' + encodeURIComponent(id) + '.json', { method: 'PUT', body: JSON.stringify(item) });
+    if (!res.ok) { console.warn('Firebase write error:', res.status, await res.text()); return null; }
     return id;
-  } catch (e) {
-    console.warn('Firebase fetch error:', e);
-    return null;
-  }
+  } catch (e) { console.warn('Firebase fetch error:', e); return null; }
 }
 
 async function deleteCloudWishes(cutoffTs) {
@@ -873,9 +674,7 @@ async function deleteCloudWishes(cutoffTs) {
     if (!res.ok) return;
     const data = await res.json();
     if (!data || typeof data !== 'object') return;
-    const ids = Object.entries(data)
-      .filter(([id, x]) => x && typeof x.ts === 'number' && x.ts < cutoffTs)
-      .map(([id]) => id);
+    const ids = Object.entries(data).filter(([id, x]) => x && typeof x.ts === 'number' && x.ts < cutoffTs).map(([id]) => id);
     await Promise.all(ids.map(id => Promise.all([
       fetch(FB + '/wishes/' + encodeURIComponent(id) + '.json', { method: 'DELETE' }).catch(() => {}),
       fetch(FB + '/reactions/' + encodeURIComponent(id) + '.json', { method: 'DELETE' }).catch(() => {})
@@ -904,23 +703,14 @@ async function performWipe(cutoffTs) {
   if (isWiping) return;
   isWiping = true;
   boardEl.classList.add('wiping');
-
   setTimeout(async () => {
     const keptLocal = loadLocal().filter(x => (x.ts || 0) >= cutoffTs);
-    if (keptLocal.length) saveLocal(keptLocal);
-    else localStorage.removeItem(STORAGE_KEY);
-
+    if (keptLocal.length) saveLocal(keptLocal); else localStorage.removeItem(STORAGE_KEY);
     reactionsMap = {};
     boardEl.innerHTML = '';
     renderEmptyBoard();
-
     await deleteCloudWishes(cutoffTs);
-
-    setTimeout(() => {
-      boardEl.classList.remove('wiping');
-      isWiping = false;
-      pollWishes(false);
-    }, 350);
+    setTimeout(() => { boardEl.classList.remove('wiping'); isWiping = false; pollWishes(false); }, 350);
   }, 500);
 }
 
@@ -929,16 +719,11 @@ function tickCleanTimer() {
   const cycleStart = Math.floor(now / CLEAN_INTERVAL) * CLEAN_INTERVAL;
   const elapsed = now - cycleStart;
   const remaining = Math.max(0, Math.ceil((CLEAN_INTERVAL - elapsed) / 1000));
-
   if (!isWiping) {
     cleanTimerEl.textContent = '🧹 ' + remaining + 'с';
     cleanTimerEl.classList.toggle('warn', remaining <= 5);
   }
-
-  if (cycleStart > lastWipeCycle) {
-    lastWipeCycle = cycleStart;
-    performWipe(cycleStart);
-  }
+  if (cycleStart > lastWipeCycle) { lastWipeCycle = cycleStart; performWipe(cycleStart); }
 }
 tickCleanTimer();
 setInterval(tickCleanTimer, 200);
@@ -946,72 +731,35 @@ setInterval(tickCleanTimer, 200);
 renderBoard([]);
 deleteCloudWishes(cycleStartNow()).finally(() => { pollWishes(false); });
 setInterval(() => { if (!document.hidden) pollWishes(false); }, 3000);
-
 $('btnRefresh').onclick = () => pollWishes(true);
 
 /* ---------- ввод и отправка ---------- */
-const inputEl = $('wishInput');
-const errEl = $('wishError');
-const countEl = $('charCount');
-
-inputEl.addEventListener('input', () => {
-  countEl.textContent = inputEl.value.length + ' / 140';
-  errEl.textContent = '';
-});
+const inputEl = $('wishInput'), errEl = $('wishError'), countEl = $('charCount');
+inputEl.addEventListener('input', () => { countEl.textContent = inputEl.value.length + ' / 140'; errEl.textContent = ''; });
 
 const COOLDOWN_MS = 10000;
 let lastPostAt = 0;
 
 $('btnAddWish').onclick = async () => {
-  const raw = inputEl.value;
-  const text = sanitizeText(raw);
-
-  if (text.length < 3) {
-    errEl.textContent = 'Напиши хотя бы пару слов ✨';
-    shake(inputEl);
-    return;
-  }
-  if (text.length > 140) {
-    errEl.textContent = 'Слишком длинно — максимум 140 символов.';
-    shake(inputEl);
-    return;
-  }
-  if (hasLinks(text)) {
-    errEl.textContent = '🚫 Ссылки в пожеланиях запрещены.';
-    shake(inputEl);
-    return;
-  }
-  if (!isCleanText(text)) {
-    errEl.textContent = '🚫 Пожалуйста, только добрые и приличные слова — без мата и грубостей.';
-    shake(inputEl);
-    return;
-  }
-
+  const text = sanitizeText(inputEl.value);
+  if (text.length < 3) { errEl.textContent = 'Напиши хотя бы пару слов ✨'; shake(inputEl); return; }
+  if (text.length > 140) { errEl.textContent = 'Слишком длинно — максимум 140 символов.'; shake(inputEl); return; }
+  if (hasLinks(text)) { errEl.textContent = '🚫 Ссылки в пожеланиях запрещены.'; shake(inputEl); return; }
+  if (!isCleanText(text)) { errEl.textContent = '🚫 Пожалуйста, только добрые и приличные слова — без мата и грубостей.'; shake(inputEl); return; }
   const nowTs = Date.now();
-  if (nowTs - lastPostAt < COOLDOWN_MS) {
-    const left = Math.ceil((COOLDOWN_MS - (nowTs - lastPostAt)) / 1000);
-    errEl.textContent = `Подожди ${left} сек перед следующим пожеланием.`;
-    return;
-  }
+  if (nowTs - lastPostAt < COOLDOWN_MS) { const left = Math.ceil((COOLDOWN_MS - (nowTs - lastPostAt)) / 1000); errEl.textContent = `Подожди ${left} сек перед следующим пожеланием.`; return; }
   lastPostAt = nowTs;
-
   const city = sanitizeText(myCity).slice(0, 40) || guessCityByTZ();
   const payload = { text, city, ts: nowTs, date: dateKey };
-
   const pushedId = await pushCloudWish(payload);
   const localItem = { ...payload };
   if (pushedId) localItem.id = pushedId;
-
   const list = loadLocal();
   list.unshift(localItem);
   saveLocal(list);
-
   await pollWishes(false);
   showToastMsg(pushedId ? 'Пожелание добавлено! Оно будет на стене до следующей очистки.' : 'Пожелание сохранено локально. Проверь правила Firebase.');
-
-  inputEl.value = '';
-  countEl.textContent = '0 / 140';
-  errEl.textContent = '';
+  inputEl.value = ''; countEl.textContent = '0 / 140'; errEl.textContent = '';
   burst(60);
 };
 
@@ -1021,37 +769,22 @@ $('btnShare').onclick = () => {
   const payload = JSON.stringify({ text: text.slice(0, 140), city: city.slice(0, 40), date: dateKey });
   const b64 = btoa(unescape(encodeURIComponent(payload))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
   const url = location.origin + location.pathname + '?w=' + b64;
-  navigator.clipboard?.writeText(url).then(
-    () => showToastMsg('Ссылка с пожеланием скопирована!'),
-    () => showToastMsg('Ссылка: ' + url)
-  );
+  navigator.clipboard?.writeText(url).then(() => showToastMsg('Ссылка с пожеланием скопирована!'), () => showToastMsg('Ссылка: ' + url));
 };
 
-function shake(el) {
-  el.classList.add('shake');
-  setTimeout(() => el.classList.remove('shake'), 400);
-}
-
+function shake(el) { el.classList.add('shake'); setTimeout(() => el.classList.remove('shake'), 400); }
 let toastTimer = null;
 function showToastMsg(msg) {
-  const t = $('toast');
-  t.textContent = msg;
-  t.classList.add('show');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+  const t = $('toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
 }
 
-/* =========================================================
-   ЗВУК СНЕЖКА + МУЗЫКА
-   ========================================================= */
+/* ================= ЗВУК СНЕЖКА ================= */
 let audioCtx = null;
 let soundMuted = localStorage.getItem('ny_muted') === '1';
 
 function ensureAudio() {
-  if (!audioCtx) {
-    try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); }
-    catch { audioCtx = null; }
-  }
+  if (!audioCtx) { try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch { audioCtx = null; } }
   return audioCtx;
 }
 
@@ -1060,11 +793,8 @@ function playSnowballSound() {
   const ctx = ensureAudio();
   if (!ctx) return;
   if (ctx.state === 'suspended') ctx.resume().catch(() => {});
-
   const now = ctx.currentTime;
-
-  const osc = ctx.createOscillator();
-  const gain = ctx.createGain();
+  const osc = ctx.createOscillator(), gain = ctx.createGain();
   osc.type = 'sine';
   osc.frequency.setValueAtTime(650, now);
   osc.frequency.exponentialRampToValueAtTime(140, now + 0.18);
@@ -1072,316 +802,182 @@ function playSnowballSound() {
   gain.gain.exponentialRampToValueAtTime(0.12, now + 0.02);
   gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.22);
   osc.connect(gain).connect(ctx.destination);
-  osc.start(now);
-  osc.stop(now + 0.24);
-
+  osc.start(now); osc.stop(now + 0.24);
   const bufferSize = Math.floor(ctx.sampleRate * 0.12);
   const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
   const data = buffer.getChannelData(0);
-  for (let i = 0; i < bufferSize; i++) {
-    data[i] = (Math.random() * 2 - 1) * (1 - i / bufferSize);
-  }
-  const noise = ctx.createBufferSource();
-  noise.buffer = buffer;
-  const filter = ctx.createBiquadFilter();
-  filter.type = 'lowpass';
-  filter.frequency.value = 1200;
-  const nGain = ctx.createGain();
-  nGain.gain.setValueAtTime(0.08, now + 0.2);
-  nGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.34);
-  noise.connect(filter).connect(nGain).connect(ctx.destination);
-  noise.start(now + 0.2);
+  for (let i = 0; i < bufferSize; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / bufferSize);
+  const noise = ctx.createBufferSource(); noise.buffer = buffer;
+  const filter = ctx.createBiquadFilter(); filter.type = 'lowpass'; filter.frequency.value = 1200;
+  const nGain = ctx.createGain(); nGain.gain.setValueAtTime(0.08, now + 0.2); nGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.34);
+  noise.connect(filter).connect(nGain).connect(ctx.destination); noise.start(now + 0.2);
 }
 
-/* ---------- Музыка: плейлист ---------- */
-const NOTE_FREQ = {
-  'C4':261.63,'C#4':277.18,'D4':293.66,'D#4':311.13,'E4':329.63,'F4':349.23,'F#4':369.99,'G4':392.00,'G#4':415.30,'A4':440.00,'A#4':466.16,'B4':493.88,
-  'C5':523.25,'C#5':554.37,'D5':587.33,'D#5':622.25,'E5':659.25,'F5':698.46,'F#5':739.99,'G5':783.99,'G#5':830.61,'A5':880.00,'A#5':932.33,'B5':987.77
-};
-
-const SONGS = [
-  {
-    name: 'Jingle Bells',
-    notes: [
-      ['E4',0.3],['E4',0.3],['E4',0.6],
-      ['E4',0.3],['E4',0.3],['E4',0.6],
-      ['E4',0.3],['G4',0.3],['C4',0.3],['D4',0.3],['E4',0.8],
-      ['F4',0.3],['F4',0.3],['F4',0.3],['F4',0.3],
-      ['F4',0.3],['E4',0.3],['E4',0.3],['E4',0.3],
-      ['E4',0.3],['D4',0.3],['D4',0.3],['E4',0.3],
-      ['D4',0.6],['G4',0.6]
-    ]
-  },
-  {
-    name: 'Silent Night',
-    notes: [
-      ['G4',0.5],['A4',0.5],['G4',0.5],['E4',1.0],
-      ['G4',0.5],['A4',0.5],['G4',0.5],['E4',1.0],
-      ['D5',0.5],['D5',0.5],['B4',1.0],
-      ['C5',0.5],['C5',0.5],['G4',1.0]
-    ]
-  },
-  {
-    name: 'We Wish You a Merry Christmas',
-    notes: [
-      ['G4',0.3],['C5',0.3],['C5',0.2],['D5',0.3],['C5',0.3],['B4',0.3],['A4',0.3],['A4',0.3],
-      ['G4',0.3],['A4',0.3],['B4',0.3],['C5',0.3],['B4',0.3],['A4',0.3],['G4',0.3],['G4',0.3],
-      ['C5',0.3],['B4',0.3],['A4',0.3],['G4',0.3],['A4',0.3],['B4',0.3],['C5',0.4],['C5',0.4]
-    ]
-  }
+/* ================= МУЗЫКА ================= */
+const MP3_TRACKS = [
+  { name: 'Christmas Song', src: 'cristmass.mp3' }
 ];
 
-let musicOn = false;
+const NOTE_FREQ = {
+  'C4':261.63,'C#4':277.18,'D4':293.66,'D#4':311.13,'E4':329.63,'F4':349.23,'F#4':369.99,'G4':392.00,'G#4':415.30,'A4':440.00,'A#4':466.16,'B4':493.88,
+  'C5':523.25,'C#5':554.37,'D5':587.33,'D#5':622.25,'E5':659.25,'F5':698.46,'F#5':739.99,'G5':783.99,'G#5':830.61,'A5':880.00,'A#5':932.33,'B5':987.77,
+  'C3':130.81,'D3':146.83,'E3':164.81,'F3':174.61,'G3':196.00,'A3':220.00,'B3':246.94
+};
+
+let mp3Audio = null, mp3Playing = false;
+let musicOn = false, musicTimer = null, musicOscillators = [];
 let currentSongIdx = 0;
-let musicTimer = null;
-let musicOscillators = [];
 
-function scheduleTone(ctx, freq, start, dur, volume = 0.06) {
-  const osc = ctx.createOscillator();
-  const gain = ctx.createGain();
-  osc.type = 'triangle';
-  osc.frequency.value = freq;
-  gain.gain.setValueAtTime(0.0001, start);
-  gain.gain.exponentialRampToValueAtTime(volume, start + 0.02);
-  gain.gain.exponentialRampToValueAtTime(0.0001, start + dur - 0.02);
-  osc.connect(gain).connect(ctx.destination);
-  osc.start(start);
-  osc.stop(start + dur);
-  musicOscillators.push(osc);
-}
-
-function playCurrentSong() {
+function playFallbackMelody() {
   if (!musicOn || soundMuted) return;
-  const ctx = ensureAudio();
-  if (!ctx) return;
+  const ctx = ensureAudio(); if (!ctx) return;
   if (ctx.state === 'suspended') ctx.resume().catch(() => {});
-  const song = SONGS[currentSongIdx];
+  const melody = [['E4',1],['E4',1],['E4',2],['E4',1],['E4',1],['E4',2],['E4',1],['G4',1],['C4',1],['D4',1],['E4',3]];
   let t = ctx.currentTime + 0.08;
-  song.notes.forEach(([note, dur]) => {
-    const freq = NOTE_FREQ[note];
-    if (freq) scheduleTone(ctx, freq, t, dur);
+  melody.forEach(([note, beats]) => {
+    const freq = NOTE_FREQ[note], dur = beats * 0.34;
+    if (freq) {
+      const osc = ctx.createOscillator(), gain = ctx.createGain();
+      osc.type = 'sine'; osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.0001, t); gain.gain.exponentialRampToValueAtTime(0.06, t + 0.03); gain.gain.exponentialRampToValueAtTime(0.0001, t + dur - 0.03);
+      osc.connect(gain).connect(ctx.destination); osc.start(t); osc.stop(t + dur);
+      musicOscillators.push(osc);
+    }
     t += dur;
   });
-  const total = t - (ctx.currentTime + 0.08);
-  musicTimer = setTimeout(() => {
-    if (musicOn) {
-      currentSongIdx = (currentSongIdx + 1) % SONGS.length;
-      updateMusicButton();
-      playCurrentSong();
-    }
-  }, total * 1000 + 400);
+  const total = melody.reduce((s, [, b]) => s + b, 0) * 0.34;
+  musicTimer = setTimeout(() => { if (musicOn) playFallbackMelody(); }, total * 1000 + 600);
 }
 
-function stopMusic() {
-  musicOn = false;
-  if (musicTimer) { clearTimeout(musicTimer); musicTimer = null; }
-  musicOscillators.forEach(o => { try { o.stop(); } catch {} });
-  musicOscillators = [];
-  updateMusicButton();
-}
+function stopSynth() { musicOn = false; if (musicTimer) { clearTimeout(musicTimer); musicTimer = null; } musicOscillators.forEach(o => { try { o.stop(); } catch {} }); musicOscillators = []; }
 
 function updateMusicButton() {
-  const btn = $('btnMusic');
-  if (!btn) return;
-  btn.textContent = musicOn ? '🎶' : '🎵';
-  btn.title = 'Музыка: ' + (musicOn ? 'вкл' : 'выкл') + ' • ' + SONGS[currentSongIdx].name;
+  const btn = $('btnMusic'); if (!btn) return;
+  btn.textContent = (mp3Playing || musicOn) ? '🎶' : '🎵';
 }
 
-$('btnMusic').onclick = () => {
-  if (musicOn) {
-    stopMusic();
-    showToastMsg('🎶 Музыка выключена');
+function startMusic() {
+  if (soundMuted) { showToastMsg('🔇 Сначала включите звук (кнопка 🔊)'); return; }
+  if (mp3Playing || musicOn) return;
+  if (MP3_TRACKS.length) {
+    if (!mp3Audio) { mp3Audio = new Audio(); mp3Audio.volume = 0.55; mp3Audio.addEventListener('ended', () => { if (mp3Playing) mp3Audio.play().catch(()=>{}); }); }
+    if (!mp3Audio.src) mp3Audio.src = MP3_TRACKS[0].src;
+    mp3Audio.play().then(() => { mp3Playing = true; updateMusicButton(); showToastMsg('🎵 ' + MP3_TRACKS[0].name); })
+      .catch(() => { mp3Playing = false; musicOn = true; playFallbackMelody(); showToastMsg('MP3 не найден — играет встроенная мелодия'); updateMusicButton(); });
   } else {
-    if (soundMuted) { showToastMsg('🔇 Сначала включите звук'); return; }
-    musicOn = true;
-    playCurrentSong();
-    showToastMsg('🎵 ' + SONGS[currentSongIdx].name);
-    updateMusicButton();
+    musicOn = true; playFallbackMelody(); updateMusicButton();
   }
+}
+
+function stopAllMusic() { if (mp3Audio) { try { mp3Audio.pause(); } catch {} } mp3Playing = false; stopSynth(); updateMusicButton(); }
+
+$('btnMusic').onclick = () => {
+  if (mp3Playing || musicOn) { stopAllMusic(); showToastMsg('🎶 Музыка выключена'); }
+  else startMusic();
 };
 updateMusicButton();
 
-function updateMuteButton() {
-  const btn = $('btnMute');
-  if (!btn) return;
-  btn.textContent = soundMuted ? '🔇' : '🔊';
-  btn.title = soundMuted ? 'Звук выключен' : 'Звук включён';
-}
+function updateMuteButton() { const btn = $('btnMute'); if (!btn) return; btn.textContent = soundMuted ? '🔇' : '🔊'; }
 updateMuteButton();
 
 $('btnMute').onclick = () => {
-  soundMuted = !soundMuted;
-  localStorage.setItem('ny_muted', soundMuted ? '1' : '0');
-  updateMuteButton();
-  if (soundMuted) {
-    if (musicOn) stopMusic();
-  } else {
-    const ctx = ensureAudio();
-    if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {});
-  }
+  soundMuted = !soundMuted; localStorage.setItem('ny_muted', soundMuted ? '1' : '0'); updateMuteButton();
+  if (soundMuted) stopAllMusic(); else { const ctx = ensureAudio(); if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {}); }
 };
 
-/* =========================================================
-   СНЕГ v3: кристаллы + звёздочки + пыль, вся страница
-   ========================================================= */
+/* ================= СНЕГ v3 ================= */
 (function () {
-  const cnv = document.getElementById('snow');
-  const c2d = cnv.getContext('2d');
-  let sw, sh, particles = [];
-  let snowEnabled = true;
-
-  function sizeCanvas() {
-    sw = cnv.width = window.innerWidth;
-    sh = cnv.height = window.innerHeight;
-  }
-  sizeCanvas();
-  window.addEventListener('resize', sizeCanvas);
-
+  const cnv = document.getElementById('snow'), c2d = cnv.getContext('2d');
+  let sw, sh, particles = [], snowEnabled = true;
+  function sizeCanvas() { sw = cnv.width = window.innerWidth; sh = cnv.height = window.innerHeight; }
+  sizeCanvas(); window.addEventListener('resize', sizeCanvas);
   const COUNT = Math.min(120, Math.floor(window.innerWidth / 10));
-
   for (let i = 0; i < COUNT; i++) {
     const roll = Math.random();
     const kind = roll < 0.25 ? 'crystal' : roll < 0.45 ? 'star' : 'dust';
     particles.push({
-      kind,
-      x: Math.random() * sw,
-      y: Math.random() * sh,
-      r: kind === 'crystal' ? 4 + Math.random() * 6
-         : kind === 'star' ? 2 + Math.random() * 2.5
-         : 0.6 + Math.random() * 1.8,
-      vy: kind === 'crystal' ? 0.3 + Math.random() * 0.45
-         : kind === 'star' ? 0.25 + Math.random() * 0.4
-         : 0.2 + Math.random() * 0.4,
-      sway: Math.random() * 0.4 - 0.2,
-      alpha: 0.35 + Math.random() * 0.5,
-      rot: Math.random() * Math.PI * 2,
-      spin: (0.004 + Math.random() * 0.012) * (Math.random() < 0.5 ? 1 : -1),
-      ph: Math.random() * Math.PI * 2
+      kind, x: Math.random() * sw, y: Math.random() * sh,
+      r: kind === 'crystal' ? 4 + Math.random() * 6 : kind === 'star' ? 2 + Math.random() * 2.5 : 0.6 + Math.random() * 1.8,
+      vy: kind === 'crystal' ? 0.3 + Math.random() * 0.45 : kind === 'star' ? 0.25 + Math.random() * 0.4 : 0.2 + Math.random() * 0.4,
+      sway: Math.random() * 0.4 - 0.2, alpha: 0.35 + Math.random() * 0.5, rot: Math.random() * Math.PI * 2,
+      spin: (0.004 + Math.random() * 0.012) * (Math.random() < 0.5 ? 1 : -1), ph: Math.random() * Math.PI * 2
     });
   }
-
   function paintCrystal(p) {
-    c2d.save();
-    c2d.translate(p.x, p.y);
-    c2d.rotate(p.rot);
-    c2d.strokeStyle = 'rgba(235,245,255,' + p.alpha + ')';
-    c2d.lineWidth = 1.3;
-    c2d.lineCap = 'round';
-    c2d.beginPath();
+    c2d.save(); c2d.translate(p.x, p.y); c2d.rotate(p.rot);
+    c2d.strokeStyle = 'rgba(235,245,255,' + p.alpha + ')'; c2d.lineWidth = 1.3; c2d.lineCap = 'round'; c2d.beginPath();
     const R = p.r;
     for (let i = 0; i < 6; i++) {
-      const ang = i * Math.PI / 3;
-      const ux = Math.cos(ang), uy = Math.sin(ang);
-      c2d.moveTo(0, 0);
-      c2d.lineTo(ux * R, uy * R);
+      const ang = i * Math.PI / 3, ux = Math.cos(ang), uy = Math.sin(ang);
+      c2d.moveTo(0, 0); c2d.lineTo(ux * R, uy * R);
       const branches = [0.45, 0.75];
       for (const t of branches) {
-        const bx = ux * R * t, by = uy * R * t;
-        const bl = R * (1 - t) * 0.8;
-        c2d.moveTo(bx, by);
-        c2d.lineTo(bx + Math.cos(ang + Math.PI / 3) * bl, by + Math.sin(ang + Math.PI / 3) * bl);
-        c2d.moveTo(bx, by);
-        c2d.lineTo(bx + Math.cos(ang - Math.PI / 3) * bl, by + Math.sin(ang - Math.PI / 3) * bl);
+        const bx = ux * R * t, by = uy * R * t, bl = R * (1 - t) * 0.8;
+        c2d.moveTo(bx, by); c2d.lineTo(bx + Math.cos(ang + Math.PI / 3) * bl, by + Math.sin(ang + Math.PI / 3) * bl);
+        c2d.moveTo(bx, by); c2d.lineTo(bx + Math.cos(ang - Math.PI / 3) * bl, by + Math.sin(ang - Math.PI / 3) * bl);
       }
     }
-    c2d.stroke();
-    c2d.fillStyle = 'rgba(255,255,255,' + (p.alpha * 0.4) + ')';
-    c2d.beginPath();
-    c2d.arc(0, 0, R * 0.2, 0, Math.PI * 2);
-    c2d.fill();
-    c2d.restore();
+    c2d.stroke(); c2d.fillStyle = 'rgba(255,255,255,' + (p.alpha * 0.4) + ')';
+    c2d.beginPath(); c2d.arc(0, 0, R * 0.2, 0, Math.PI * 2); c2d.fill(); c2d.restore();
   }
-
   function paintStar(p) {
-    c2d.save();
-    c2d.translate(p.x, p.y);
-    c2d.rotate(p.rot);
-    c2d.strokeStyle = 'rgba(255,255,255,' + p.alpha + ')';
-    c2d.lineWidth = 1;
-    c2d.lineCap = 'round';
-    c2d.beginPath();
+    c2d.save(); c2d.translate(p.x, p.y); c2d.rotate(p.rot);
+    c2d.strokeStyle = 'rgba(255,255,255,' + p.alpha + ')'; c2d.lineWidth = 1; c2d.lineCap = 'round'; c2d.beginPath();
     const R = p.r;
-    for (let i = 0; i < 4; i++) {
-      const ang = i * Math.PI / 2;
-      c2d.moveTo(0, 0);
-      c2d.lineTo(Math.cos(ang) * R, Math.sin(ang) * R);
-    }
-    c2d.stroke();
-    c2d.restore();
+    for (let i = 0; i < 4; i++) { const ang = i * Math.PI / 2; c2d.moveTo(0, 0); c2d.lineTo(Math.cos(ang) * R, Math.sin(ang) * R); }
+    c2d.stroke(); c2d.restore();
   }
-
-  function paintDust(p) {
-    c2d.beginPath();
-    c2d.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-    c2d.fillStyle = 'rgba(255,255,255,' + p.alpha + ')';
-    c2d.fill();
-  }
-
+  function paintDust(p) { c2d.beginPath(); c2d.arc(p.x, p.y, p.r, 0, Math.PI * 2); c2d.fillStyle = 'rgba(255,255,255,' + p.alpha + ')'; c2d.fill(); }
   function frame() {
     c2d.clearRect(0, 0, sw, sh);
     if (snowEnabled) {
       for (const p of particles) {
-        p.ph += 0.012;
-        p.y += p.vy;
-        p.x += p.sway + Math.sin(p.ph) * 0.35;
-        p.rot += p.spin;
+        p.ph += 0.012; p.y += p.vy; p.x += p.sway + Math.sin(p.ph) * 0.35; p.rot += p.spin;
         if (p.y > sh + 12) { p.y = -12; p.x = Math.random() * sw; }
         if (p.x > sw + 12) p.x = -12;
         if (p.x < -12) p.x = sw + 12;
-
-        if (p.kind === 'crystal') paintCrystal(p);
-        else if (p.kind === 'star') paintStar(p);
-        else paintDust(p);
+        if (p.kind === 'crystal') paintCrystal(p); else if (p.kind === 'star') paintStar(p); else paintDust(p);
       }
     }
     requestAnimationFrame(frame);
   }
   frame();
-
-  document.getElementById('btnSnow').addEventListener('click', function () {
-    snowEnabled = !snowEnabled;
-  });
+  document.getElementById('btnSnow').addEventListener('click', function () { snowEnabled = !snowEnabled; });
 })();
 
-/* =========================================================
-   КОНФЕТТИ
-   ========================================================= */
+/* ================= КОНФЕТТИ ================= */
 function burst(n = 90) {
   const colors = ['#ffd166', '#7ee8fa', '#ff6b9d', '#a78bfa', '#5eead4', '#ffffff'];
   for (let i = 0; i < n; i++) {
-    const p = document.createElement('div');
-    p.className = 'confetti';
+    const p = document.createElement('div'); p.className = 'confetti';
     p.style.background = colors[i % colors.length];
     p.style.left = (50 + (Math.random() * 40 - 20)) + 'vw';
-    p.style.top = '50vh';
-    document.body.appendChild(p);
-
-    const dx = (Math.random() - 0.5) * innerWidth * 0.9;
-    const dy = -Math.random() * innerHeight * 0.5 - 50;
-    const rot = Math.random() * 1080 - 540;
-
+    p.style.top = '50vh'; document.body.appendChild(p);
+    const dx = (Math.random() - 0.5) * innerWidth * 0.9, dy = -Math.random() * innerHeight * 0.5 - 50, rot = Math.random() * 1080 - 540;
     p.animate([
       { transform: 'translate(0,0) rotate(0deg)', opacity: 1 },
       { transform: `translate(${dx}px,${dy}px) rotate(${rot * .4}deg)`, opacity: 1, offset: .5 },
       { transform: `translate(${dx * 1.2}px,${innerHeight * .7}px) rotate(${rot}deg)`, opacity: 0 }
-    ], {
-      duration: 1600 + Math.random() * 900,
-      easing: 'cubic-bezier(.15,.7,.3,1)'
-    }).onfinish = () => p.remove();
+    ], { duration: 1600 + Math.random() * 900, easing: 'cubic-bezier(.15,.7,.3,1)' }).onfinish = () => p.remove();
   }
 }
-
 $('btnConfetti').onclick = () => burst(120);
 
-/* =========================================================
-   ОНЛАЙН / ЧЕЛОВЕЧКИ + РЕКОРД
-   ========================================================= */
-const peopleRow = $('peopleRow');
-const onlineCountEl = $('onlineCount');
-const recordInfoEl = $('recordInfo');
+/* ================= ОНЛАЙН / ОГОНЬКИ НА ЁЛКЕ + РЕКОРД ================= */
+const onlineCountEl = $('onlineCount'), recordInfoEl = $('recordInfo'), treeLightsEl = $('treeLights');
+const NS = 'http://www.w3.org/2000/svg';
 let presenceMap = {};
-
 let recordCount = parseInt(localStorage.getItem('ny_record') || '0', 10) || 0;
+
+const TREE_LIGHT_POINTS = [
+  [130,48],[116,64],[144,64],[110,84],[130,80],[150,84],
+  [100,108],[120,102],[140,102],[160,108],
+  [88,134],[108,128],[128,124],[148,128],[168,134],
+  [78,160],[98,154],[118,150],[138,150],[158,154],[178,160],
+  [68,192],[88,186],[108,182],[128,180],[148,182],[168,186],[188,192],
+  [60,224],[82,218],[102,214],[122,212],[142,214],[162,218],[182,224],[200,228],
+  [74,244],[98,238],[122,236],[146,238],[170,244],[194,248]
+];
 
 function updateRecordUI() {
   if (!recordInfoEl) return;
@@ -1391,129 +987,75 @@ function updateRecordUI() {
 
 function updateRecord(count) {
   if (count > recordCount) {
-    recordCount = count;
-    localStorage.setItem('ny_record', recordCount);
-    updateRecordUI();
+    recordCount = count; localStorage.setItem('ny_record', recordCount); updateRecordUI();
     showToastMsg('🎉 Новый рекорд онлайна: ' + count + ' ' + plural(count, ['человек','человека','человек']) + '!');
     fetch(FB + '/record.json', { method: 'PUT', body: JSON.stringify(recordCount) }).catch(() => {});
-  } else {
-    updateRecordUI();
-  }
+  } else updateRecordUI();
 }
 
 function loadRecord() {
   updateRecordUI();
   fetch(FB + '/record.json').then(r => r.ok ? r.json() : null).then(val => {
-    if (typeof val === 'number' && val > recordCount) {
-      recordCount = val;
-      localStorage.setItem('ny_record', recordCount);
-      updateRecordUI();
-    }
+    if (typeof val === 'number' && val > recordCount) { recordCount = val; localStorage.setItem('ny_record', recordCount); updateRecordUI(); }
   }).catch(() => {});
 }
 loadRecord();
 
-function personSvg(color, isMe) {
-  return `<svg width="20" height="26" viewBox="0 0 20 26" xmlns="http://www.w3.org/2000/svg">
-    <circle cx="10" cy="6" r="4.5" fill="${color}" ${isMe ? 'stroke="#ffffff" stroke-width="1.3"' : ''}/>
-    <path d="M2 25 Q2 14 10 14 Q18 14 18 25 Z" fill="${color}" ${isMe ? 'stroke="#ffffff" stroke-width="1.3"' : ''}/>
-  </svg>`;
+function renderTreeLights(entries) {
+  if (!treeLightsEl) return;
+  treeLightsEl.innerHTML = '';
+  const maxLights = Math.min(entries.length, TREE_LIGHT_POINTS.length);
+  for (let i = 0; i < maxLights; i++) {
+    const [cx, cy] = TREE_LIGHT_POINTS[i];
+    const color = entries[i][1].color || '#7ee8fa';
+    const glow = document.createElementNS(NS, 'circle');
+    glow.setAttribute('cx', cx); glow.setAttribute('cy', cy); glow.setAttribute('r', 3.2);
+    glow.setAttribute('fill', color); glow.setAttribute('filter', 'url(#lightGlow)');
+    glow.setAttribute('class', 'tree-light'); glow.style.animationDelay = (Math.random() * 2).toFixed(2) + 's';
+    treeLightsEl.appendChild(glow);
+    const core = document.createElementNS(NS, 'circle');
+    core.setAttribute('cx', cx); core.setAttribute('cy', cy); core.setAttribute('r', 1.3);
+    core.setAttribute('fill', '#ffffff'); core.setAttribute('opacity', '0.85');
+    treeLightsEl.appendChild(core);
+  }
 }
 
-function renderPeople() {
+function renderPresence() {
   const now = Date.now();
-  const entries = Object.entries(presenceMap).filter(([id, p]) =>
-    p && typeof p.lastSeen === 'number' && (now - p.lastSeen) < 40000
-  );
-
-  if (!entries.some(([id]) => id === myPid)) {
-    entries.push([myPid, { lastSeen: now, color: myColor }]);
-  }
-
+  const entries = Object.entries(presenceMap).filter(([id, p]) => p && typeof p.lastSeen === 'number' && (now - p.lastSeen) < 40000);
+  if (!entries.some(([id]) => id === myPid)) entries.push([myPid, { lastSeen: now, color: myColor }]);
   const count = entries.length;
   onlineCountEl.textContent = count;
   updateRecord(count);
-
-  peopleRow.innerHTML = '';
-
-  const maxShow = 24;
-  entries.slice(0, maxShow).forEach(([id, p]) => {
-    const span = document.createElement('span');
-    span.className = 'person';
-    span.title = id === myPid ? 'Это ты' : 'Онлайн';
-    span.innerHTML = personSvg(p.color || '#7ee8fa', id === myPid);
-    peopleRow.appendChild(span);
-  });
-
-  if (count > maxShow) {
-    const more = document.createElement('span');
-    more.className = 'more';
-    more.textContent = '+' + (count - maxShow);
-    peopleRow.appendChild(more);
-  }
+  renderTreeLights(entries);
 }
 
 async function sendPresence() {
   try {
-    const res = await fetch(FB + '/presence/' + myPid + '.json', {
-      method: 'PUT',
-      body: JSON.stringify({ lastSeen: Date.now(), color: myColor })
-    });
+    const res = await fetch(FB + '/presence/' + myPid + '.json', { method: 'PUT', body: JSON.stringify({ lastSeen: Date.now(), color: myColor }) });
     if (!res.ok) console.warn('presence write error:', res.status);
-  } catch (e) {
-    console.warn('presence send error:', e);
-  }
+  } catch (e) { console.warn('presence send error:', e); }
 }
 
 async function fetchPresence() {
   try {
     const res = await fetch(FB + '/presence.json');
-    if (res.ok) {
-      const data = await res.json();
-      presenceMap = data && typeof data === 'object' ? data : {};
-    } else {
-      console.warn('presence read error:', res.status);
-    }
-  } catch (e) {
-    console.warn('presence fetch error:', e);
-  }
-  renderPeople();
+    if (res.ok) { const data = await res.json(); presenceMap = data && typeof data === 'object' ? data : {}; }
+  } catch (e) { console.warn('presence fetch error:', e); }
+  renderPresence();
 }
 
 function initPresence() {
-  renderPeople();
-  sendPresence();
-  fetchPresence();
-
-  setInterval(() => {
-    if (!document.hidden) {
-      sendPresence();
-      fetchPresence();
-    }
-  }, 7000);
-
-  document.addEventListener('visibilitychange', () => {
-    if (!document.hidden) {
-      sendPresence();
-      fetchPresence();
-    }
-  });
-
-  window.addEventListener('beforeunload', () => {
-    try {
-      fetch(FB + '/presence/' + myPid + '.json', { method: 'DELETE', keepalive: true });
-    } catch {}
-  });
+  renderPresence(); sendPresence(); fetchPresence();
+  setInterval(() => { if (!document.hidden) { sendPresence(); fetchPresence(); } }, 7000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) { sendPresence(); fetchPresence(); } });
+  window.addEventListener('beforeunload', () => { try { fetch(FB + '/presence/' + myPid + '.json', { method: 'DELETE', keepalive: true }); } catch {} });
 }
-
 initPresence();
 
-/* =========================================================
-   СНЕЖКИ
-   ========================================================= */
+/* ================= СНЕЖКИ ================= */
 const snowballInfoEl = $('snowballInfo');
-let lastSnowballTs = 0;
-let lastThrowAt = 0;
+let lastSnowballTs = 0, lastThrowAt = 0;
 
 function updateSnowballInfo(d) {
   if (!d || !d.city) { snowballInfoEl.textContent = ''; return; }
@@ -1522,14 +1064,11 @@ function updateSnowballInfo(d) {
 
 function splat(x, y, color) {
   for (let i = 0; i < 12; i++) {
-    const dot = document.createElement('div');
-    dot.className = 'splat-dot';
+    const dot = document.createElement('div'); dot.className = 'splat-dot';
     dot.style.background = i % 3 === 0 ? (color || '#fff') : '#ffffff';
-    dot.style.left = (x + 12) + 'px';
-    dot.style.top = (y + 12) + 'px';
+    dot.style.left = (x + 12) + 'px'; dot.style.top = (y + 12) + 'px';
     document.body.appendChild(dot);
-    const ang = Math.random() * Math.PI * 2;
-    const dist = Math.random() * 70 + 20;
+    const ang = Math.random() * Math.PI * 2, dist = Math.random() * 70 + 20;
     dot.animate([
       { transform: 'translate(0,0) scale(1)', opacity: 1 },
       { transform: `translate(${Math.cos(ang)*dist}px, ${Math.sin(ang)*dist}px) scale(.2)`, opacity: 0 }
@@ -1539,37 +1078,19 @@ function splat(x, y, color) {
 
 function throwSnowballVisual(color = '#ffffff', city = '') {
   playSnowballSound();
-
-  const ball = document.createElement('div');
-  ball.className = 'snowball-fly';
+  const ball = document.createElement('div'); ball.className = 'snowball-fly';
   ball.style.background = `radial-gradient(circle at 35% 35%, #ffffff, ${color} 65%, #9ecbff)`;
   document.body.appendChild(ball);
-
-  const startX = innerWidth / 2 - 15;
-  const startY = innerHeight - 110;
-  ball.style.left = startX + 'px';
-  ball.style.top = startY + 'px';
-
-  const endX = Math.random() * innerWidth * 0.72 + innerWidth * 0.14;
-  const endY = Math.random() * innerHeight * 0.34 + innerHeight * 0.08;
-  const dx = endX - startX;
-  const dy = endY - startY;
-  const rot = Math.random() * 720 - 360;
-
+  const startX = innerWidth / 2 - 15, startY = innerHeight - 110;
+  ball.style.left = startX + 'px'; ball.style.top = startY + 'px';
+  const endX = Math.random() * innerWidth * 0.72 + innerWidth * 0.14, endY = Math.random() * innerHeight * 0.34 + innerHeight * 0.08;
+  const dx = endX - startX, dy = endY - startY, rot = Math.random() * 720 - 360;
   const anim = ball.animate([
     { transform: 'translate(0,0) rotate(0deg) scale(.5)', opacity: 0 },
     { transform: `translate(${dx * 0.55}px, ${dy * 0.8}px) rotate(${rot * 0.55}deg) scale(1.15)`, opacity: 1, offset: 0.55 },
     { transform: `translate(${dx}px, ${dy}px) rotate(${rot}deg) scale(.45)`, opacity: 0.95 }
-  ], {
-    duration: 950,
-    easing: 'cubic-bezier(.2,.75,.3,1)'
-  });
-
-  anim.onfinish = () => {
-    ball.remove();
-    splat(endX - 15, endY - 15, color);
-  };
-
+  ], { duration: 950, easing: 'cubic-bezier(.2,.75,.3,1)' });
+  anim.onfinish = () => { ball.remove(); splat(endX - 15, endY - 15, color); };
   if (navigator.vibrate) navigator.vibrate(30);
   showToastMsg(city ? `${city} кинул(а) снежок! ❄` : 'Снежок полетел! ❄');
 }
@@ -1578,73 +1099,38 @@ async function sendSnowball() {
   const now = Date.now();
   if (now - lastThrowAt < 1500) return;
   lastThrowAt = now;
-
   const city = sanitizeText(myCity).slice(0, 40) || guessCityByTZ();
   const payload = { ts: now, color: myColor, city };
-
-  lastSnowballTs = now;
-  updateSnowballInfo(payload);
-  throwSnowballVisual(myColor, city);
-
-  try {
-    await fetch(FB + '/snowball.json', {
-      method: 'PUT',
-      body: JSON.stringify(payload)
-    });
-  } catch (e) {
-    console.warn('snowball send error:', e);
-  }
+  lastSnowballTs = now; updateSnowballInfo(payload); throwSnowballVisual(myColor, city);
+  try { await fetch(FB + '/snowball.json', { method: 'PUT', body: JSON.stringify(payload) }); } catch (e) { console.warn('snowball send error:', e); }
 }
 
 async function pollSnowball() {
   try {
-    const res = await fetch(FB + '/snowball.json');
-    if (!res.ok) return;
+    const res = await fetch(FB + '/snowball.json'); if (!res.ok) return;
     const d = await res.json();
-    if (d && d.ts && d.ts > lastSnowballTs) {
-      lastSnowballTs = d.ts;
-      updateSnowballInfo(d);
-      throwSnowballVisual(d.color || '#ffffff', d.city || '');
-    } else if (d && d.city) {
-      updateSnowballInfo(d);
-    }
+    if (d && d.ts && d.ts > lastSnowballTs) { lastSnowballTs = d.ts; updateSnowballInfo(d); throwSnowballVisual(d.color || '#ffffff', d.city || ''); }
+    else if (d && d.city) updateSnowballInfo(d);
   } catch {}
 }
 
 async function initSnowball() {
-  try {
-    const res = await fetch(FB + '/snowball.json');
-    if (res.ok) {
-      const d = await res.json();
-      if (d && d.ts) {
-        lastSnowballTs = d.ts;
-        updateSnowballInfo(d);
-      }
-    }
-  } catch {}
+  try { const res = await fetch(FB + '/snowball.json'); if (res.ok) { const d = await res.json(); if (d && d.ts) { lastSnowballTs = d.ts; updateSnowballInfo(d); } } } catch {}
   setInterval(() => { if (!document.hidden) pollSnowball(); }, 4000);
 }
-
 $('btnSnowball').onclick = sendSnowball;
 initSnowball();
 
-/* =========================================================
-   ПАРАЛЛАКС
-   ========================================================= */
+/* ================= ПАРАЛЛАКС ================= */
 const parallaxLayer = $('parallaxLayer');
 let targetX = 0, targetY = 0, curX = 0, curY = 0;
-
 document.addEventListener('mousemove', (e) => {
   targetX = (e.clientX / innerWidth - 0.5) * 2;
   targetY = (e.clientY / innerHeight - 0.5) * 2;
 });
-
 function parallaxTick() {
-  curX += (targetX - curX) * 0.06;
-  curY += (targetY - curY) * 0.06;
-  if (parallaxLayer) {
-    parallaxLayer.style.transform = `translate3d(${(-curX * 18).toFixed(2)}px, ${(-curY * 18).toFixed(2)}px, 0)`;
-  }
+  curX += (targetX - curX) * 0.06; curY += (targetY - curY) * 0.06;
+  if (parallaxLayer) parallaxLayer.style.transform = `translate3d(${(-curX * 18).toFixed(2)}px, ${(-curY * 18).toFixed(2)}px, 0)`;
   requestAnimationFrame(parallaxTick);
 }
 parallaxTick();
