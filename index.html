@@ -9,6 +9,9 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: https:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self' https://ipwho.is https://wishes-dd8d7-default-rtdb.europe-west1.firebasedatabase.app; media-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none';">
 <title>До Нового года 🎄 — фото дня и пожелания</title>
 <meta name="description" content="Красочный счётчик дней до Нового года: фото дня, ёлка с огоньками-людьми, добрые пожелания.">
+<meta property="og:title" content="До Нового года 🎄">
+<meta property="og:description" content="Живая ёлка: каждый онлайн-гость — огонёк. Стена пожеланий, которая живёт 30 секунд.">
+<meta property="og:type" content="website">
 <style>
   @property --border-angle { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
   :root{ --line:rgba(255,255,255,.15); --gold:#ffd166; --cyan:#7ee8fa; }
@@ -107,7 +110,6 @@
 
   .light{opacity:0;transform:scale(.2);transition:opacity .5s ease, transform .5s ease;transform-box:fill-box;transform-origin:center;will-change:opacity,transform;}
   .light.on{opacity:1;transform:scale(1);animation:lightPulse 2.4s infinite ease-in-out}
-  .light.off{opacity:0;transform:scale(.2);animation:none;transition:opacity .8s ease, transform .8s ease}
   @keyframes lightPulse{0%,100%{opacity:1}50%{opacity:.55}}
 
   @media(max-width:520px){
@@ -342,8 +344,6 @@
 <script>
 /* =========================================================
    ФОТО ДНЯ — редактируй этот массив!
-   Добавляй новые фото в начало списка.
-   url: ссылка http(s)://... ИЛИ путь в репозитории: photos/1.jpg
    ========================================================= */
 const PHOTOS = [
   // { url: 'photos/1.jpg', caption: 'С Новым годом!' },
@@ -407,9 +407,6 @@ function tick() {
   barEl.style.width = Math.max(0, Math.min(100, p)) + '%';
   targetEl.textContent = 'до ' + target.toLocaleDateString('ru-RU', { day:'numeric', month:'long', year:'numeric' });
 }
-tick();
-setInterval(tick, 250);
-document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
 
 /* ================= ЖИВАЯ ЁЛКА ================= */
 let treeLightsEl = null;
@@ -457,7 +454,6 @@ function buildTreeSvg() {
   content.innerHTML = html;
   treeLightsEl = document.getElementById('treeLights');
 }
-buildTreeSvg();
 
 /* ================= ТОЧКИ ДЛЯ ОГОНЬКОВ ================= */
 function generateLightPoints() {
@@ -477,7 +473,7 @@ function generateLightPoints() {
       const t = (y - layer.topY) / layer.h;
       const maxW = layer.w * t * 0.85;
       const x = 130 + (Math.random() * 2 - 1) * maxW;
-      if (pts.every(([px, py]) => Math.hypot(px - x, py - y) > 15)) {
+      if (pts.every(pt => Math.hypot(pt[0] - x, pt[1] - y) > 15)) {
         pts.push([x, y]);
         added++;
       }
@@ -485,6 +481,7 @@ function generateLightPoints() {
   });
   return pts;
 }
+
 const LIGHT_POINTS = generateLightPoints();
 
 /* ================= ФОТО ДНЯ ================= */
@@ -522,8 +519,6 @@ $('btnNextPhoto').onclick = () => {
   renderPhoto();
 };
 
-renderPhoto();
-
 /* ================= ПОЖЕЛАНИЯ ДНЯ ================= */
 const WISHES = [
   'Пусть новый год принесёт больше поводов для улыбок, чем для тревог.',
@@ -548,7 +543,6 @@ const WISHES = [
   'Пусть каждый новый день приносит что-то хорошее, пусть даже маленькое.'
 ];
 const dailyWishIndex = Math.abs(now0.getFullYear() * 131 + dayOfYear) % WISHES.length;
-$('dailyWish').textContent = WISHES[dailyWishIndex];
 
 $('btnAnotherWish').onclick = () => {
   let idx = Math.floor(Math.random() * WISHES.length);
@@ -669,7 +663,8 @@ function renderBoard(list) {
       const defs = [['heart','❤️'], ['party','🎉'], ['snow','❄️']];
       const reactionsDiv = document.createElement('div');
       reactionsDiv.className = 'reactions';
-      defs.forEach(([key, emoji]) => {
+      defs.forEach(def => {
+        const key = def[0], emoji = def[1];
         const map = r[key] || {};
         const count = Object.keys(map).length;
         const mine = !!map[myPid];
@@ -714,9 +709,12 @@ async function fetchCloudWishes() {
     const cycleStart = cycleStartNow();
     const nowTs = Date.now();
     return Object.entries(data)
-      .filter(([id, x]) => x && typeof x.text === 'string')
-      .map(([id, x]) => ({ id, text: sanitizeText(x.text).slice(0, 140), city: sanitizeText(x.city || 'Неизвестный город').slice(0, 40), ts: Number(x.ts) || 0, date: x.date || '' }))
-      .filter(x => x.text.length >= 3 && isCleanText(x.text) && x.ts >= cycleStart && (nowTs - x.ts) < CLEAN_INTERVAL + 5000)
+      .filter(entry => entry[1] && typeof entry[1].text === 'string')
+      .map(entry => {
+        const id = entry[0]; const x = entry[1];
+        return { id, text: sanitizeText(x.text).slice(0, 140), city: sanitizeText(x.city || 'Неизвестный город').slice(0, 40), ts: Number(x.ts) || 0, date: x.date || '' };
+      })
+      .filter(x => x.text.length >= 3 && isCleanText(x.text) && x.ts >= cycleStart && (Date.now() - x.ts) < CLEAN_INTERVAL + 5000)
       .sort((a, b) => b.ts - a.ts)
       .slice(0, 80);
   } catch { return null; }
@@ -727,7 +725,7 @@ async function pushCloudWish(item) {
   const id = 'w_' + myPid + '_' + item.ts;
   try {
     const res = await fetch(FB + '/wishes/' + encodeURIComponent(id) + '.json', { method: 'PUT', body: JSON.stringify(item) });
-    if (!res.ok) { console.warn('Firebase write error:', res.status, await res.text()); return null; }
+    if (!res.ok) { console.warn('Firebase write error:', res.status); return null; }
     return id;
   } catch (e) { console.warn('Firebase fetch error:', e); return null; }
 }
@@ -739,7 +737,7 @@ async function deleteCloudWishes(cutoffTs) {
     if (!res.ok) return;
     const data = await res.json();
     if (!data || typeof data !== 'object') return;
-    const ids = Object.entries(data).filter(([id, x]) => x && typeof x.ts === 'number' && x.ts < cutoffTs).map(([id]) => id);
+    const ids = Object.entries(data).filter(entry => entry[1] && typeof entry[1].ts === 'number' && entry[1].ts < cutoffTs).map(entry => entry[0]);
     await Promise.all(ids.map(id => Promise.all([
       fetch(FB + '/wishes/' + encodeURIComponent(id) + '.json', { method: 'DELETE' }).catch(() => {}),
       fetch(FB + '/reactions/' + encodeURIComponent(id) + '.json', { method: 'DELETE' }).catch(() => {})
@@ -790,13 +788,6 @@ function tickCleanTimer() {
   }
   if (cycleStart > lastWipeCycle) { lastWipeCycle = cycleStart; performWipe(cycleStart); }
 }
-tickCleanTimer();
-setInterval(tickCleanTimer, 200);
-
-renderBoard([]);
-deleteCloudWishes(cycleStartNow()).finally(() => { pollWishes(false); });
-setInterval(() => { if (!document.hidden) pollWishes(false); }, 3000);
-$('btnRefresh').onclick = () => pollWishes(true);
 
 /* ---------- ввод и отправка ---------- */
 const inputEl = $('wishInput'), errEl = $('wishError'), countEl = $('charCount');
@@ -812,12 +803,12 @@ $('btnAddWish').onclick = async () => {
   if (hasLinks(text)) { errEl.textContent = '🚫 Ссылки в пожеланиях запрещены.'; shake(inputEl); return; }
   if (!isCleanText(text)) { errEl.textContent = '🚫 Пожалуйста, только добрые и приличные слова — без мата и грубостей.'; shake(inputEl); return; }
   const nowTs = Date.now();
-  if (nowTs - lastPostAt < COOLDOWN_MS) { const left = Math.ceil((COOLDOWN_MS - (nowTs - lastPostAt)) / 1000); errEl.textContent = `Подожди ${left} сек перед следующим пожеланием.`; return; }
+  if (nowTs - lastPostAt < COOLDOWN_MS) { const left = Math.ceil((COOLDOWN_MS - (nowTs - lastPostAt)) / 1000); errEl.textContent = 'Подожди ' + left + ' сек перед следующим пожеланием.'; return; }
   lastPostAt = nowTs;
   const city = sanitizeText(myCity).slice(0, 40) || guessCityByTZ();
   const payload = { text, city, ts: nowTs, date: dateKey };
   const pushedId = await pushCloudWish(payload);
-  const localItem = { ...payload };
+  const localItem = { text, city, ts: nowTs, date: dateKey };
   if (pushedId) localItem.id = pushedId;
   const list = loadLocal();
   list.unshift(localItem);
@@ -834,7 +825,11 @@ $('btnShare').onclick = () => {
   const payload = JSON.stringify({ text: text.slice(0, 140), city: city.slice(0, 40), date: dateKey });
   const b64 = btoa(unescape(encodeURIComponent(payload))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
   const url = location.origin + location.pathname + '?w=' + b64;
-  navigator.clipboard?.writeText(url).then(() => showToastMsg('Ссылка с пожеланием скопирована!'), () => showToastMsg('Ссылка: ' + url));
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(() => showToastMsg('Ссылка с пожеланием скопирована!'), () => showToastMsg('Ссылка: ' + url));
+  } else {
+    showToastMsg('Ссылка: ' + url);
+  }
 };
 
 function shake(el) { el.classList.add('shake'); setTimeout(() => el.classList.remove('shake'), 400); }
@@ -844,7 +839,7 @@ function showToastMsg(msg) {
   clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
 }
 
-/* ================= ЗВУК СНЕЖКА ================= */
+/* ================= ЗВУК ================= */
 let audioCtx = null;
 let soundMuted = localStorage.getItem('ny_muted') === '1';
 
@@ -866,7 +861,7 @@ function playSnowballSound() {
   gain.gain.setValueAtTime(0.0001, now);
   gain.gain.exponentialRampToValueAtTime(0.12, now + 0.02);
   gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.22);
-  osc.connect(gain).connect(ctx.destination);
+  osc.connect(gain); gain.connect(ctx.destination);
   osc.start(now); osc.stop(now + 0.24);
   const bufferSize = Math.floor(ctx.sampleRate * 0.12);
   const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
@@ -875,7 +870,7 @@ function playSnowballSound() {
   const noise = ctx.createBufferSource(); noise.buffer = buffer;
   const filter = ctx.createBiquadFilter(); filter.type = 'lowpass'; filter.frequency.value = 1200;
   const nGain = ctx.createGain(); nGain.gain.setValueAtTime(0.08, now + 0.2); nGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.34);
-  noise.connect(filter).connect(nGain).connect(ctx.destination); noise.start(now + 0.2);
+  noise.connect(filter); filter.connect(nGain); nGain.connect(ctx.destination); noise.start(now + 0.2);
 }
 
 /* ================= МУЗЫКА ================= */
@@ -891,7 +886,6 @@ const NOTE_FREQ = {
 
 let mp3Audio = null, mp3Playing = false;
 let musicOn = false, musicTimer = null, musicOscillators = [];
-let currentSongIdx = 0;
 
 function playFallbackMelody() {
   if (!musicOn || soundMuted) return;
@@ -899,18 +893,19 @@ function playFallbackMelody() {
   if (ctx.state === 'suspended') ctx.resume().catch(() => {});
   const melody = [['E4',1],['E4',1],['E4',2],['E4',1],['E4',1],['E4',2],['E4',1],['G4',1],['C4',1],['D4',1],['E4',3]];
   let t = ctx.currentTime + 0.08;
-  melody.forEach(([note, beats]) => {
+  melody.forEach(pair => {
+    const note = pair[0], beats = pair[1];
     const freq = NOTE_FREQ[note], dur = beats * 0.34;
     if (freq) {
       const osc = ctx.createOscillator(), gain = ctx.createGain();
       osc.type = 'sine'; osc.frequency.value = freq;
       gain.gain.setValueAtTime(0.0001, t); gain.gain.exponentialRampToValueAtTime(0.06, t + 0.03); gain.gain.exponentialRampToValueAtTime(0.0001, t + dur - 0.03);
-      osc.connect(gain).connect(ctx.destination); osc.start(t); osc.stop(t + dur);
+      osc.connect(gain); gain.connect(ctx.destination); osc.start(t); osc.stop(t + dur);
       musicOscillators.push(osc);
     }
     t += dur;
   });
-  const total = melody.reduce((s, [, b]) => s + b, 0) * 0.34;
+  const total = melody.reduce((s, pair) => s + pair[1], 0) * 0.34;
   musicTimer = setTimeout(() => { if (musicOn) playFallbackMelody(); }, total * 1000 + 600);
 }
 
@@ -940,37 +935,386 @@ $('btnMusic').onclick = () => {
   if (mp3Playing || musicOn) { stopAllMusic(); showToastMsg('🎶 Музыка выключена'); }
   else startMusic();
 };
-updateMusicButton();
 
 function updateMuteButton() { const btn = $('btnMute'); if (!btn) return; btn.textContent = soundMuted ? '🔇' : '🔊'; }
-updateMuteButton();
 
 $('btnMute').onclick = () => {
   soundMuted = !soundMuted; localStorage.setItem('ny_muted', soundMuted ? '1' : '0'); updateMuteButton();
   if (soundMuted) stopAllMusic(); else { const ctx = ensureAudio(); if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {}); }
 };
 
-/* ================= СНЕГ v3 ================= */
-(function () {
-  const cnv = document.getElementById('snow'), c2d = cnv.getContext('2d');
-  let sw, sh, particles = [], snowEnabled = true;
+/* ================= САЛЮТ ================= */
+function burst(count) {
+  for (let i = 0; i < count; i++) {
+    const el = document.createElement('div');
+    el.className = 'confetti';
+    el.style.background = PALETTE[Math.floor(Math.random() * PALETTE.length)];
+    el.style.left = Math.random() * 100 + 'vw';
+    el.style.top = '-20px';
+    document.body.appendChild(el);
+    const dur = 1800 + Math.random() * 2200;
+    const drift = (Math.random() - 0.5) * 160;
+    const anim = el.animate([
+      { transform: 'translate(0,0) rotate(0deg)', opacity: 1 },
+      { transform: 'translate(' + drift + 'px,' + (window.innerHeight + 40) + 'px) rotate(' + (Math.random() * 720 - 360) + 'deg)', opacity: 0.9 }
+    ], { duration: dur, easing: 'cubic-bezier(.25,.46,.45,.94)' });
+    anim.onfinish = () => el.remove();
+    setTimeout(() => { if (el.parentNode) el.remove(); }, dur + 300);
+  }
+}
+$('btnConfetti').onclick = () => burst(140);
+
+/* ================= СНЕГ ================= */
+(function initSnow() {
+  const cnv = document.getElementById('snow');
+  const c2d = cnv.getContext('2d');
+  let sw, sh;
+  const particles = [];
+  let snowEnabled = true, snowAlpha = 1;
+
   function sizeCanvas() { sw = cnv.width = window.innerWidth; sh = cnv.height = window.innerHeight; }
-  sizeCanvas(); window.addEventListener('resize', sizeCanvas);
-  const COUNT = Math.min(120, Math.floor(window.innerWidth / 10));
+  sizeCanvas();
+  window.addEventListener('resize', sizeCanvas);
+
+  const COUNT = Math.min(120, Math.max(60, Math.floor(window.innerWidth / 10)));
   for (let i = 0; i < COUNT; i++) {
     const roll = Math.random();
     const kind = roll < 0.25 ? 'crystal' : roll < 0.45 ? 'star' : 'dust';
     particles.push({
-      kind, x: Math.random() * sw, y: Math.random() * sh,
+      kind,
+      x: Math.random() * window.innerWidth,
+      y: Math.random() * window.innerHeight,
       r: kind === 'crystal' ? 4 + Math.random() * 6 : kind === 'star' ? 2 + Math.random() * 2.5 : 0.6 + Math.random() * 1.8,
       vy: kind === 'crystal' ? 0.3 + Math.random() * 0.45 : kind === 'star' ? 0.25 + Math.random() * 0.4 : 0.2 + Math.random() * 0.4,
-      sway: Math.random() * 0.4 - 0.2, alpha: 0.35 + Math.random() * 0.5, rot: Math.random() * Math.PI * 2,
-      spin: (0.004 + Math.random() * 0.012) * (Math.random() < 0.5 ? 1 : -1), ph: Math.random() * Math.PI * 2
+      sway: Math.random() * 0.4 - 0.2,
+      alpha: 0.35 + Math.random() * 0.5,
+      rot: Math.random() * Math.PI * 2,
+      spin: (0.004 + Math.random() * 0.012) * (Math.random() < 0.5 ? 1 : -1),
+      ph: Math.random() * Math.PI * 2
     });
   }
+
   function paintCrystal(p) {
-    c2d.save(); c2d.translate(p.x, p.y); c2d.rotate(p.rot);
-    c2d.strokeStyle = 'rgba(235,245,255,' + p.alpha + ')'; c2d.lineWidth = 1.3; c2d.lineCap = 'round'; c2d.beginPath();
+    c2d.save();
+    c2d.translate(p.x, p.y);
+    c2d.rotate(p.rot);
+    c2d.strokeStyle = 'rgba(235,245,255,' + p.alpha + ')';
+    c2d.lineWidth = 1.3;
+    c2d.lineCap = 'round';
     const R = p.r;
     for (let i = 0; i < 6; i++) {
-      const
+      const ang = i * Math.PI / 3;
+      c2d.beginPath();
+      c2d.moveTo(0, 0);
+      c2d.lineTo(Math.cos(ang) * R, Math.sin(ang) * R);
+      c2d.stroke();
+      const bx = Math.cos(ang) * R * 0.55;
+      const by = Math.sin(ang) * R * 0.55;
+      for (let s = -1; s <= 1; s += 2) {
+        const ba = ang + s * Math.PI / 4;
+        c2d.beginPath();
+        c2d.moveTo(bx, by);
+        c2d.lineTo(bx + Math.cos(ba) * R * 0.35, by + Math.sin(ba) * R * 0.35);
+        c2d.stroke();
+      }
+    }
+    c2d.fillStyle = 'rgba(255,255,255,' + (p.alpha * 0.9) + ')';
+    c2d.beginPath();
+    c2d.arc(0, 0, Math.max(1, R * 0.18), 0, Math.PI * 2);
+    c2d.fill();
+    c2d.restore();
+  }
+
+  function paintStar(p) {
+    c2d.save();
+    c2d.translate(p.x, p.y);
+    c2d.rotate(p.rot);
+    c2d.fillStyle = 'rgba(255,255,255,' + p.alpha + ')';
+    const R = p.r, r = R * 0.38;
+    c2d.beginPath();
+    for (let i = 0; i < 8; i++) {
+      const ang = i * Math.PI / 4;
+      const rad = i % 2 === 0 ? R : r;
+      const x = Math.cos(ang) * rad;
+      const y = Math.sin(ang) * rad;
+      if (i === 0) c2d.moveTo(x, y); else c2d.lineTo(x, y);
+    }
+    c2d.closePath();
+    c2d.fill();
+    c2d.restore();
+  }
+
+  function paintDust(p) {
+    c2d.save();
+    const g = c2d.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 2.5);
+    g.addColorStop(0, 'rgba(255,255,255,' + p.alpha + ')');
+    g.addColorStop(1, 'rgba(255,255,255,0)');
+    c2d.fillStyle = g;
+    c2d.beginPath();
+    c2d.arc(p.x, p.y, p.r * 2.5, 0, Math.PI * 2);
+    c2d.fill();
+    c2d.restore();
+  }
+
+  let lastFrame = performance.now();
+  function drawSnow(now) {
+    const dt = Math.min(0.05, (now - lastFrame) / 1000);
+    lastFrame = now;
+    snowAlpha += ((snowEnabled ? 1 : 0) - snowAlpha) * 0.05;
+    c2d.clearRect(0, 0, sw, sh);
+    if (snowAlpha > 0.01) {
+      c2d.globalAlpha = snowAlpha;
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.ph += 0.01;
+        p.rot += p.spin;
+        p.x += (p.sway + Math.sin(p.ph) * 0.3) * dt * 60;
+        p.y += p.vy * dt * 60;
+        if (p.y - p.r > sh) { p.y = -p.r * 2; p.x = Math.random() * sw; }
+        if (p.x < -20) p.x = sw + 20;
+        if (p.x > sw + 20) p.x = -20;
+        if (p.kind === 'crystal') paintCrystal(p);
+        else if (p.kind === 'star') paintStar(p);
+        else paintDust(p);
+      }
+      c2d.globalAlpha = 1;
+    }
+    requestAnimationFrame(drawSnow);
+  }
+  requestAnimationFrame(drawSnow);
+
+  $('btnSnow').onclick = () => {
+    snowEnabled = !snowEnabled;
+    showToastMsg(snowEnabled ? '❄️ Снег включён' : '❄️ Снег выключен');
+  };
+})();
+
+/* ================= СНЕЖКИ (правдоподобная физика) ================= */
+(function initSnowballs() {
+  const GRAVITY = 1900;          // px/s^2
+  const FLIGHT_TIME = 0.72;      // сек полёта
+  const balls = [];
+  let rafId = null;
+  let lastTime = null;
+
+  function spawnBall(fromX, fromY, toX, toY) {
+    const dt = FLIGHT_TIME;
+    const vx = (toX - fromX) / dt;
+    const vy = (toY - fromY) / dt - 0.5 * GRAVITY * dt;
+
+    const el = document.createElement('div');
+    el.className = 'snowball-fly';
+    const angle = Math.random() * Math.PI * 2;
+    el.style.background = 'radial-gradient(circle at 32% 28%, #ffffff 0%, #eef7ff 38%, #cfe4f7 62%, #9fc4e8 100%)';
+    document.body.appendChild(el);
+
+    balls.push({ el, x: fromX, y: fromY, vx, vy, t: 0, spin: angle, trailT: 0 });
+    if (!rafId) { lastTime = performance.now(); rafId = requestAnimationFrame(step); }
+  }
+
+  function step(now) {
+    const dt = Math.min(0.04, (now - lastTime) / 1000);
+    lastTime = now;
+    for (let i = balls.length - 1; i >= 0; i--) {
+      const b = balls[i];
+      b.t += dt;
+      b.x += b.vx * dt;
+      b.y += b.vy * dt + 0.5 * GRAVITY * dt * dt;
+      b.vy += GRAVITY * dt;
+      b.spin += dt * 9;
+      const size = 30;
+      const squash = 1 - Math.min(0.25, Math.abs(b.vy) / 6000);
+      b.el.style.left = (b.x - size / 2) + 'px';
+      b.el.style.top = (b.y - size / 2) + 'px';
+      b.el.style.transform = 'rotate(' + (b.spin * 57.3) + 'deg) scale(' + squash + ', ' + (2 - squash) * 0.5 + ')';
+      b.trailT += dt;
+      if (b.trailT > 0.035) {
+        b.trailT = 0;
+        addTrailDot(b.x, b.y);
+      }
+      if (b.t >= FLIGHT_TIME) {
+        splat(b.x, b.y);
+        playSnowballSound();
+        b.el.remove();
+        balls.splice(i, 1);
+      }
+    }
+    if (balls.length) rafId = requestAnimationFrame(step);
+    else rafId = null;
+  }
+
+  function addTrailDot(x, y) {
+    const dot = document.createElement('div');
+    dot.className = 'splat-dot';
+    dot.style.left = x + 'px';
+    dot.style.top = y + 'px';
+    dot.style.opacity = '0.7';
+    document.body.appendChild(dot);
+    dot.animate([
+      { opacity: 0.7, transform: 'scale(1)' },
+      { opacity: 0, transform: 'scale(0.4)' }
+    ], { duration: 600, easing: 'ease-out' }).onfinish = () => dot.remove();
+    setTimeout(() => { if (dot.parentNode) dot.remove(); }, 700);
+  }
+
+  function splat(x, y) {
+    const n = 10 + Math.floor(Math.random() * 9);
+    for (let i = 0; i < n; i++) {
+      const dot = document.createElement('div');
+      dot.className = 'splat-dot';
+      dot.style.left = x + 'px';
+      dot.style.top = y + 'px';
+      document.body.appendChild(dot);
+      const ang = Math.random() * Math.PI * 2;
+      const dist = 18 + Math.random() * 55;
+      const dx = Math.cos(ang) * dist;
+      const dy = Math.sin(ang) * dist * 0.7 - 8;
+      dot.animate([
+        { transform: 'translate(0,0) scale(1.3)', opacity: 1 },
+        { transform: 'translate(' + dx + 'px,' + (dy + 26) + 'px) scale(0.35)', opacity: 0 }
+      ], { duration: 550 + Math.random() * 350, easing: 'cubic-bezier(.2,.6,.35,1)' }).onfinish = () => dot.remove();
+      setTimeout(() => { if (dot.parentNode) dot.remove(); }, 1000);
+    }
+    const ring = document.createElement('div');
+    ring.className = 'splat-dot';
+    ring.style.left = x + 'px';
+    ring.style.top = y + 'px';
+    ring.style.width = '26px';
+    ring.style.height = '26px';
+    ring.style.margin = '-13px 0 0 -13px';
+    ring.style.background = 'transparent';
+    ring.style.boxShadow = '0 0 18px rgba(255,255,255,.9)';
+    document.body.appendChild(ring);
+    ring.animate([
+      { transform: 'scale(0.4)', opacity: 0.9 },
+      { transform: 'scale(1.8)', opacity: 0 }
+    ], { duration: 420, easing: 'ease-out' }).onfinish = () => ring.remove();
+    setTimeout(() => { if (ring.parentNode) ring.remove(); }, 500);
+  }
+
+  function throwRandom() {
+    const fromX = window.innerWidth / 2;
+    const fromY = window.innerHeight + 20;
+    const toX = window.innerWidth * (0.2 + Math.random() * 0.6);
+    const toY = window.innerHeight * (0.15 + Math.random() * 0.45);
+    spawnBall(fromX, fromY, toX, toY);
+  }
+
+  $('btnSnowball').onclick = throwRandom;
+
+  /* клик по пустому месту — снежок летит точно в точку клика */
+  document.addEventListener('click', (e) => {
+    const t = e.target;
+    if (t.closest && t.closest('button, textarea, input, a, .board-item, .react-btn')) return;
+    if (t.id === 'snow') return; /* канвас не перехватывает события, но на всякий случай */
+    spawnBall(window.innerWidth / 2, window.innerHeight + 20, e.clientX, e.clientY);
+  });
+})();
+
+/* ================= ОГОНЬКИ-ЛЮДИ (онлайн) ================= */
+(function initPresence() {
+  const LIGHT_INTERVAL = 5000;
+
+  function setLights(list) {
+    if (!treeLightsEl) return;
+    treeLightsEl.innerHTML = '';
+    list.slice(0, LIGHT_POINTS.length).forEach((p, i) => {
+      const pt = LIGHT_POINTS[i];
+      const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      c.setAttribute('cx', pt[0]);
+      c.setAttribute('cy', pt[1]);
+      c.setAttribute('r', 4.2);
+      c.setAttribute('fill', p.color || myColor);
+      c.setAttribute('filter', 'url(#lightGlow)');
+      c.setAttribute('class', 'light on');
+      treeLightsEl.appendChild(c);
+    });
+  }
+
+  function updateRecord(n) {
+    const key = 'ny_record_' + now0.getFullYear() + '_' + dayOfYear;
+    let record = 1;
+    try { record = parseInt(localStorage.getItem(key) || '1', 10) || 1; } catch {}
+    if (n > record) { record = n; try { localStorage.setItem(key, String(record)); } catch {} }
+    const info = $('recordInfo');
+    if (info) info.textContent = '🏆 Рекорд этой ёлки: ' + record + ' ' + plural(record, ['человек', 'человека', 'человек']) + ' ✨';
+  }
+
+  async function heartbeat() {
+    try {
+      await fetch(FB + '/presence/' + encodeURIComponent(myPid) + '.json', {
+        method: 'PUT',
+        body: JSON.stringify({ color: myColor, ts: Date.now() })
+      });
+    } catch {}
+  }
+
+  async function pollPresence() {
+    try {
+      const res = await fetch(FB + '/presence.json');
+      if (!res.ok) return;
+      const data = await res.json();
+      if (!data || typeof data !== 'object') { setLights([]); return; }
+      const nowTs = Date.now();
+      const list = Object.entries(data)
+        .filter(entry => entry[1] && typeof entry[1].ts === 'number' && nowTs - entry[1].ts < PRESENCE_TTL)
+        .map(entry => ({ id: entry[0], color: entry[1].color, ts: entry[1].ts }))
+        .sort((a, b) => a.ts - b.ts);
+      setLights(list);
+      $('onlineCount').textContent = list.length;
+      updateRecord(list.length);
+      /* чистим протухшие записи */
+      const stale = Object.entries(data).filter(entry => entry[1] && typeof entry[1].ts === 'number' && nowTs - entry[1].ts > PRESENCE_TTL * 4).map(entry => entry[0]);
+      if (stale.length) {
+        stale.forEach(id => { fetch(FB + '/presence/' + encodeURIComponent(id) + '.json', { method: 'DELETE' }).catch(() => {}); });
+      }
+    } catch {}
+  }
+
+  /* локальный режим, если Firebase недоступен: минимум 1 огонёк — это вы */
+  setLights([{ color: myColor }]);
+  updateRecord(1);
+
+  heartbeat().then(pollPresence);
+  setInterval(heartbeat, LIGHT_INTERVAL);
+  setInterval(pollPresence, PRESENCE_POLL);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) { heartbeat(); pollPresence(); } });
+})();
+
+/* ================= ССЫЛКА-ПОЖЕЛАНИЕ ?w= ================= */
+(function handleSharedWish() {
+  try {
+    const m = location.search.match(/[?&]w=([^&]+)/);
+    if (!m) return;
+    let b64 = m[1].replace(/-/g, '+').replace(/_/g, '/');
+    while (b64.length % 4) b64 += '=';
+    const json = decodeURIComponent(escape(atob(b64)));
+    const data = JSON.parse(json);
+    if (data && typeof data.text === 'string' && data.text.length > 1) {
+      const who = data.city ? ' (из ' + sanitizeText(data.city) + ')' : '';
+      showToastMsg('💌 Вам пожелание' + who + ': ' + sanitizeText(data.text).slice(0, 90));
+      burst(60);
+    }
+  } catch {}
+})();
+
+/* ================= СТАРТ ================= */
+buildTreeSvg();
+tick();
+setInterval(tick, 250);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
+
+tickCleanTimer();
+setInterval(tickCleanTimer, 200);
+renderBoard([]);
+deleteCloudWishes(cycleStartNow()).finally(() => { pollWishes(false); });
+setInterval(() => { if (!document.hidden) pollWishes(false); }, 3000);
+$('btnRefresh').onclick = () => pollWishes(true);
+
+renderPhoto();
+$('dailyWish').textContent = WISHES[dailyWishIndex];
+updateMusicButton();
+updateMuteButton();
+</script>
+</body>
+</html>
