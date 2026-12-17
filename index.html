@@ -81,14 +81,20 @@
   }
   @keyframes borderSpin{to{--border-angle:360deg}}
 
-  .garland{display:flex;justify-content:center;gap:10px;margin:-4px 0 12px}
-  .garland span{width:12px;height:12px;border-radius:50%;animation:blink 1.8s infinite ease-in-out;box-shadow:0 0 14px currentColor}
-  .garland span:nth-child(1){background:#ff6b9d;color:#ff6b9d;animation-delay:0s}
-  .garland span:nth-child(2){background:#ffd166;color:#ffd166;animation-delay:.3s}
-  .garland span:nth-child(3){background:#5eead4;color:#5eead4;animation-delay:.6s}
-  .garland span:nth-child(4){background:#a78bfa;color:#a78bfa;animation-delay:.9s}
-  .garland span:nth-child(5){background:#7ee8fa;color:#7ee8fa;animation-delay:1.2s}
-  @keyframes blink{0%,100%{opacity:.45;transform:scale(.85)}50%{opacity:1;transform:scale(1.15)}}
+  /* Гирлянда */
+  .garland{display:flex;justify-content:center;margin:-6px 0 14px;pointer-events:none}
+  .garland svg{display:block;width:min(100%,440px);height:auto;overflow:visible}
+  .garland .bulb{animation:bulbTwinkle 2.4s infinite ease-in-out; transform-origin:center}
+  .garland .b1{animation-delay:0s}
+  .garland .b2{animation-delay:.25s}
+  .garland .b3{animation-delay:.5s}
+  .garland .b4{animation-delay:.75s}
+  .garland .b5{animation-delay:1s}
+  .garland .b6{animation-delay:1.25s}
+  .garland .b7{animation-delay:1.5s}
+  .garland .b8{animation-delay:1.75s}
+  .garland .b9{animation-delay:2s}
+  @keyframes bulbTwinkle{0%,100%{opacity:.55;transform:scale(.9)}50%{opacity:1;transform:scale(1.15)}}
 
   .screen{
     position:relative;padding:24px 18px;border-radius:24px;
@@ -264,6 +270,7 @@
   .online-label{white-space:nowrap}
   .online-label b{color:#fff}
   .snowball-info{font-size:11px;color:#9fd6ff;white-space:nowrap}
+  .record-info{font-size:11px;color:#ffd166;white-space:nowrap}
   .people{
     display:flex;align-items:flex-end;justify-content:center;gap:6px;
     max-width:92vw;overflow:hidden;padding:2px 4px;min-height:30px;
@@ -295,7 +302,39 @@
 <canvas id="snow"></canvas>
 
 <main class="card">
-  <div class="garland" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+  <div class="garland" aria-hidden="true">
+    <svg viewBox="0 0 440 70" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="3" result="blur"/>
+          <feMerge>
+            <feMergeNode in="blur"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+        <linearGradient id="wire" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#cbd5e1" stop-opacity=".9"/>
+          <stop offset="1" stop-color="#64748b" stop-opacity=".4"/>
+        </linearGradient>
+      </defs>
+      <path d="M10 12 Q 220 58 430 12" fill="none" stroke="url(#wire)" stroke-width="1.6" stroke-linecap="round"/>
+      <g filter="url(#glow)">
+        <circle cx="50" cy="23" r="4.5" fill="#ff6b9d" class="bulb b1"/>
+        <circle cx="95" cy="31" r="4.5" fill="#ffd166" class="bulb b2"/>
+        <circle cx="140" cy="36" r="4.5" fill="#5eead4" class="bulb b3"/>
+        <circle cx="185" cy="39" r="4.5" fill="#a78bfa" class="bulb b4"/>
+        <circle cx="230" cy="40" r="4.5" fill="#7ee8fa" class="bulb b5"/>
+        <circle cx="275" cy="39" r="4.5" fill="#ff6b9d" class="bulb b6"/>
+        <circle cx="320" cy="36" r="4.5" fill="#ffd166" class="bulb b7"/>
+        <circle cx="365" cy="31" r="4.5" fill="#5eead4" class="bulb b8"/>
+        <circle cx="410" cy="23" r="4.5" fill="#a78bfa" class="bulb b9"/>
+      </g>
+      <g fill="#fff" opacity=".8">
+        <circle cx="70" cy="44" r="1.2"/><circle cx="160" cy="52" r="1.2"/>
+        <circle cx="250" cy="54" r="1.2"/><circle cx="340" cy="50" r="1.2"/>
+      </g>
+    </svg>
+  </div>
 
   <div class="screen">
     <div class="label">до Нового года</div>
@@ -373,6 +412,7 @@
     <button id="btnSnowball" class="btn-snowball" title="Кинуть снежок" type="button">❄ Кинуть снежок</button>
     <button id="btnConfetti" title="Салют" type="button">🎁</button>
     <button id="btnMute" title="Звук" type="button">🔊</button>
+    <button id="btnMusic" title="Новогодняя музыка" type="button">🎵</button>
   </div>
 
   <p class="foot">сделано на вайбе ✨</p>
@@ -383,6 +423,7 @@
     <span class="online-dot"></span>
     <span class="online-label">Онлайн: <b id="onlineCount">1</b></span>
     <span class="snowball-info" id="snowballInfo"></span>
+    <span class="record-info" id="recordInfo">🏆 Рекорд: 1 человек ✨</span>
   </div>
   <div class="people" id="peopleRow"></div>
 </div>
@@ -1001,7 +1042,7 @@ function showToastMsg(msg) {
 }
 
 /* =========================================================
-   ЗВУК СНЕЖКА
+   ЗВУК СНЕЖКА + МУЗЫКА
    ========================================================= */
 let audioCtx = null;
 let soundMuted = localStorage.getItem('ny_muted') === '1';
@@ -1052,6 +1093,114 @@ function playSnowballSound() {
   noise.start(now + 0.2);
 }
 
+/* ---------- Музыка: плейлист ---------- */
+const NOTE_FREQ = {
+  'C4':261.63,'C#4':277.18,'D4':293.66,'D#4':311.13,'E4':329.63,'F4':349.23,'F#4':369.99,'G4':392.00,'G#4':415.30,'A4':440.00,'A#4':466.16,'B4':493.88,
+  'C5':523.25,'C#5':554.37,'D5':587.33,'D#5':622.25,'E5':659.25,'F5':698.46,'F#5':739.99,'G5':783.99,'G#5':830.61,'A5':880.00,'A#5':932.33,'B5':987.77
+};
+
+const SONGS = [
+  {
+    name: 'Jingle Bells',
+    notes: [
+      ['E4',0.3],['E4',0.3],['E4',0.6],
+      ['E4',0.3],['E4',0.3],['E4',0.6],
+      ['E4',0.3],['G4',0.3],['C4',0.3],['D4',0.3],['E4',0.8],
+      ['F4',0.3],['F4',0.3],['F4',0.3],['F4',0.3],
+      ['F4',0.3],['E4',0.3],['E4',0.3],['E4',0.3],
+      ['E4',0.3],['D4',0.3],['D4',0.3],['E4',0.3],
+      ['D4',0.6],['G4',0.6]
+    ]
+  },
+  {
+    name: 'Silent Night',
+    notes: [
+      ['G4',0.5],['A4',0.5],['G4',0.5],['E4',1.0],
+      ['G4',0.5],['A4',0.5],['G4',0.5],['E4',1.0],
+      ['D5',0.5],['D5',0.5],['B4',1.0],
+      ['C5',0.5],['C5',0.5],['G4',1.0]
+    ]
+  },
+  {
+    name: 'We Wish You a Merry Christmas',
+    notes: [
+      ['G4',0.3],['C5',0.3],['C5',0.2],['D5',0.3],['C5',0.3],['B4',0.3],['A4',0.3],['A4',0.3],
+      ['G4',0.3],['A4',0.3],['B4',0.3],['C5',0.3],['B4',0.3],['A4',0.3],['G4',0.3],['G4',0.3],
+      ['C5',0.3],['B4',0.3],['A4',0.3],['G4',0.3],['A4',0.3],['B4',0.3],['C5',0.4],['C5',0.4]
+    ]
+  }
+];
+
+let musicOn = false;
+let currentSongIdx = 0;
+let musicTimer = null;
+let musicOscillators = [];
+
+function scheduleTone(ctx, freq, start, dur, volume = 0.06) {
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.type = 'triangle';
+  osc.frequency.value = freq;
+  gain.gain.setValueAtTime(0.0001, start);
+  gain.gain.exponentialRampToValueAtTime(volume, start + 0.02);
+  gain.gain.exponentialRampToValueAtTime(0.0001, start + dur - 0.02);
+  osc.connect(gain).connect(ctx.destination);
+  osc.start(start);
+  osc.stop(start + dur);
+  musicOscillators.push(osc);
+}
+
+function playCurrentSong() {
+  if (!musicOn || soundMuted) return;
+  const ctx = ensureAudio();
+  if (!ctx) return;
+  if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+  const song = SONGS[currentSongIdx];
+  let t = ctx.currentTime + 0.08;
+  song.notes.forEach(([note, dur]) => {
+    const freq = NOTE_FREQ[note];
+    if (freq) scheduleTone(ctx, freq, t, dur);
+    t += dur;
+  });
+  const total = t - (ctx.currentTime + 0.08);
+  musicTimer = setTimeout(() => {
+    if (musicOn) {
+      currentSongIdx = (currentSongIdx + 1) % SONGS.length;
+      updateMusicButton();
+      playCurrentSong();
+    }
+  }, total * 1000 + 400);
+}
+
+function stopMusic() {
+  musicOn = false;
+  if (musicTimer) { clearTimeout(musicTimer); musicTimer = null; }
+  musicOscillators.forEach(o => { try { o.stop(); } catch {} });
+  musicOscillators = [];
+  updateMusicButton();
+}
+
+function updateMusicButton() {
+  const btn = $('btnMusic');
+  if (!btn) return;
+  btn.textContent = musicOn ? '🎶' : '🎵';
+  btn.title = 'Музыка: ' + (musicOn ? 'вкл' : 'выкл') + ' • ' + SONGS[currentSongIdx].name;
+}
+
+$('btnMusic').onclick = () => {
+  if (musicOn) {
+    stopMusic();
+    showToastMsg('🎶 Музыка выключена');
+  } else {
+    if (soundMuted) { showToastMsg('🔇 Сначала включите звук'); return; }
+    musicOn = true;
+    playCurrentSong();
+    showToastMsg('🎵 ' + SONGS[currentSongIdx].name);
+    updateMusicButton();
+  }
+};
+updateMusicButton();
+
 function updateMuteButton() {
   const btn = $('btnMute');
   if (!btn) return;
@@ -1064,7 +1213,9 @@ $('btnMute').onclick = () => {
   soundMuted = !soundMuted;
   localStorage.setItem('ny_muted', soundMuted ? '1' : '0');
   updateMuteButton();
-  if (!soundMuted) {
+  if (soundMuted) {
+    if (musicOn) stopMusic();
+  } else {
     const ctx = ensureAudio();
     if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {});
   }
@@ -1090,7 +1241,6 @@ $('btnMute').onclick = () => {
 
   for (let i = 0; i < COUNT; i++) {
     const roll = Math.random();
-    // 25% крупные кристаллы, 20% звёздочки, 55% мелкая пыль
     const kind = roll < 0.25 ? 'crystal' : roll < 0.45 ? 'star' : 'dust';
     particles.push({
       kind,
@@ -1110,7 +1260,6 @@ $('btnMute').onclick = () => {
     });
   }
 
-  // кристалл: 6 лучей, на каждом по две веточки
   function paintCrystal(p) {
     c2d.save();
     c2d.translate(p.x, p.y);
@@ -1143,7 +1292,6 @@ $('btnMute').onclick = () => {
     c2d.restore();
   }
 
-  // звёздочка: крест из четырёх лучей
   function paintStar(p) {
     c2d.save();
     c2d.translate(p.x, p.y);
@@ -1226,11 +1374,44 @@ function burst(n = 90) {
 $('btnConfetti').onclick = () => burst(120);
 
 /* =========================================================
-   ОНЛАЙН / ЧЕЛОВЕЧКИ
+   ОНЛАЙН / ЧЕЛОВЕЧКИ + РЕКОРД
    ========================================================= */
 const peopleRow = $('peopleRow');
 const onlineCountEl = $('onlineCount');
+const recordInfoEl = $('recordInfo');
 let presenceMap = {};
+
+let recordCount = parseInt(localStorage.getItem('ny_record') || '0', 10) || 0;
+
+function updateRecordUI() {
+  if (!recordInfoEl) return;
+  const n = recordCount;
+  recordInfoEl.textContent = '🏆 Рекорд этой ёлки: ' + n + ' ' + plural(n, ['человек','человека','человек']) + ' ✨';
+}
+
+function updateRecord(count) {
+  if (count > recordCount) {
+    recordCount = count;
+    localStorage.setItem('ny_record', recordCount);
+    updateRecordUI();
+    showToastMsg('🎉 Новый рекорд онлайна: ' + count + ' ' + plural(count, ['человек','человека','человек']) + '!');
+    fetch(FB + '/record.json', { method: 'PUT', body: JSON.stringify(recordCount) }).catch(() => {});
+  } else {
+    updateRecordUI();
+  }
+}
+
+function loadRecord() {
+  updateRecordUI();
+  fetch(FB + '/record.json').then(r => r.ok ? r.json() : null).then(val => {
+    if (typeof val === 'number' && val > recordCount) {
+      recordCount = val;
+      localStorage.setItem('ny_record', recordCount);
+      updateRecordUI();
+    }
+  }).catch(() => {});
+}
+loadRecord();
 
 function personSvg(color, isMe) {
   return `<svg width="20" height="26" viewBox="0 0 20 26" xmlns="http://www.w3.org/2000/svg">
@@ -1249,7 +1430,10 @@ function renderPeople() {
     entries.push([myPid, { lastSeen: now, color: myColor }]);
   }
 
-  onlineCountEl.textContent = entries.length;
+  const count = entries.length;
+  onlineCountEl.textContent = count;
+  updateRecord(count);
+
   peopleRow.innerHTML = '';
 
   const maxShow = 24;
@@ -1261,10 +1445,10 @@ function renderPeople() {
     peopleRow.appendChild(span);
   });
 
-  if (entries.length > maxShow) {
+  if (count > maxShow) {
     const more = document.createElement('span');
     more.className = 'more';
-    more.textContent = '+' + (entries.length - maxShow);
+    more.textContent = '+' + (count - maxShow);
     peopleRow.appendChild(more);
   }
 }
