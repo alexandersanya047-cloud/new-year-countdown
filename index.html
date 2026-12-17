@@ -100,14 +100,19 @@
   #bar{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#5eead4,#7ee8fa,#a78bfa,#ff6b9d,#ffd166);box-shadow:0 0 20px rgba(126,232,250,.85);transition:width .6s ease;}
   .target{margin-top:8px;text-align:center;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#93a4c7}
 
-  .tree-area{width:190px;flex:none;display:flex;flex-direction:column;align-items:center}
+  /* Живая ёлка */
+  .tree-area{width:200px;flex:none;display:flex;flex-direction:column;align-items:center}
   #treeSvg{width:100%;height:auto;display:block;overflow:visible}
   .record-info{margin-top:6px;font-size:10.5px;color:var(--gold);text-align:center;line-height:1.35;text-shadow:0 0 12px rgba(255,209,102,.35);}
-  .tree-light{animation:treeTwinkle 2.2s infinite ease-in-out;transform-box:fill-box;transform-origin:center}
-  @keyframes treeTwinkle{0%,100%{opacity:.35}50%{opacity:1}}
+
+  .light{opacity:0;transform:scale(.2);transition:opacity .5s ease, transform .5s ease;transform-box:fill-box;transform-origin:center;will-change:opacity,transform;}
+  .light.on{opacity:1;transform:scale(1);animation:lightPulse 2.4s infinite ease-in-out}
+  .light.off{opacity:0;transform:scale(.2);animation:none;transition:opacity .8s ease, transform .8s ease}
+  @keyframes lightPulse{0%,100%{opacity:1}50%{opacity:.55}}
+
   @media(max-width:520px){
     .hero{flex-direction:column;align-items:stretch}
-    .tree-area{width:170px;margin:6px auto 0}
+    .tree-area{width:180px;margin:6px auto 0}
   }
 
   .postcard{margin-top:18px;border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.16);background:#070b16;position:relative;box-shadow:0 16px 44px rgba(0,0,0,.5)}
@@ -249,39 +254,21 @@
         <svg id="treeSvg" viewBox="0 0 260 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Новогодняя ёлка">
           <defs>
             <linearGradient id="treeG1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e7a5a"/><stop offset="1" stop-color="#0e4a38"/></linearGradient>
-            <linearGradient id="treeG2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#248f68"/><stop offset="1" stop-color="#126048"/></linearGradient>
-            <linearGradient id="treeG3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2aa277"/><stop offset="1" stop-color="#157055"/></linearGradient>
-            <linearGradient id="starG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset="1" stop-color="#ffb703"/></linearGradient>
-            <filter id="lightGlow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="2.6" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            <linearGradient id="treeG2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#217f5d"/><stop offset="1" stop-color="#0f5140"/></linearGradient>
+            <linearGradient id="treeG3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#248863"/><stop offset="1" stop-color="#105847"/></linearGradient>
+            <linearGradient id="treeG4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#27916a"/><stop offset="1" stop-color="#115f4d"/></linearGradient>
+            <linearGradient id="treeG5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a9a71"/><stop offset="1" stop-color="#126752"/></linearGradient>
+            <linearGradient id="starG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff7c2"/><stop offset="1" stop-color="#ffb703"/></linearGradient>
+            <filter id="lightGlow" x="-150%" y="-150%" width="400%" height="400%">
+              <feGaussianBlur stdDeviation="3" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+            <filter id="starGlow" x="-100%" y="-100%" width="300%" height="300%">
+              <feGaussianBlur stdDeviation="2" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
           </defs>
-          <rect x="116" y="262" width="28" height="46" rx="8" fill="#5b3a26"/>
-          <rect x="122" y="262" width="8" height="46" rx="4" fill="#7a5036" opacity=".7"/>
-          <path d="M130 36 L92 118 Q130 128 168 118 Z" fill="url(#treeG1)" stroke="#0b3a2c" stroke-width="1.5"/>
-          <path d="M130 78 L70 188 Q130 202 190 188 Z" fill="url(#treeG2)" stroke="#0b3a2c" stroke-width="1.5"/>
-          <path d="M130 126 L46 262 Q130 282 214 262 Z" fill="url(#treeG3)" stroke="#0b3a2c" stroke-width="1.5"/>
-          <path d="M94 116 Q130 126 166 116" fill="none" stroke="#e9f2ff" stroke-width="5" stroke-linecap="round" opacity=".85"/>
-          <path d="M72 186 Q130 200 188 186" fill="none" stroke="#e9f2ff" stroke-width="5" stroke-linecap="round" opacity=".82"/>
-          <path d="M50 258 Q130 276 210 258" fill="none" stroke="#e9f2ff" stroke-width="5.5" stroke-linecap="round" opacity=".8"/>
-          <path d="M96 140 Q130 154 164 140" fill="none" stroke="#ffd166" stroke-width="3" opacity=".85"/>
-          <path d="M78 198 Q130 216 182 198" fill="none" stroke="#ff6b9d" stroke-width="3" opacity=".8"/>
-          <path d="M58 244 Q130 262 202 244" fill="none" stroke="#7ee8fa" stroke-width="3" opacity=".8"/>
-          <g>
-            <circle cx="126" cy="78" r="6" fill="#ffd166"/><circle cx="124" cy="76" r="1.8" fill="#fff" opacity=".8"/>
-            <circle cx="106" cy="120" r="6.5" fill="#ff6b9d"/><circle cx="104" cy="118" r="1.8" fill="#fff" opacity=".8"/>
-            <circle cx="152" cy="124" r="6" fill="#7ee8fa"/><circle cx="150" cy="122" r="1.8" fill="#fff" opacity=".8"/>
-            <circle cx="86" cy="166" r="7" fill="#a78bfa"/><circle cx="84" cy="164" r="2" fill="#fff" opacity=".8"/>
-            <circle cx="122" cy="160" r="6.5" fill="#ffd166"/><circle cx="120" cy="158" r="1.8" fill="#fff" opacity=".8"/>
-            <circle cx="160" cy="172" r="6" fill="#ff6b9d"/><circle cx="158" cy="170" r="1.8" fill="#fff" opacity=".8"/>
-            <circle cx="70" cy="216" r="7" fill="#7ee8fa"/><circle cx="68" cy="214" r="2" fill="#fff" opacity=".8"/>
-            <circle cx="106" cy="212" r="6.5" fill="#ffd166"/><circle cx="104" cy="210" r="1.8" fill="#fff" opacity=".8"/>
-            <circle cx="136" cy="206" r="6.5" fill="#ff6b9d"/><circle cx="134" cy="204" r="1.8" fill="#fff" opacity=".8"/>
-            <circle cx="170" cy="216" r="7" fill="#a78bfa"/><circle cx="168" cy="214" r="2" fill="#fff" opacity=".8"/>
-            <circle cx="90" cy="246" r="6.5" fill="#ffd166"/><circle cx="88" cy="244" r="1.8" fill="#fff" opacity=".8"/>
-            <circle cx="130" cy="240" r="6" fill="#5eead4"/><circle cx="128" cy="238" r="1.8" fill="#fff" opacity=".8"/>
-            <circle cx="166" cy="248" r="6.5" fill="#ff6b9d"/><circle cx="164" cy="246" r="1.8" fill="#fff" opacity=".8"/>
-          </g>
-          <polygon points="130 4 137 18 152 20 141 32 144 48 130 40 116 48 119 32 108 20 123 18" fill="url(#starG)" stroke="#c98900" stroke-width="1.4"/>
-          <g id="treeLights"></g>
+          <g id="treeContent"></g>
         </svg>
         <div class="record-info" id="recordInfo">🏆 Рекорд этой ёлки: 1 человек ✨</div>
       </div>
@@ -384,6 +371,8 @@ const daysEl = $('days'), unitEl = $('unit'), hEl = $('hours'),
 const FIREBASE_DB_URL = "https://wishes-dd8d7-default-rtdb.europe-west1.firebasedatabase.app/";
 const FB = FIREBASE_DB_URL.replace(/\/$/, '');
 const CLEAN_INTERVAL = 30000;
+const PRESENCE_TTL = 25000;
+const PRESENCE_POLL = 6000;
 
 const PALETTE = ['#ff6b9d','#ffd166','#5eead4','#a78bfa','#7ee8fa','#f472b6','#34d399','#fb923c','#60a5fa','#facc15'];
 let myPid = localStorage.getItem('ny_pid');
@@ -421,6 +410,82 @@ function tick() {
 tick();
 setInterval(tick, 250);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
+
+/* ================= ЖИВАЯ ЁЛКА ================= */
+let treeLightsEl = null;
+
+function buildTreeSvg() {
+  const content = document.getElementById('treeContent');
+  if (!content) return;
+  const cx = 130;
+
+  function layerPath(topY, h, w, waves) {
+    let d = `M ${cx} ${topY} `;
+    d += `C ${cx - w*0.35} ${topY + h*0.25}, ${cx - w*0.8} ${topY + h*0.55}, ${cx - w} ${topY + h} `;
+    for (let i = 0; i < waves; i++) {
+      const x0 = cx - w + (2*w) * (i/waves);
+      const x1 = cx - w + (2*w) * ((i+1)/waves);
+      const xm = (x0 + x1) / 2;
+      const dip = h * 0.14;
+      d += `Q ${xm} ${topY + h + dip} ${x1} ${topY + h} `;
+    }
+    d += `C ${cx + w*0.8} ${topY + h*0.55}, ${cx + w*0.35} ${topY + h*0.25}, ${cx} ${topY} Z`;
+    return d;
+  }
+
+  const layers = [
+    { topY: 28, h: 55, w: 38, waves: 3 },
+    { topY: 75, h: 65, w: 58, waves: 4 },
+    { topY: 125, h: 70, w: 78, waves: 5 },
+    { topY: 180, h: 68, w: 98, waves: 6 },
+    { topY: 232, h: 60, w: 115, waves: 7 }
+  ];
+
+  let html = '';
+  html += `<rect x="116" y="280" width="28" height="50" rx="6" fill="#5b3a26"/>`;
+  html += `<rect x="122" y="280" width="8" height="50" rx="4" fill="#7a5036" opacity=".55"/>`;
+  html += `<path d="M126 280 Q124 305 126 330 M134 280 Q136 305 134 330" stroke="#3a2418" stroke-width="1" fill="none" opacity=".5"/>`;
+
+  for (let i = layers.length - 1; i >= 0; i--) {
+    const l = layers[i];
+    html += `<path d="${layerPath(l.topY, l.h, l.w, l.waves)}" fill="url(#treeG${i+1})" stroke="#0a3a2a" stroke-width="1" stroke-linejoin="round"/>`;
+  }
+
+  html += `<polygon points="130 8 135 20 148 22 138 31 141 44 130 37 119 44 122 31 112 22 125 20" fill="url(#starG)" stroke="#c98900" stroke-width="1.2" filter="url(#starGlow)"/>`;
+  html += `<g id="treeLights"></g>`;
+
+  content.innerHTML = html;
+  treeLightsEl = document.getElementById('treeLights');
+}
+buildTreeSvg();
+
+/* ================= ТОЧКИ ДЛЯ ОГОНЬКОВ ================= */
+function generateLightPoints() {
+  const layers = [
+    { topY: 28, h: 55, w: 38, points: 3 },
+    { topY: 75, h: 65, w: 58, points: 5 },
+    { topY: 125, h: 70, w: 78, points: 7 },
+    { topY: 180, h: 68, w: 98, points: 10 },
+    { topY: 232, h: 60, w: 115, points: 12 }
+  ];
+  const pts = [];
+  layers.forEach(layer => {
+    let tries = 0, added = 0;
+    while (added < layer.points && tries < 300) {
+      tries++;
+      const y = layer.topY + layer.h * (0.2 + Math.random() * 0.7);
+      const t = (y - layer.topY) / layer.h;
+      const maxW = layer.w * t * 0.85;
+      const x = 130 + (Math.random() * 2 - 1) * maxW;
+      if (pts.every(([px, py]) => Math.hypot(px - x, py - y) > 15)) {
+        pts.push([x, y]);
+        added++;
+      }
+    }
+  });
+  return pts;
+}
+const LIGHT_POINTS = generateLightPoints();
 
 /* ================= ФОТО ДНЯ ================= */
 let currentPhotoOffset = 0;
@@ -908,232 +973,4 @@ $('btnMute').onclick = () => {
     c2d.strokeStyle = 'rgba(235,245,255,' + p.alpha + ')'; c2d.lineWidth = 1.3; c2d.lineCap = 'round'; c2d.beginPath();
     const R = p.r;
     for (let i = 0; i < 6; i++) {
-      const ang = i * Math.PI / 3, ux = Math.cos(ang), uy = Math.sin(ang);
-      c2d.moveTo(0, 0); c2d.lineTo(ux * R, uy * R);
-      const branches = [0.45, 0.75];
-      for (const t of branches) {
-        const bx = ux * R * t, by = uy * R * t, bl = R * (1 - t) * 0.8;
-        c2d.moveTo(bx, by); c2d.lineTo(bx + Math.cos(ang + Math.PI / 3) * bl, by + Math.sin(ang + Math.PI / 3) * bl);
-        c2d.moveTo(bx, by); c2d.lineTo(bx + Math.cos(ang - Math.PI / 3) * bl, by + Math.sin(ang - Math.PI / 3) * bl);
-      }
-    }
-    c2d.stroke(); c2d.fillStyle = 'rgba(255,255,255,' + (p.alpha * 0.4) + ')';
-    c2d.beginPath(); c2d.arc(0, 0, R * 0.2, 0, Math.PI * 2); c2d.fill(); c2d.restore();
-  }
-  function paintStar(p) {
-    c2d.save(); c2d.translate(p.x, p.y); c2d.rotate(p.rot);
-    c2d.strokeStyle = 'rgba(255,255,255,' + p.alpha + ')'; c2d.lineWidth = 1; c2d.lineCap = 'round'; c2d.beginPath();
-    const R = p.r;
-    for (let i = 0; i < 4; i++) { const ang = i * Math.PI / 2; c2d.moveTo(0, 0); c2d.lineTo(Math.cos(ang) * R, Math.sin(ang) * R); }
-    c2d.stroke(); c2d.restore();
-  }
-  function paintDust(p) { c2d.beginPath(); c2d.arc(p.x, p.y, p.r, 0, Math.PI * 2); c2d.fillStyle = 'rgba(255,255,255,' + p.alpha + ')'; c2d.fill(); }
-  function frame() {
-    c2d.clearRect(0, 0, sw, sh);
-    if (snowEnabled) {
-      for (const p of particles) {
-        p.ph += 0.012; p.y += p.vy; p.x += p.sway + Math.sin(p.ph) * 0.35; p.rot += p.spin;
-        if (p.y > sh + 12) { p.y = -12; p.x = Math.random() * sw; }
-        if (p.x > sw + 12) p.x = -12;
-        if (p.x < -12) p.x = sw + 12;
-        if (p.kind === 'crystal') paintCrystal(p); else if (p.kind === 'star') paintStar(p); else paintDust(p);
-      }
-    }
-    requestAnimationFrame(frame);
-  }
-  frame();
-  document.getElementById('btnSnow').addEventListener('click', function () { snowEnabled = !snowEnabled; });
-})();
-
-/* ================= КОНФЕТТИ ================= */
-function burst(n = 90) {
-  const colors = ['#ffd166', '#7ee8fa', '#ff6b9d', '#a78bfa', '#5eead4', '#ffffff'];
-  for (let i = 0; i < n; i++) {
-    const p = document.createElement('div'); p.className = 'confetti';
-    p.style.background = colors[i % colors.length];
-    p.style.left = (50 + (Math.random() * 40 - 20)) + 'vw';
-    p.style.top = '50vh'; document.body.appendChild(p);
-    const dx = (Math.random() - 0.5) * innerWidth * 0.9, dy = -Math.random() * innerHeight * 0.5 - 50, rot = Math.random() * 1080 - 540;
-    p.animate([
-      { transform: 'translate(0,0) rotate(0deg)', opacity: 1 },
-      { transform: `translate(${dx}px,${dy}px) rotate(${rot * .4}deg)`, opacity: 1, offset: .5 },
-      { transform: `translate(${dx * 1.2}px,${innerHeight * .7}px) rotate(${rot}deg)`, opacity: 0 }
-    ], { duration: 1600 + Math.random() * 900, easing: 'cubic-bezier(.15,.7,.3,1)' }).onfinish = () => p.remove();
-  }
-}
-$('btnConfetti').onclick = () => burst(120);
-
-/* ================= ОНЛАЙН / ОГОНЬКИ НА ЁЛКЕ + РЕКОРД ================= */
-const onlineCountEl = $('onlineCount'), recordInfoEl = $('recordInfo'), treeLightsEl = $('treeLights');
-const NS = 'http://www.w3.org/2000/svg';
-let presenceMap = {};
-let recordCount = parseInt(localStorage.getItem('ny_record') || '0', 10) || 0;
-
-const TREE_LIGHT_POINTS = [
-  [130,48],[116,64],[144,64],[110,84],[130,80],[150,84],
-  [100,108],[120,102],[140,102],[160,108],
-  [88,134],[108,128],[128,124],[148,128],[168,134],
-  [78,160],[98,154],[118,150],[138,150],[158,154],[178,160],
-  [68,192],[88,186],[108,182],[128,180],[148,182],[168,186],[188,192],
-  [60,224],[82,218],[102,214],[122,212],[142,214],[162,218],[182,224],[200,228],
-  [74,244],[98,238],[122,236],[146,238],[170,244],[194,248]
-];
-
-function updateRecordUI() {
-  if (!recordInfoEl) return;
-  const n = recordCount;
-  recordInfoEl.textContent = '🏆 Рекорд этой ёлки: ' + n + ' ' + plural(n, ['человек','человека','человек']) + ' ✨';
-}
-
-function updateRecord(count) {
-  if (count > recordCount) {
-    recordCount = count; localStorage.setItem('ny_record', recordCount); updateRecordUI();
-    showToastMsg('🎉 Новый рекорд онлайна: ' + count + ' ' + plural(count, ['человек','человека','человек']) + '!');
-    fetch(FB + '/record.json', { method: 'PUT', body: JSON.stringify(recordCount) }).catch(() => {});
-  } else updateRecordUI();
-}
-
-function loadRecord() {
-  updateRecordUI();
-  fetch(FB + '/record.json').then(r => r.ok ? r.json() : null).then(val => {
-    if (typeof val === 'number' && val > recordCount) { recordCount = val; localStorage.setItem('ny_record', recordCount); updateRecordUI(); }
-  }).catch(() => {});
-}
-loadRecord();
-
-function renderTreeLights(entries) {
-  if (!treeLightsEl) return;
-  treeLightsEl.innerHTML = '';
-  const maxLights = Math.min(entries.length, TREE_LIGHT_POINTS.length);
-  for (let i = 0; i < maxLights; i++) {
-    const [cx, cy] = TREE_LIGHT_POINTS[i];
-    const color = entries[i][1].color || '#7ee8fa';
-    const glow = document.createElementNS(NS, 'circle');
-    glow.setAttribute('cx', cx); glow.setAttribute('cy', cy); glow.setAttribute('r', 3.2);
-    glow.setAttribute('fill', color); glow.setAttribute('filter', 'url(#lightGlow)');
-    glow.setAttribute('class', 'tree-light'); glow.style.animationDelay = (Math.random() * 2).toFixed(2) + 's';
-    treeLightsEl.appendChild(glow);
-    const core = document.createElementNS(NS, 'circle');
-    core.setAttribute('cx', cx); core.setAttribute('cy', cy); core.setAttribute('r', 1.3);
-    core.setAttribute('fill', '#ffffff'); core.setAttribute('opacity', '0.85');
-    treeLightsEl.appendChild(core);
-  }
-}
-
-function renderPresence() {
-  const now = Date.now();
-  const entries = Object.entries(presenceMap).filter(([id, p]) => p && typeof p.lastSeen === 'number' && (now - p.lastSeen) < 40000);
-  if (!entries.some(([id]) => id === myPid)) entries.push([myPid, { lastSeen: now, color: myColor }]);
-  const count = entries.length;
-  onlineCountEl.textContent = count;
-  updateRecord(count);
-  renderTreeLights(entries);
-}
-
-async function sendPresence() {
-  try {
-    const res = await fetch(FB + '/presence/' + myPid + '.json', { method: 'PUT', body: JSON.stringify({ lastSeen: Date.now(), color: myColor }) });
-    if (!res.ok) console.warn('presence write error:', res.status);
-  } catch (e) { console.warn('presence send error:', e); }
-}
-
-async function fetchPresence() {
-  try {
-    const res = await fetch(FB + '/presence.json');
-    if (res.ok) { const data = await res.json(); presenceMap = data && typeof data === 'object' ? data : {}; }
-  } catch (e) { console.warn('presence fetch error:', e); }
-  renderPresence();
-}
-
-function initPresence() {
-  renderPresence(); sendPresence(); fetchPresence();
-  setInterval(() => { if (!document.hidden) { sendPresence(); fetchPresence(); } }, 7000);
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) { sendPresence(); fetchPresence(); } });
-  window.addEventListener('beforeunload', () => { try { fetch(FB + '/presence/' + myPid + '.json', { method: 'DELETE', keepalive: true }); } catch {} });
-}
-initPresence();
-
-/* ================= СНЕЖКИ ================= */
-const snowballInfoEl = $('snowballInfo');
-let lastSnowballTs = 0, lastThrowAt = 0;
-
-function updateSnowballInfo(d) {
-  if (!d || !d.city) { snowballInfoEl.textContent = ''; return; }
-  snowballInfoEl.textContent = '❄ снежок: ' + d.city;
-}
-
-function splat(x, y, color) {
-  for (let i = 0; i < 12; i++) {
-    const dot = document.createElement('div'); dot.className = 'splat-dot';
-    dot.style.background = i % 3 === 0 ? (color || '#fff') : '#ffffff';
-    dot.style.left = (x + 12) + 'px'; dot.style.top = (y + 12) + 'px';
-    document.body.appendChild(dot);
-    const ang = Math.random() * Math.PI * 2, dist = Math.random() * 70 + 20;
-    dot.animate([
-      { transform: 'translate(0,0) scale(1)', opacity: 1 },
-      { transform: `translate(${Math.cos(ang)*dist}px, ${Math.sin(ang)*dist}px) scale(.2)`, opacity: 0 }
-    ], { duration: 550 + Math.random()*250, easing: 'cubic-bezier(.2,.7,.3,1)' }).onfinish = () => dot.remove();
-  }
-}
-
-function throwSnowballVisual(color = '#ffffff', city = '') {
-  playSnowballSound();
-  const ball = document.createElement('div'); ball.className = 'snowball-fly';
-  ball.style.background = `radial-gradient(circle at 35% 35%, #ffffff, ${color} 65%, #9ecbff)`;
-  document.body.appendChild(ball);
-  const startX = innerWidth / 2 - 15, startY = innerHeight - 110;
-  ball.style.left = startX + 'px'; ball.style.top = startY + 'px';
-  const endX = Math.random() * innerWidth * 0.72 + innerWidth * 0.14, endY = Math.random() * innerHeight * 0.34 + innerHeight * 0.08;
-  const dx = endX - startX, dy = endY - startY, rot = Math.random() * 720 - 360;
-  const anim = ball.animate([
-    { transform: 'translate(0,0) rotate(0deg) scale(.5)', opacity: 0 },
-    { transform: `translate(${dx * 0.55}px, ${dy * 0.8}px) rotate(${rot * 0.55}deg) scale(1.15)`, opacity: 1, offset: 0.55 },
-    { transform: `translate(${dx}px, ${dy}px) rotate(${rot}deg) scale(.45)`, opacity: 0.95 }
-  ], { duration: 950, easing: 'cubic-bezier(.2,.75,.3,1)' });
-  anim.onfinish = () => { ball.remove(); splat(endX - 15, endY - 15, color); };
-  if (navigator.vibrate) navigator.vibrate(30);
-  showToastMsg(city ? `${city} кинул(а) снежок! ❄` : 'Снежок полетел! ❄');
-}
-
-async function sendSnowball() {
-  const now = Date.now();
-  if (now - lastThrowAt < 1500) return;
-  lastThrowAt = now;
-  const city = sanitizeText(myCity).slice(0, 40) || guessCityByTZ();
-  const payload = { ts: now, color: myColor, city };
-  lastSnowballTs = now; updateSnowballInfo(payload); throwSnowballVisual(myColor, city);
-  try { await fetch(FB + '/snowball.json', { method: 'PUT', body: JSON.stringify(payload) }); } catch (e) { console.warn('snowball send error:', e); }
-}
-
-async function pollSnowball() {
-  try {
-    const res = await fetch(FB + '/snowball.json'); if (!res.ok) return;
-    const d = await res.json();
-    if (d && d.ts && d.ts > lastSnowballTs) { lastSnowballTs = d.ts; updateSnowballInfo(d); throwSnowballVisual(d.color || '#ffffff', d.city || ''); }
-    else if (d && d.city) updateSnowballInfo(d);
-  } catch {}
-}
-
-async function initSnowball() {
-  try { const res = await fetch(FB + '/snowball.json'); if (res.ok) { const d = await res.json(); if (d && d.ts) { lastSnowballTs = d.ts; updateSnowballInfo(d); } } } catch {}
-  setInterval(() => { if (!document.hidden) pollSnowball(); }, 4000);
-}
-$('btnSnowball').onclick = sendSnowball;
-initSnowball();
-
-/* ================= ПАРАЛЛАКС ================= */
-const parallaxLayer = $('parallaxLayer');
-let targetX = 0, targetY = 0, curX = 0, curY = 0;
-document.addEventListener('mousemove', (e) => {
-  targetX = (e.clientX / innerWidth - 0.5) * 2;
-  targetY = (e.clientY / innerHeight - 0.5) * 2;
-});
-function parallaxTick() {
-  curX += (targetX - curX) * 0.06; curY += (targetY - curY) * 0.06;
-  if (parallaxLayer) parallaxLayer.style.transform = `translate3d(${(-curX * 18).toFixed(2)}px, ${(-curY * 18).toFixed(2)}px, 0)`;
-  requestAnimationFrame(parallaxTick);
-}
-parallaxTick();
-</script>
-</body>
-</html>
+      const
