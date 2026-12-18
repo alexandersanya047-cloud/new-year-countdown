@@ -10,13 +10,19 @@
 <title>До Нового года 🎄 — фото дня и пожелания</title>
 <meta name="description" content="Красочный счётчик дней до Нового года: фото дня, ёлка с огоньками-людьми, добрые пожелания.">
 <meta property="og:title" content="До Нового года 🎄">
-<meta property="og:description" content="Живая ёлка: каждый онлайн-гость — огонёк. Стена пожеланий, которая живёт 30 секунд.">
+<meta property="og:description" content="Живая ёлка: каждый онлайн-гость — огонёк. Снежки летают в реальном времени.">
 <meta property="og:type" content="website">
 <style>
   @property --border-angle { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
   :root{ --line:rgba(255,255,255,.15); --gold:#ffd166; --cyan:#7ee8fa; }
   *{box-sizing:border-box}
   html,body{min-height:100%}
+  /* Курсор-снежинка */
+  html{
+    cursor:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 26 26"><g stroke="%23e8f4ff" stroke-width="1.7" stroke-linecap="round" fill="none" opacity="0.95"><path d="M13 2.5v21M4.6 7.75l16.8 10.5M21.4 7.75L4.6 18.25"/><path d="M13 6.2l-2.6-2.6M13 6.2l2.6-2.6M13 19.8l-2.6 2.6M13 19.8l2.6 2.6M8.2 9.7l-3.6-1.1M8.2 9.7L7.1 6.1M17.8 16.3l3.6 1.1M17.8 16.3l1.1 3.6M17.8 9.7l3.6-1.1M17.8 9.7l1.1-3.6M8.2 16.3l-3.6 1.1M8.2 16.3L7.1 19.9"/></g><circle cx="13" cy="13" r="1.7" fill="%23ffffff"/></svg>') 13 13, auto;
+  }
+  button, a, .react-btn{cursor:pointer}
+  textarea, input{cursor:text}
   body{
     margin:0;padding:22px 12px 120px;
     display:flex;flex-direction:column;align-items:center;gap:18px;
@@ -229,8 +235,9 @@
   .online-label{white-space:nowrap}
   .online-label b{color:#fff}
   .snowball-info{font-size:11px;color:#9fd6ff;white-space:nowrap}
+  .rt-badge{font-size:10px;color:#8fe3b0;white-space:nowrap;opacity:.9}
 
-  .snowball-fly{position:fixed;width:30px;height:30px;border-radius:50%;z-index:30;pointer-events:none;background:radial-gradient(circle at 30% 30%,#fff,#dff2ff 60%,#9fd6ff);box-shadow:0 0 22px rgba(255,255,255,.85), inset -4px -4px 8px rgba(126,200,255,.65);}
+  .snowball-fly{position:fixed;width:30px;height:30px;border-radius:50%;z-index:30;pointer-events:none;background:radial-gradient(circle at 30% 30%,#fff,#dff2ff 60%,#9fd6ff);box-shadow:0 0 22px rgba(255,255,255,.85), inset -4px -4px 8px rgba(126,200,255,.65);will-change:left,top,transform;}
   .splat-dot{position:fixed;width:7px;height:7px;border-radius:50%;background:#fff;z-index:29;pointer-events:none;box-shadow:0 0 10px #fff;}
 </style>
 </head>
@@ -324,7 +331,7 @@
 
   <div class="keys">
     <button id="btnSnow" title="Вкл/выкл снег" type="button">❄</button>
-    <button id="btnSnowball" class="btn-snowball" title="Кинуть снежок" type="button">❄ Кинуть снежок</button>
+    <button id="btnSnowball" class="btn-snowball" title="Или просто кликни снежинкой в любом месте страницы" type="button">❄ Кинуть снежок</button>
     <button id="btnConfetti" title="Салют" type="button">🎁</button>
     <button id="btnMute" title="Звук" type="button">🔊</button>
     <button id="btnMusic" title="Новогодняя музыка" type="button">🎵</button>
@@ -337,6 +344,7 @@
     <span class="online-dot"></span>
     <span class="online-label">Онлайн: <b id="onlineCount">1</b></span>
     <span class="snowball-info" id="snowballInfo"></span>
+    <span class="rt-badge" id="rtBadge">⚡ живое обновление</span>
   </div>
 </div>
 
@@ -373,7 +381,6 @@ const FIREBASE_DB_URL = "https://wishes-dd8d7-default-rtdb.europe-west1.firebase
 const FB = FIREBASE_DB_URL.replace(/\/$/, '');
 const CLEAN_INTERVAL = 30000;
 const PRESENCE_TTL = 25000;
-const PRESENCE_POLL = 6000;
 
 const PALETTE = ['#ff6b9d','#ffd166','#5eead4','#a78bfa','#7ee8fa','#f472b6','#34d399','#fb923c','#60a5fa','#facc15'];
 let myPid = localStorage.getItem('ny_pid');
@@ -646,6 +653,22 @@ async function fbRequest(path, options = {}) {
   return res.json();
 }
 
+/* Живой канал Firebase: Server-Sent Events.
+   Firebase сам пушит событие при любом изменении узла —
+   мы подтягиваем данные сразу, без опроса раз в N секунд. */
+function fbListen(path, onChange) {
+  if (typeof EventSource === 'undefined') return null;
+  let es = null, timer = null;
+  try {
+    es = new EventSource(FB + path);
+    const kick = () => { clearTimeout(timer); timer = setTimeout(onChange, 120); };
+    es.addEventListener('put', kick);
+    es.addEventListener('patch', kick);
+    es.onerror = () => { /* браузер переподключится сам */ };
+    return es;
+  } catch { return null; }
+}
+
 /* ================= ОНЛАЙН И ОГОНЬКИ НА ЁЛКЕ ================= */
 let treeRecord = Math.max(1, Number(localStorage.getItem('ny_record') || 1));
 
@@ -687,35 +710,65 @@ async function updateRecord(currentCount) {
   $('recordInfo').textContent = `🏆 Рекорд этой ёлки: ${treeRecord} ${word} ✨`;
 }
 
-async function syncPresence() {
-  const now = Date.now();
+async function refreshRecord() {
   try {
-    await fbRequest(`/presence/${encodeURIComponent(myPid)}.json`, {
-      method: 'PUT',
-      body: JSON.stringify({ color: myColor, city: myCity, ts: now })
-    });
-    const all = await fbRequest('/presence.json');
-    const peers = [];
-    if (all && typeof all === 'object') {
-      for (const [id, data] of Object.entries(all)) {
-        if (data && typeof data.ts === 'number' && (now - data.ts) <= PRESENCE_TTL) {
-          peers.push({ id, color: data.color, city: data.city });
-        }
-      }
-    }
-    if (!peers.some(p => p.id === myPid)) peers.unshift({ id: myPid, color: myColor, city: myCity });
-    renderTreeLights(peers);
-
-    const remoteRec = await fbRequest('/meta/record.json').catch(() => null);
-    if (typeof remoteRec === 'number' && remoteRec > treeRecord) {
-      treeRecord = remoteRec;
+    const r = await fbRequest('/meta/record.json');
+    if (typeof r === 'number' && r > treeRecord) {
+      treeRecord = r;
       localStorage.setItem('ny_record', String(treeRecord));
       const word = plural(treeRecord, ['человек', 'человека', 'человек']);
       $('recordInfo').textContent = `🏆 Рекорд этой ёлки: ${treeRecord} ${word} ✨`;
     }
+  } catch { /* ignore */ }
+}
+
+function handlePresenceData(all) {
+  const now = Date.now();
+  const peers = [];
+  if (all && typeof all === 'object') {
+    for (const [id, data] of Object.entries(all)) {
+      if (data && typeof data.ts === 'number' && (now - data.ts) <= PRESENCE_TTL) {
+        peers.push({ id, color: data.color, city: data.city });
+      }
+    }
+  }
+  if (!peers.some(p => p.id === myPid)) peers.unshift({ id: myPid, color: myColor, city: myCity });
+  renderTreeLights(peers);
+}
+
+async function refreshPresence() {
+  try {
+    const all = await fbRequest('/presence.json');
+    handlePresenceData(all);
   } catch {
     renderTreeLights([{ id: myPid, color: myColor, city: myCity }]);
   }
+}
+
+async function sendPresence() {
+  try {
+    await fbRequest(`/presence/${encodeURIComponent(myPid)}.json`, {
+      method: 'PUT',
+      body: JSON.stringify({ color: myColor, city: myCity, ts: Date.now() })
+    });
+    if (!esPresence) await refreshPresence(); /* без SSE — дочитываем сами */
+  } catch {
+    renderTreeLights([{ id: myPid, color: myColor, city: myCity }]);
+  }
+}
+
+let esPresence = null;
+function initPresenceRT() {
+  try {
+    esPresence = new EventSource(FB + '/presence.json');
+    let t = null;
+    const kick = () => { clearTimeout(t); t = setTimeout(refreshPresence, 120); };
+    esPresence.addEventListener('put', kick);
+    esPresence.addEventListener('patch', kick);
+    $('rtBadge').style.display = '';
+  } catch { esPresence = null; $('rtBadge').style.display = 'none'; }
+  /* страховочный опрос, если SSE нет */
+  setInterval(() => { if (!esPresence && !document.hidden) refreshPresence(); }, 6000);
 }
 
 /* ================= СТЕНА ПОЖЕЛАНИЙ (30 СЕКУНД) ================= */
@@ -783,29 +836,45 @@ function renderWishes(items) {
   });
 }
 
-async function fetchWishes() {
-  try {
-    const data = await fbRequest('/wishes.json');
-    fbAvailable = true;
-    const now = Date.now();
-    const list = [];
-    if (data && typeof data === 'object') {
-      for (const [id, w] of Object.entries(data)) {
-        if (w && w.text && typeof w.ts === 'number') {
-          if (now - w.ts < CLEAN_INTERVAL) {
-            list.push({ id, ...w });
-          } else {
-            fbRequest(`/wishes/${encodeURIComponent(id)}.json`, { method: 'DELETE' }).catch(() => {});
-          }
+async function applyWishesData(data) {
+  fbAvailable = true;
+  const now = Date.now();
+  const list = [];
+  if (data && typeof data === 'object') {
+    for (const [id, w] of Object.entries(data)) {
+      if (w && w.text && typeof w.ts === 'number') {
+        if (now - w.ts < CLEAN_INTERVAL) {
+          list.push({ id, ...w });
+        } else {
+          fbRequest(`/wishes/${encodeURIComponent(id)}.json`, { method: 'DELETE' }).catch(() => {});
         }
       }
     }
-    localWishes = list;
-    renderWishes(list);
+  }
+  localWishes = list;
+  renderWishes(list);
+}
+
+async function refreshWishes() {
+  try {
+    const d = await fbRequest('/wishes.json');
+    await applyWishesData(d);
   } catch {
     fbAvailable = false;
     renderWishes(localWishes);
   }
+}
+
+let esWishes = null;
+function initWishesRT() {
+  try {
+    esWishes = new EventSource(FB + '/wishes.json');
+    let t = null;
+    const kick = () => { clearTimeout(t); t = setTimeout(refreshWishes, 120); };
+    esWishes.addEventListener('put', kick);
+    esWishes.addEventListener('patch', kick);
+  } catch { esWishes = null; }
+  setInterval(() => { if (!esWishes && !document.hidden) refreshWishes(); }, 6000);
 }
 
 async function toggleReaction(wish, emoji) {
@@ -888,21 +957,24 @@ $('wishInput').addEventListener('keydown', e => {
   }
 });
 $('btnAddWish').onclick = addWish;
-$('btnRefresh').onclick = () => { fetchWishes(); showToastMsg('Стена обновлена ✨'); };
+$('btnRefresh').onclick = () => { refreshWishes(); showToastMsg('Стена обновлена ✨'); };
 
-/* ================= ТАЙМЕР ОЧИСТКИ 30С ================= */
-let cleanLeft = 30;
+/* ================= ТАЙМЕР ОЧИСТКИ 30С (синхронный для всех) ================= */
 let wipeInProgress = false;
+let lastWipeBoundary = Math.floor(Date.now() / CLEAN_INTERVAL) * CLEAN_INTERVAL;
 
 function updateCleanTimer() {
   const timerEl = $('cleanTimer');
   if (!timerEl) return;
-  cleanLeft -= 1;
-  if (cleanLeft <= 5 && cleanLeft > 0) timerEl.classList.add('warn');
-  else timerEl.classList.remove('warn');
+  const now = Date.now();
+  const boundary = Math.floor(now / CLEAN_INTERVAL) * CLEAN_INTERVAL;
+  const left = Math.ceil((boundary + CLEAN_INTERVAL - now) / 1000);
 
-  if (cleanLeft <= 0) {
-    cleanLeft = 30;
+  timerEl.classList.toggle('warn', left <= 5);
+  timerEl.textContent = `🧹 ${left}с`;
+
+  if (boundary > lastWipeBoundary) {
+    lastWipeBoundary = boundary;
     const board = $('wishBoard');
     if (board && !wipeInProgress && board.querySelector('.board-item')) {
       wipeInProgress = true;
@@ -910,13 +982,12 @@ function updateCleanTimer() {
       setTimeout(() => {
         board.classList.remove('wiping');
         wipeInProgress = false;
-        fetchWishes();
+        refreshWishes();
       }, 450);
     } else {
-      fetchWishes();
+      refreshWishes();
     }
   }
-  timerEl.textContent = `🧹 ${cleanLeft}с`;
 }
 
 /* ================= ПОДЕЛИТЬСЯ ================= */
@@ -1030,7 +1101,6 @@ let pointerVX = 0;
 let lastPointerX = -9999;
 let lastSnowTime = performance.now();
 
-/* Предрендеренные текстуры: пушистая снежинка, боке и 6-лучевой кристалл */
 function makePuffSprite(size, innerAlpha, midStop) {
   const c = document.createElement('canvas');
   c.width = c.height = size;
@@ -1053,7 +1123,6 @@ function makeCrystalSprite(size) {
   const cx = size / 2;
   const arm = size * 0.42;
 
-  /* мягкое свечение вокруг кристалла */
   const glow = g.createRadialGradient(cx, cx, 0, cx, cx, cx);
   glow.addColorStop(0, 'rgba(255,255,255,0.45)');
   glow.addColorStop(0.45, 'rgba(225,240,255,0.12)');
@@ -1074,7 +1143,6 @@ function makeCrystalSprite(size) {
     g.lineTo(0, -arm);
     g.stroke();
 
-    /* боковые веточки */
     g.lineWidth = size * 0.024;
     const b1 = arm * 0.42, b2 = arm * 0.7;
     g.beginPath();
@@ -1095,7 +1163,6 @@ const crystalSprite = makeCrystalSprite(48);
 
 function createFlake(randomY = true) {
   const roll = Math.random();
-  /* 3 слоя глубины: дальний, средний и редкий ближний (боке) */
   let layer, z, size, speedY, alpha, kind;
   if (roll < 0.52) {
     layer = 0;
@@ -1185,11 +1252,9 @@ function drawSnow(now = performance.now()) {
   const dt = Math.min(0.05, Math.max(0.001, (now - lastSnowTime) / 1000));
   lastSnowTime = now;
 
-  /* плавное включение / выключение снега */
   const fadeTarget = snowEnabled ? 1 : 0;
   snowFade += (fadeTarget - snowFade) * Math.min(1, dt * 4.5);
 
-  /* естественные порывы ветра */
   windTimer -= dt;
   if (windTimer <= 0) {
     windTimer = 2.6 + Math.random() * 4.5;
@@ -1208,7 +1273,6 @@ function drawSnow(now = performance.now()) {
       const f = flakes[i];
       const sway = Math.sin(tSec * f.swayFreq + f.swayPhase) * f.swayAmp;
 
-      /* лёгкая реакция на движение курсора */
       let mousePush = 0;
       if (pointerX > -1000 && f.layer > 0) {
         const dx = f.x - pointerX;
@@ -1269,51 +1333,118 @@ $('btnSnow').onclick = () => {
 };
 $('btnSnow').classList.add('is-on');
 
-/* ================= СНЕЖКИ ================= */
+/* ================= СНЕЖКИ: клик в любом месте + физика падения ================= */
 let snowballsThrown = Number(localStorage.getItem('ny_snowballs') || 0);
+let lastSnowballTs = 0;
+let lastThrowAt = 0;
+
 function updateSnowballInfo() {
   $('snowballInfo').textContent = snowballsThrown > 0 ? `· Снежков: ${snowballsThrown}` : '';
 }
 
-function throwSnowball() {
+/* Физика: снежок получает стартовый импульс и падает с гравитацией,
+   вращаясь в полёте. Разбивается о «землю» — низ экрана. */
+function flyBall(x, y, vx, vy, color) {
+  const ball = document.createElement('div');
+  ball.className = 'snowball-fly';
+  ball.style.left = (x - 15) + 'px';
+  ball.style.top = (y - 15) + 'px';
+  if (color && /^#[0-9a-fA-F]{6}$/.test(color)) {
+    ball.style.background = `radial-gradient(circle at 30% 30%, #fff, ${color} 70%, #9fd6ff)`;
+  }
+  document.body.appendChild(ball);
+
+  const g = 1350;
+  let rot = 0;
+  let last = performance.now();
+
+  function step(now) {
+    const dt = Math.min(0.04, Math.max(0.001, (now - last) / 1000));
+    last = now;
+    vy += g * dt;
+    x += vx * dt;
+    y += vy * dt;
+    rot += (vx * 0.25 + 40) * dt;
+
+    if (y >= innerHeight - 14) {
+      ball.remove();
+      splat(Math.max(6, Math.min(innerWidth - 6, x)), innerHeight - 16);
+      playTone(160, 0.1, 'triangle', 0.05);
+      return;
+    }
+    if (x < -40 || x > innerWidth + 40) { ball.remove(); return; }
+
+    ball.style.left = (x - 15) + 'px';
+    ball.style.top = (y - 15) + 'px';
+    ball.style.transform = `rotate(${rot}deg)`;
+    requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+async function throwSnowballAt(x, y) {
+  const now = Date.now();
+  if (now - lastThrowAt < 600) return; /* защита от даблклика */
+  lastThrowAt = now;
+
   snowballsThrown++;
   localStorage.setItem('ny_snowballs', String(snowballsThrown));
   updateSnowballInfo();
 
-  const btnRect = $('btnSnowball').getBoundingClientRect();
-  const startX = btnRect.left + btnRect.width / 2;
-  const startY = btnRect.top + btnRect.height / 2;
-  const targetX = window.innerWidth * (0.2 + Math.random() * 0.6);
-  const targetY = window.innerHeight * (0.18 + Math.random() * 0.45);
-
-  const ball = document.createElement('div');
-  ball.className = 'snowball-fly';
-  ball.style.left = (startX - 15) + 'px';
-  ball.style.top = (startY - 15) + 'px';
-  document.body.appendChild(ball);
-
+  /* вылет из точки курсора: подброс вверх и случайный вектор */
+  flyBall(x, y, (Math.random() - 0.5) * 260, -(220 + Math.random() * 180), myColor);
   playTone(280, 0.14, 'sine', 0.04);
 
-  const duration = 520;
-  const t0 = performance.now();
-  function anim(now) {
-    const t = Math.min(1, (now - t0) / duration);
-    const arc = Math.sin(t * Math.PI) * 140;
-    const x = startX + (targetX - startX) * t;
-    const y = startY + (targetY - startY) * t - arc;
-    const scale = 1 - t * 0.35;
-    ball.style.left = (x - 15) + 'px';
-    ball.style.top = (y - 15) + 'px';
-    ball.style.transform = `scale(${scale})`;
-    if (t < 1) {
-      requestAnimationFrame(anim);
-    } else {
-      ball.remove();
-      splat(targetX, targetY);
-      playTone(160, 0.1, 'triangle', 0.06);
-    }
+  lastSnowballTs = now; /* дедупликация собственного броска */
+  try {
+    await fbRequest('/snowball.json', {
+      method: 'PUT',
+      body: JSON.stringify({ ts: now, color: myColor, city: myCity })
+    });
+  } catch {
+    lastSnowballTs = 0; /* не записалось — не глушим чужие события */
   }
-  requestAnimationFrame(anim);
+}
+
+/* Клик снежинкой-курсором в любом месте страницы.
+   Исключаем интерфейсные элементы, чтобы не мешать кнопкам и вводу. */
+const CLICK_EXCLUDE = 'button, a, textarea, input, select, label, .board-item, .react-btn, .clean-timer';
+document.addEventListener('pointerdown', e => {
+  if (e.button !== undefined && e.button !== 0) return;
+  const t = e.target;
+  if (t && t.closest && t.closest(CLICK_EXCLUDE)) return;
+  throwSnowballAt(e.clientX, e.clientY);
+});
+
+function showRemoteSnowball(d) {
+  const x = innerWidth * (0.15 + Math.random() * 0.7);
+  flyBall(x, -20, (Math.random() - 0.5) * 120, 60, d.color);
+  const who = sanitizeText(d.city || 'Кто-то');
+  showToastMsg(`${who} кинул(а) снежок! ❄`);
+}
+
+async function refreshSnowball() {
+  try {
+    const d = await fbRequest('/snowball.json');
+    if (d && typeof d.ts === 'number' && d.ts > lastSnowballTs) {
+      lastSnowballTs = d.ts;
+      showRemoteSnowball(d);
+    }
+  } catch { /* ignore */ }
+}
+
+let esSnowball = null;
+function initSnowballRT() {
+  try {
+    esSnowball = new EventSource(FB + '/snowball.json');
+    let t = null;
+    const kick = () => { clearTimeout(t); t = setTimeout(refreshSnowball, 120); };
+    esSnowball.addEventListener('put', kick);
+    esSnowball.addEventListener('patch', kick);
+  } catch { esSnowball = null; }
+  /* страховочный опрос: и при отсутствии SSE, и как подстраховка каждые 8с */
+  setInterval(() => { if (!document.hidden) { if (!esSnowball) refreshSnowball(); } }, 4000);
+  setInterval(() => { if (esSnowball && !document.hidden) refreshSnowball(); }, 8000);
 }
 
 function splat(x, y) {
@@ -1334,7 +1465,10 @@ function splat(x, y) {
   }
 }
 
-$('btnSnowball').onclick = throwSnowball;
+$('btnSnowball').onclick = () => throwSnowballAt(
+  window.innerWidth / 2,
+  window.innerHeight * 0.3
+);
 
 /* ================= САЛЮТ / КОНФЕТТИ ================= */
 function burst(count = 65) {
@@ -1384,14 +1518,29 @@ updateSnowballInfo();
 renderTreeLights([{ id: myPid, color: myColor }]);
 requestAnimationFrame(drawSnow);
 
+/* живые каналы: снежки, стена, присутствие */
+refreshSnowball();
+initSnowballRT();
+refreshWishes();
+initWishesRT();
+
 detectCity().finally(() => {
-  syncPresence();
-  setInterval(syncPresence, PRESENCE_POLL);
+  sendPresence();
+  setInterval(sendPresence, 5000);
+  initPresenceRT();
+  refreshRecord();
+  setInterval(refreshRecord, 20000);
 });
 
-fetchWishes();
-setInterval(fetchWishes, 6000);
 setInterval(updateCleanTimer, 1000);
+
+/* подсказка новичку — один раз */
+if (!localStorage.getItem('ny_hint_click')) {
+  setTimeout(() => {
+    showToastMsg('Кликни снежинкой в любом месте страницы — полетит снежок ❄');
+    localStorage.setItem('ny_hint_click', '1');
+  }, 1500);
+}
 </script>
 </body>
 </html>
